@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Six-Leaf Correction — Kaswari AgTech Confidence Report — AegisBlight™</title>
+<style>
+  /* ============================================================
+     Kaswari AgTech Confidence Report — AegisBlight™
+     Piece 3 of 9 · The Six-Leaf Correction
+     The collection's signature journey: one cassava photo through
+     PlantVillage Nuru — one leaf, a deceptively high confidence,
+     the field study that reveals it, then the six-leaf correction.
+     Kenya / Tanzania. Australian English throughout.
+     ============================================================ */
+  html{scroll-behavior:auto}
+  :root{
+    --c-confirmed:#46c78a;     /* confirmed — a lab-verified diagnosis */
+    --c-aggregated:#39d0c8;    /* aggregated — many readings consolidated into one call */
+    --c-misdiagnosed:#ef6a5a;  /* misdiagnosed — a wrong call, the unreliable reading */
+    --c-suspected:#f2b24a;     /* suspected — flagged, displayed but not verified */
+    --c-undetected:#e368b8;    /* undetected — a symptom that never registers */
+    --bg:#0b0f14;
+    --bg-2:#10161e;
+    --panel:#141c26;
+    --panel-2:#182231;
+    --line:#243141;
+    --ink:#e8eef4;
+    --ink-dim:#9db0c2;
+    --ink-faint:#64788c;
+    --accent:#f2b24a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(242,178,74,.35)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- scroll progress ---------- */
+  #bar{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(to right,var(--c-suspected),var(--c-misdiagnosed) 42%,var(--c-undetected) 60%,var(--c-aggregated) 78%,var(--c-confirmed));
+    transition:width .1s linear;
+  }
+
+  /* ---------- fixed chrome ---------- */
+  .kicker{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-dim);
+    background:linear-gradient(to bottom,rgba(11,15,20,.85),rgba(11,15,20,0));
+    pointer-events:none;
+  }
+  .kicker b{color:var(--ink);font-weight:600}
+  .kicker a{pointer-events:auto}
+  .footer-mark{
+    position:fixed;bottom:14px;right:22px;z-index:50;
+    font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+    pointer-events:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;height:100vh;min-height:560px;overflow:hidden;
+    background:
+      radial-gradient(ellipse 58% 40% at 24% 30%,rgba(242,178,74,.10),transparent 70%),
+      radial-gradient(ellipse 52% 40% at 74% 44%,rgba(239,106,90,.08),transparent 70%),
+      radial-gradient(ellipse 50% 40% at 60% 88%,rgba(70,199,138,.07),transparent 70%),
+      linear-gradient(160deg,#0b0f14 0%,#101a18 55%,#12211a 100%);
+    display:flex;align-items:flex-end;
+  }
+  .hero-veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(11,15,20,.25) 0%,rgba(11,15,20,0) 30%,rgba(11,15,20,0) 55%,rgba(11,15,20,.92) 92%,var(--bg) 100%);
+  }
+  .hero-copy{
+    position:relative;z-index:5;width:100%;
+    padding:0 22px;text-align:center;margin-bottom:9vh;
+  }
+  .hero-series{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-dim);margin-bottom:14px;
+  }
+  .hero-title{
+    font-size:clamp(34px,6.4vw,72px);
+    font-weight:700;letter-spacing:-.015em;line-height:1.05;
+    margin-bottom:16px;
+  }
+  .hero-promise{
+    font-size:clamp(15px,2vw,19px);color:var(--ink-dim);
+    max-width:680px;margin:0 auto 8px;
+  }
+  .hero-promise b{color:var(--ink);font-weight:600}
+  .hero-thesis{
+    font-size:clamp(13px,1.6vw,15px);color:var(--ink-faint);
+    max-width:600px;margin:0 auto;
+  }
+  .scroll-cue{
+    position:absolute;bottom:2.6vh;left:50%;transform:translateX(-50%);
+    z-index:5;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--ink-faint);animation:cue 2.6s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{opacity:.35}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+  /* ---------- the scrolly stage ---------- */
+  #scrolly{
+    position:relative;display:grid;
+    grid-template-columns:minmax(0,1.2fr) minmax(320px,440px);
+    max-width:1440px;margin:0 auto;
+  }
+  #graphic{
+    position:sticky;top:0;height:100vh;overflow:hidden;
+    background:linear-gradient(165deg,#0b0f14 0%,#0d1512 60%,#101c15 100%);
+  }
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage-veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to right,rgba(11,15,20,0) 82%,rgba(11,15,20,.55) 100%);
+  }
+  .stage-fallback{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    flex-direction:column;gap:10px;text-align:center;
+    color:var(--ink-faint);font-size:13px;letter-spacing:.06em;padding:0 30px;
+    background:
+      radial-gradient(ellipse 55% 40% at 30% 35%,rgba(242,178,74,.08),transparent 70%),
+      radial-gradient(ellipse 50% 40% at 70% 70%,rgba(70,199,138,.07),transparent 70%),
+      linear-gradient(165deg,#0b0f14,#10161e);
+  }
+  .stage-fallback.show{display:flex}
+  .stage-fallback .fb-scene{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);
+  }
+
+  /* labels overlay — positioned by view-projection each frame */
+  #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .lbl{
+    position:absolute;transform:translate(-50%,-130%);
+    display:none;align-items:center;gap:7px;white-space:nowrap;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);background:rgba(13,18,25,.78);
+    border:1px solid var(--line);border-radius:99px;padding:4px 11px;
+    opacity:0;transition:opacity .5s ease;
+  }
+  .lbl.on{display:inline-flex;opacity:1}
+  .lbl .dot{width:7px;height:7px;border-radius:50%;flex:none}
+
+  /* HUD — the two live meters */
+  #hud{
+    position:absolute;left:18px;top:58px;z-index:6;width:min(310px,72vw);
+    background:rgba(13,18,25,.82);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px 12px;backdrop-filter:blur(4px);
+  }
+  .hud-meter{margin-bottom:12px}
+  .hud-meter:last-of-type{margin-bottom:8px}
+  .hud-label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-dim);margin-bottom:5px;font-weight:600;
+  }
+  .hud-label b{font-size:15px;letter-spacing:0;color:var(--ink);font-weight:700}
+  .hud-track{
+    height:6px;border-radius:3px;background:rgba(36,49,65,.9);overflow:hidden;
+  }
+  .hud-fill{
+    height:100%;border-radius:3px;width:0;
+    transition:width .9s cubic-bezier(.25,.7,.3,1),background-color .9s ease;
+  }
+  #confFill{background:var(--c-suspected);width:0}
+  #leafFill{background:var(--c-aggregated);width:0}
+  .hud-sub{font-size:10.5px;color:var(--ink-faint);margin-top:5px;line-height:1.45;min-height:1.4em}
+  .hud-stage{
+    border-top:1px solid var(--line);padding-top:9px;margin-top:2px;
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;color:var(--ink-dim);letter-spacing:.04em;
+  }
+  .hud-stage .cat-chip{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+    border:1px solid;border-radius:99px;padding:2px 8px;
+  }
+  .hud-stage .cat-chip .dot{width:6px;height:6px;border-radius:50%}
+
+  /* ---------- steps column ---------- */
+  #steps{padding:26vh 22px 34vh;position:relative;z-index:4}
+  .step{min-height:84vh;display:flex;align-items:center;padding:6vh 0}
+  .step-card{
+    width:100%;background:var(--panel);border:1px solid var(--line);
+    border-left:3px solid var(--line);
+    border-radius:12px;padding:22px 24px 18px;
+    transition:border-color .3s ease,box-shadow .3s ease,opacity .3s ease;
+    opacity:.55;
+  }
+  .step.active .step-card{opacity:1;box-shadow:0 8px 34px rgba(0,0,0,.35)}
+  .step-kicker{
+    display:flex;align-items:center;gap:10px;margin-bottom:10px;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);
+    flex-wrap:wrap;
+  }
+  .step-kicker .cat-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:9.5px;letter-spacing:.12em;font-weight:700;
+    border:1px solid;border-radius:99px;padding:2px 9px;
+  }
+  .step-kicker .cat-chip .dot{width:6px;height:6px;border-radius:50%}
+  .step-kicker .num{margin-left:auto}
+  .step-card h3{
+    font-size:19px;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em;margin-bottom:10px;line-height:1.3;
+  }
+  .step-card p{color:var(--ink-dim);font-size:14.5px;margin-bottom:10px}
+  .step-card p strong{color:var(--ink)}
+  .step-card p:last-of-type{margin-bottom:0}
+  .step-card .quote{
+    border-left:2px solid var(--c-misdiagnosed);padding-left:14px;
+    font-style:italic;color:var(--ink);
+  }
+
+  /* "§ The working" — the per-step expandable detail */
+  .step-card details{
+    margin-top:14px;border-top:1px solid var(--line);padding-top:10px;
+  }
+  .step-card summary{
+    cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;user-select:none;
+  }
+  .step-card summary::-webkit-details-marker{display:none}
+  .step-card summary .sig{font-size:13px;font-weight:400}
+  .step-card summary::after{content:"+";font-size:13px;color:var(--ink-faint)}
+  .step-card details[open] summary::after{content:"−"}
+  .rec-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .rec-grid h5{
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:3px;font-weight:700;
+  }
+  .rec-grid p{font-size:13px;color:var(--ink-dim);margin:0;line-height:1.55}
+  .rec-num{
+    display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+  }
+  .rec-num .chip{
+    font-size:11px;letter-spacing:.02em;color:var(--ink);
+    border:1px solid var(--line);border-radius:8px;padding:6px 10px;line-height:1.3;
+  }
+  .rec-num .chip b{font-size:15px;font-weight:700}
+  .rec-cat{
+    margin-top:12px;font-size:12px;color:var(--ink-faint);line-height:1.5;
+    border-top:1px dashed var(--line);padding-top:10px;
+  }
+  .rec-cat b{font-weight:700}
+
+  /* ---------- outro sections ---------- */
+  main{position:relative;z-index:2;background:var(--bg)}
+  section.outro-sec{max-width:960px;margin:0 auto;padding:72px 22px}
+  .sec-label{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px;font-weight:600;
+  }
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em;margin-bottom:18px;line-height:1.2}
+  .lede{font-size:clamp(15px,1.9vw,18px);color:var(--ink-dim);max-width:780px;margin-bottom:18px}
+  section.outro-sec p{color:var(--ink-dim);max-width:780px;margin-bottom:14px;font-size:15px}
+  section.outro-sec p strong{color:var(--ink)}
+
+  /* stat cards */
+  .budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+  .budget .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:22px 22px 18px;position:relative;overflow:hidden;
+  }
+  .stat .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .stat .num{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+  .stat .unit{font-size:14px;color:var(--ink-dim);font-weight:500}
+  .stat .desc{font-size:13px;color:var(--ink-faint);margin-top:8px;line-height:1.5}
+  .stat .scope{
+    display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-faint);
+    border:1px solid var(--line);border-radius:99px;padding:3px 10px;
+  }
+
+  /* the stated thesis */
+  .statement{
+    border-left:3px solid var(--c-confirmed);
+    padding:6px 0 6px 22px;margin-top:10px;max-width:780px;
+  }
+  .statement p{font-size:17px;color:var(--ink)}
+
+  /* ---------- confidence statement ---------- */
+  .conf-box{
+    border:1px solid rgba(70,199,138,.45);
+    border-left:4px solid var(--c-confirmed);
+    background:linear-gradient(135deg,rgba(70,199,138,.07),rgba(70,199,138,.015));
+    border-radius:10px;padding:26px 28px;margin-top:6px;
+  }
+  .conf-box h3{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--c-confirmed);margin-bottom:14px;font-weight:700;
+  }
+  .conf-box .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 26px}
+  .conf-box h4{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);margin:10px 0 6px;font-weight:700;
+  }
+  .conf-box ul{list-style:none}
+  .conf-box li{
+    padding:7px 0 7px 24px;position:relative;
+    color:var(--ink-dim);font-size:14px;line-height:1.55;
+  }
+  .conf-box .can li::before{
+    content:"✓";position:absolute;left:2px;top:7px;
+    color:var(--c-confirmed);font-weight:700;font-size:13px;
+  }
+  .conf-box .cannot li::before{
+    content:"✕";position:absolute;left:2px;top:7px;
+    color:var(--c-misdiagnosed);font-weight:700;font-size:13px;
+  }
+  .conf-box .fine{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+
+  /* ---------- prev / next pager ---------- */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    max-width:960px;margin:0 auto;padding:0 22px 12px;
+  }
+  .pager a{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .pager a:hover{border-color:#3a4d63;text-decoration:none;transform:translateY(-2px)}
+  .pager .dir{
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:6px;
+  }
+  .pager .dest{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .pager .next{text-align:right}
+  @media (max-width:560px){.pager{grid-template-columns:1fr}}
+  .hublink{max-width:960px;margin:0 auto;padding:0 22px 40px;text-align:center}
+  .hublink a{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);
+  }
+
+  footer.page-end{
+    max-width:960px;margin:0 auto;padding:20px 22px 90px;
+    font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);
+  }
+
+  /* ---------- responsive: stack the scrolly ---------- */
+  @media (max-width:900px){
+    #scrolly{grid-template-columns:1fr}
+    #graphic{height:52vh;min-height:380px}
+    .stage-veil{background:linear-gradient(to bottom,rgba(11,15,20,0) 70%,rgba(11,15,20,.7) 100%)}
+    #hud{left:12px;top:52px;width:min(270px,70vw);padding:11px 13px 9px}
+    #steps{padding:8vh 16px 20vh}
+    .step{min-height:76vh}
+  }
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<div class="kicker">
+  <span><b>Kaswari AgTech</b> · AegisBlight · The Six-Leaf Correction</span>
+  <span>Piece 3 of 9</span>
+</div>
+<div class="footer-mark">© Kaswari AgTech</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="hero">
+  <div class="hero-veil"></div>
+  <div class="hero-copy">
+    <div class="hero-series">Kaswari AgTech Confidence Report · Piece 3 · Signature journey</div>
+    <h1 class="hero-title">The Six-Leaf Correction</h1>
+    <p class="hero-promise"><b>One photo, one leaf, one confident answer.</b> Follow a smallholder's cassava photo through PlantVillage Nuru — and watch a number that looks trustworthy get revealed as a coin-flip, then earn its confidence back honestly.</p>
+    <p class="hero-thesis">The AI never got smarter. Researchers just learned how many photos it takes to trust it. This piece walks that sentence, one leaf at a time, with two meters running.</p>
+  </div>
+  <div class="scroll-cue">Scroll to begin the journey</div>
+</div>
+
+<main>
+
+<!-- ================= SCROLLY: STICKY STAGE + STEPS ================= -->
+<div id="scrolly">
+  <div id="graphic">
+    <canvas id="gl"></canvas>
+    <div class="stage-fallback" id="fallback">
+      <span>The 3D journey could not load in this browser.</span>
+      <span class="fb-scene" id="fbScene">Scene · a cassava leaf under a smartphone camera</span>
+      <span>The meters and every figure still work — keep scrolling.</span>
+    </div>
+    <div id="labels"></div>
+    <div class="stage-veil"></div>
+    <div id="hud">
+      <div class="hud-meter">
+        <div class="hud-label"><span>Confidence you can trust</span><b id="confPct">—</b></div>
+        <div class="hud-track"><div class="hud-fill" id="confFill"></div></div>
+        <div class="hud-sub" id="confNote">The tool hasn't spoken yet.</div>
+      </div>
+      <div class="hud-meter">
+        <div class="hud-label"><span>Leaves sampled</span><b id="leafPct">0</b></div>
+        <div class="hud-track"><div class="hud-fill" id="leafFill"></div></div>
+        <div class="hud-sub" id="leafNote">The only thing that will change.</div>
+      </div>
+      <div class="hud-stage">
+        <span class="cat-chip" id="stageChip"><span class="dot"></span><span id="stageCat">Suspected</span></span>
+        <span id="stageName">The smallholding</span>
+      </div>
+    </div>
+  </div>
+  <div id="steps">
+    <noscript>
+      <p style="padding:24px;color:#9db0c2;font-size:14px">This journey is interactive and needs JavaScript. Every figure it relies on is restated in plain text further down the page.</p>
+    </noscript>
+    <!-- step cards are generated from the STAGES array below -->
+  </div>
+</div>
+
+<!-- ================= THE FIGURES, RESTATED ================= -->
+<section class="outro-sec" id="figures">
+  <div class="sec-label">The figures, restated</div>
+  <h2>What the field study actually found</h2>
+  <p class="lede">Every number the journey used is below, in plain text, with its scope attached. They are the measured accuracies from a <strong>2020 field study in Frontiers in Plant Science</strong>, which tested PlantVillage Nuru against cassava mosaic disease (CMD) and cassava brown streak disease (CBSD) in real fields in Kenya and Tanzania.</p>
+  <div class="budget">
+    <div class="stat">
+      <div class="bar" style="background:var(--c-misdiagnosed)"></div>
+      <div class="num">59<span class="unit">%</span></div>
+      <div class="desc"><strong style="color:var(--ink)">Single-leaf CMD.</strong> One photo of one leaf identified cassava mosaic disease correctly 59% of the time — a lean, not a certainty.</div>
+      <span class="scope">Single leaf · field study</span>
+    </div>
+    <div class="stat">
+      <div class="bar" style="background:var(--c-misdiagnosed)"></div>
+      <div class="num">21<span class="unit">%</span></div>
+      <div class="desc"><strong style="color:var(--ink)">Single-leaf CBSD.</strong> For cassava brown streak — the disease that rots the edible root — one leaf managed just 21%.</div>
+      <span class="scope">Single leaf · field study</span>
+    </div>
+    <div class="stat">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="num">93<span class="unit">%</span></div>
+      <div class="desc"><strong style="color:var(--ink)">Six-leaf CMD.</strong> Six photos — three upper, three lower — lifted CMD accuracy from 59% to 93% with the same app.</div>
+      <span class="scope">Six leaves · field study</span>
+    </div>
+    <div class="stat">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="num">73<span class="unit">%</span></div>
+      <div class="desc"><strong style="color:var(--ink)">Six-leaf CBSD.</strong> The 21% disease reached 73% under the six-leaf protocol — imperfect, but trustworthy.</div>
+      <span class="scope">Six leaves · field study</span>
+    </div>
+  </div>
+  <p style="margin-top:22px">Underneath those headline figures sits the texture that makes the story honest: accuracy tracked <strong>symptom severity</strong>. On mild, early symptoms — precisely the stage where acting early saves the crop — single-leaf accuracy fell as low as <strong>13–37%</strong>. On clearer, intermediate symptoms it reached up to <strong>83%</strong>. The tool saw best once the damage was already plain, and worst when a farmer most needed a warning. That is the honest reason the confidence meter's fall is drawn as a crash, not a gentle slope.</p>
+</section>
+
+<!-- ================= THE CORRECTION, STATED PLAINLY ================= -->
+<section class="outro-sec" id="thesis">
+  <div class="sec-label">The correction, stated plainly</div>
+  <h2>What changed — and what did not</h2>
+  <p>Between 59% and 93%, nothing about the model changed. No retraining, no new architecture, no smarter machine. The same offline neural network — <strong>Nuru</strong>, Swahili for "light", running inside the PlantVillage app on an ordinary phone — returned a far more trustworthy answer for one reason only: it was <strong>asked six times instead of once</strong>, across three upper and three lower leaves, and its calls were aggregated.</p>
+  <div class="statement">
+    <p><strong>The correction isn't "the AI got smarter." It's "the humans learned how many photos to take."</strong> That is a genuinely different, and arguably more honest, kind of technology-adoption story than accuracy-improves-over-time — the tool was always this good and this limited; what was missing was the protocol for using it safely.</p>
+  </div>
+  <p style="margin-top:18px">The study said the first half of that sentence in its own words: <span class="quote" style="border:0;padding:0">single-leaf diagnoses using a smartphone app such as PlantVillage Nuru are unreliable.</span> The confidence bar on the farmer's screen never carried that caveat. A displayed confidence is not a measured accuracy — and for a reader of AegisBlight, that gap is the whole operating lesson: an on-screen number can look certain and still be a coin-flip until someone measures it against the ground.</p>
+</section>
+
+<!-- ================= CONFIDENCE STATEMENT ================= -->
+<section class="outro-sec" id="confidence">
+  <div class="sec-label">Confidence Statement</div>
+  <h2>What this piece can and cannot carry</h2>
+  <p class="lede">The standing discipline of this collection: every piece closes by disclosing, in plain language, what its material supports.</p>
+  <div class="conf-box">
+    <h3>Confidence Statement · The Six-Leaf Correction</h3>
+    <div class="cols">
+      <div>
+        <h4>This piece supports</h4>
+        <ul class="can">
+          <li>The measured accuracy figures as reported by the <strong style="color:var(--ink)">2020 Frontiers in Plant Science field study</strong> in Kenya and Tanzania: single-leaf 59% (CMD) and 21% (CBSD); six-leaf 93% (CMD) and 73% (CBSD); 13–37% on mild symptoms against up to 83% on intermediate.</li>
+          <li>The study's stated conclusion that <strong style="color:var(--ink)">single-leaf diagnoses with PlantVillage Nuru are unreliable</strong>, and that a six-leaf protocol (three upper, three lower) substantially improves them.</li>
+          <li>The distinction between a tool's <strong style="color:var(--ink)">displayed confidence</strong> and its <strong style="color:var(--ink)">measured accuracy</strong> — the gap this journey dramatises.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>It does not support</h4>
+        <ul class="cannot">
+          <li>Treating these figures as Nuru's accuracy <strong style="color:var(--ink)">today</strong>, on other crops, or under other diseases. They are one study, on cassava, on two viral diseases, at that time.</li>
+          <li>Reading the confidence meter as a live measurement. Its fall and recovery are <strong style="color:var(--ink)">directional</strong>, calibrated to the cited figures — a shape, not a datum.</li>
+          <li>Any claim that six leaves make the tool <strong style="color:var(--ink)">infallible</strong>. 73% on CBSD is better, not perfect, and the piece says so.</li>
+          <li>Generalising a Kenya/Tanzania field result to every deployment context or every smallholder's conditions.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Kenya and Tanzania sit outside Kaswari's thirteen territories; per the collection's case-study policy, the journey goes where the real story was measured. PlantVillage Nuru is a grassroots-AI counter-model to the institutional sources graded elsewhere in this layer — cited here, graded nowhere. Full citation in Piece 9, "Watch List".</p>
+  </div>
+  <p style="margin-top:22px">One tool, measured honestly, earned its confidence by being used differently. The next piece widens the lens to the institutions — asking the same question, "is there an outbreak?", of three structurally different ways of watching.</p>
+</section>
+
+</main>
+
+<!-- ================= PREV / NEXT ================= -->
+<nav class="pager">
+  <a href="aegisblight-two-names.html">
+    <div class="dir">← Previous · Piece 2</div>
+    <div class="dest">Two Names, One Blight</div>
+  </a>
+  <a class="next" href="aegisblight-three-ways.html">
+    <div class="dir">Next · Piece 4 →</div>
+    <div class="dest">Three Ways of Watching</div>
+  </a>
+</nav>
+<div class="hublink"><a href="index.html">↑ Back to the AegisBlight hub</a></div>
+
+<footer class="page-end">
+  Kaswari AgTech Confidence Report — AegisBlight™ · Piece 3 of 9 · Accuracy figures are from a 2020 field study in Frontiers in Plant Science testing PlantVillage Nuru against CMD and CBSD in Kenya and Tanzania, cited in full in Piece 9, "Watch List". The confidence meter is directional, not a measurement.
+</footer>
+
+<!-- ================= JOURNEY ENGINE ================= -->
+<script src="https://code.playcanvas.com/playcanvas-stable.min.js" onerror="window.__noPC=true"></script>
+<script>
+(function(){
+  "use strict";
+
+  // ---------- palette (the five-category ontology, AegisBlight meanings) ----------
+  var PAL = {
+    confirmed:    "#46c78a",
+    aggregated:   "#39d0c8",
+    misdiagnosed: "#ef6a5a",
+    suspected:    "#f2b24a",
+    undetected:   "#e368b8"
+  };
+  var CAT_NAME = {
+    confirmed:    "Confirmed",
+    aggregated:   "Aggregated",
+    misdiagnosed: "Misdiagnosed",
+    suspected:    "Suspected",
+    undetected:   "Undetected"
+  };
+  var CAT_DEF = {
+    confirmed:    "a lab-verified diagnosis — trustworthy enough to act on.",
+    aggregated:   "several readings consolidated into one call.",
+    misdiagnosed: "a wrong call — the reading the field study found unreliable.",
+    suspected:    "flagged, displayed by the tool, but not verified against the ground.",
+    undetected:   "a symptom that never registers — missed entirely."
+  };
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ============================================================
+  // STAGES — the single data array that drives everything:
+  // cards, camera keyframes, labels, the two meters, screen swaps.
+  // conf: the "confidence you can trust" meter (null = no reading).
+  // leaves: the "leaves sampled" meter (0..6).
+  // screen: which phone-screen texture shows this step.
+  // ============================================================
+  var STAGES = [
+    {
+      id:"field", cat:"suspected", tag:"Kenya / Tanzania · the smallholding",
+      title:"One farmer, one phone, one plant",
+      body:"On a cassava smallholding, a farmer lifts a phone to a leaf. Inside the phone is <strong>PlantVillage Nuru</strong> — Nuru is Swahili for <em>light</em> — an offline neural network that reads crop disease from a photo, no signal required. Cassava is a staple root for hundreds of millions of people; catching disease early is the whole game. The tool hasn't spoken yet. The meters are blank.",
+      what:"A smallholder in Nuru's real deployment geography opens the PlantVillage app and points the camera at a cassava leaf. Everything that follows happens to this one diagnosis.",
+      why:"Nothing measured yet. The meter starts blank, not high — because a confident-looking number and a trustworthy one are, as this piece will show, not the same thing.",
+      conf:null, confNote:"The tool hasn't spoken yet.",
+      leaves:0, leavesNote:"The only thing that will change.",
+      screen:"live",
+      kf:{ pos:[-4.6,4.6,12.6], look:[-1.2,2.3,0] },
+      labels:[
+        { p:[0,4.6,0.5], t:"PlantVillage Nuru", cat:"suspected" }
+      ]
+    },
+    {
+      id:"oneleaf", cat:"suspected", tag:"The photo",
+      title:"One leaf, one photo",
+      body:"The farmer frames a single leaf and taps. Nuru scans the frame and, in under a second, returns a call. On the leaf: the pale, blotchy mottling of <strong>cassava mosaic disease</strong>. On the screen: a diagnosis, and a confidence bar sitting reassuringly high. This is the moment the whole piece turns on — a number that <em>looks</em> like certainty.",
+      what:"A single-leaf capture. The model runs on-device and displays a class label and a confidence value drawn from its own output — the kind of number a user naturally reads as 'how right this is'.",
+      why:"The displayed confidence is the model's internal certainty about the pixels in one frame. It is not, and never claimed to be, its accuracy against a lab test. That distinction is about to matter enormously.",
+      conf:92, confNote:"As the app displays it — and it looks certain.",
+      leaves:1, leavesNote:"One leaf. One witness.",
+      screen:"cmd",
+      kf:{ pos:[0.6,3.1,7.5], look:[0,2.5,0.05] },
+      labels:[
+        { p:[0,2.2,0.6], t:"One leaf · one photo", cat:"suspected" }
+      ]
+    },
+    {
+      id:"sure", cat:"suspected", tag:"What the farmer sees",
+      title:"The app is sure",
+      body:"<strong>Cassava Mosaic Disease.</strong> The confidence bar is high and the answer is instant. To the farmer holding the phone, this is the diagnosis — clear, confident, actionable. And it might be right. But the only thing the screen has actually told us is how sure the model is of itself. Whether that certainty is <em>earned</em> is a question the screen cannot answer. Someone has to go and check.",
+      what:"The app presents a single, confident-looking verdict. Nothing on screen distinguishes a displayed confidence from a measured accuracy — the farmer sees one number and reads it as both.",
+      why:"This is the trap in miniature: borrowed authority. A crisp interface and a high bar read as reliability. Reliability is something only a field test against the lab can establish — which is exactly what researchers did next.",
+      conf:92, confNote:"Displayed confidence — high, instant, unverified.",
+      leaves:1, leavesNote:"Still one leaf.",
+      screen:"cmd",
+      kf:{ pos:[0.25,2.85,6.1], look:[0,2.5,0.12] },
+      labels:[
+        { p:[0,1.9,0.6], t:"Displayed confidence", cat:"suspected" }
+      ]
+    },
+    {
+      id:"cmd59", cat:"misdiagnosed", tag:"The field study · CMD",
+      title:"Single-leaf CMD: 59%",
+      body:"In 2020, researchers took Nuru into real fields in Kenya and Tanzania and checked its single-leaf calls against laboratory diagnosis. For cassava mosaic disease, one leaf was right <strong>59% of the time</strong>. The confidence bar never moved — but the truth behind it was close to a coin-flip with a lean. The meter now drops from what the app <em>displayed</em> to what the field <em>measured</em>.",
+      what:"A controlled field validation: Nuru's single-leaf CMD diagnoses were compared to confirmed lab results across many plants and conditions.",
+      why:"59% is the honest number. The gap between it and the 90-odd on screen isn't a bug in the model — it is the difference between a model's confidence in one image and its accuracy across the messy variety of a real crop.",
+      conf:59, confNote:"Measured single-leaf accuracy — CMD.",
+      leaves:1, leavesNote:"One leaf did this.",
+      screen:"cmd",
+      kf:{ pos:[-2.5,3.35,9.1], look:[-1.6,2.6,0] },
+      labels:[
+        { p:[-4.5,3.0,0.2], t:"CMD — 59%", cat:"misdiagnosed" },
+        { p:[0,2.0,0.6], t:"One leaf", cat:"misdiagnosed" }
+      ]
+    },
+    {
+      id:"cbsd21", cat:"misdiagnosed", tag:"The field study · CBSD",
+      title:"Cassava brown streak: 21%",
+      body:"Now the harder disease. Cassava brown streak — <strong>CBSD</strong> — rots the tuber underground, often while the plant above still looks passable. It is the costlier one to miss. Its foliar symptom is a feathery yellowing along the veins, streaked with brown. On a single leaf, Nuru identified it <strong>21% of the time</strong>. On the disease that matters most, one photo was worse than a guess. The study's verdict, in its own words:",
+      quote:"single-leaf diagnoses using a smartphone app such as PlantVillage Nuru are unreliable.",
+      what:"The same single-leaf validation, now for CBSD — whose leaf symptoms are subtler and more easily confused with nutrient stress or other damage.",
+      why:"21% is barely one call in five. For a disease whose damage hides in the root, a single-leaf reading is not an early-warning system; it is a false sense of one.",
+      conf:21, confNote:"Measured single-leaf accuracy — CBSD.",
+      leaves:1, leavesNote:"Still one leaf.",
+      screen:"cbsd",
+      kf:{ pos:[-1.4,3.0,7.3], look:[-1.0,2.5,0.1] },
+      labels:[
+        { p:[0,3.3,0.5], t:"CBSD — 21%", cat:"misdiagnosed" }
+      ]
+    },
+    {
+      id:"mild", cat:"undetected", tag:"Worst when it matters most",
+      title:"Blind exactly when you need it",
+      body:"Accuracy tracked how obvious the symptoms were. On <strong>mild, early symptoms</strong> — the stage where acting early actually saves the crop — Nuru scored as low as <strong>13–37%</strong>. On clearer, <strong>intermediate</strong> symptoms it climbed to as high as <strong>83%</strong>. Read that the honest way round: the tool sees best once the damage is already plain, and worst at the moment a warning would be worth most. The early cases don't get misdiagnosed so much as <em>missed</em>.",
+      what:"Accuracy was broken down by symptom severity. Faint, early-stage infection — visually ambiguous — is where single-leaf calls failed most often.",
+      why:"This is the 'undetected' category made concrete: the mildest, earliest, most-worth-catching cases are the ones a single leaf is least able to see. Detection is easiest exactly when it is least useful.",
+      conf:13, confNote:"Mild-symptom floor — the early warning that isn't.",
+      leaves:1, leavesNote:"One leaf, worst case.",
+      screen:"cbsd",
+      kf:{ pos:[-3.7,3.2,7.4], look:[-4.4,2.5,0.1] },
+      labels:[
+        { p:[-4.5,3.4,0.2], t:"Mild: 13–37%", cat:"undetected" },
+        { p:[-4.5,1.5,0.2], t:"Intermediate: up to 83%", cat:"undetected" }
+      ]
+    },
+    {
+      id:"whitefly", cat:"suspected", tag:"Why one leaf lies",
+      title:"The whitefly's uneven work",
+      body:"Why is one leaf such a poor witness? Because of how the disease arrives. Both CMD and CBSD ride the same vector — the <strong>whitefly, <em>Bemisia tabaci</em></strong>. It seeds infection unevenly across a plant: symptoms differ from leaf to leaf, and between the upper and lower canopy. A single leaf is a single sample of a patchy, insect-driven process. Ask one leaf, and you have asked exactly one witness to a crime that happened all over the plant.",
+      what:"The shared insect vector distributes viral infection non-uniformly. Symptom expression varies by leaf age and canopy position, so any one leaf is an unrepresentative sample.",
+      why:"The unreliability isn't really the model's fault — it's a sampling problem. The biology guarantees that one leaf under-represents the plant. That reframing is what points straight at the fix.",
+      conf:21, confNote:"Still one witness — the ceiling of a single leaf.",
+      leaves:1, leavesNote:"One sample of a patchy process.",
+      screen:"cbsd",
+      kf:{ pos:[3.5,3.3,8.0], look:[4.2,2.7,0.4] },
+      labels:[
+        { p:[4.2,4.0,0.4], t:"Bemisia tabaci", cat:"suspected" },
+        { p:[4.2,1.4,0.4], t:"the shared vector", cat:"suspected" }
+      ]
+    },
+    {
+      id:"sixleaf", cat:"aggregated", tag:"The correction",
+      title:"Six leaves — three upper, three lower",
+      body:"The fix was not a new model. It was a <strong>protocol</strong>. Photograph six leaves — <strong>three from the upper canopy, three from the lower</strong> — and let the app aggregate the calls into one diagnosis. Same tool, same day, same phone, same farmer. The <em>Leaves sampled</em> meter finally moves: from one to six. It is the only thing in this entire journey that changes.",
+      what:"The recommended six-leaf sampling protocol: three upper and three lower leaves, each photographed, the model's per-leaf outputs combined into a single, more robust call.",
+      why:"Six samples of a patchy process describe the plant far better than one. This is aggregation in the layer's exact sense — several readings consolidated into one call — and it is doing real epistemic work, not cosmetic.",
+      conf:65, confNote:"Six samples, aggregating — the number starts to earn itself.",
+      leaves:6, leavesNote:"Three upper. Three lower. The only change.",
+      screen:"six",
+      kf:{ pos:[0,5.7,13.6], look:[0,4.3,-0.1] },
+      labels:[
+        { p:[0,6.0,-0.1], t:"Three upper · three lower", cat:"aggregated" }
+      ]
+    },
+    {
+      id:"earned", cat:"confirmed", tag:"The field study · six-leaf",
+      title:"The same tool reaches 93% and 73%",
+      body:"With six leaves, cassava mosaic disease accuracy rose from 59% to <strong>93%</strong>. Cassava brown streak — the 21% disease, the one that matters most — reached <strong>73%</strong>. This piece won't pretend 73% is perfect; it isn't. But it is a confidence a farmer, an agronomist, or a biosecurity feed can actually bank. The meter climbs to a high number that, this time, was earned.",
+      what:"Under the six-leaf protocol, validated accuracy: 93% for CMD (from 59%) and 73% for CBSD (from 21%) — the same app, the same fields, more leaves.",
+      why:"No error was removed from the model — it never changed. The improvement came from sampling the plant properly. The confidence is now trustworthy because the method behind it is sound.",
+      conf:93, confNote:"Six-leaf accuracy — 93% CMD · 73% CBSD.",
+      leaves:6, leavesNote:"Six leaves earned this.",
+      screen:"six",
+      kf:{ pos:[0,4.7,10.6], look:[0,3.9,-0.2] },
+      labels:[
+        { p:[0,6.0,-0.1], t:"93% CMD · 73% CBSD", cat:"confirmed" }
+      ]
+    },
+    {
+      id:"punchline", cat:"confirmed", tag:"The correction, stated plainly",
+      title:"The AI didn't get smarter",
+      body:"Nothing about the model changed between 59% and 93%. No retraining, no new architecture. What changed is that people learned <strong>how many photos it takes to trust it</strong>. That is the honest shape of this correction — not the machine improving, but its users discovering the protocol that makes it safe to believe. A displayed confidence looked certain from the first leaf. A trustworthy one took six.",
+      what:"The final reading: confidence, earned. The same neural network, used with a sampling protocol that matches the biology of the disease.",
+      why:"The lesson generalises past cassava. Any tool that shows you a confident number is telling you about itself, not about the world — until someone measures it, and finds the protocol that makes the number mean what it looks like it means.",
+      conf:93, confNote:"Earned — and only because the protocol was found.",
+      leaves:6, leavesNote:"The number of photos that changed everything.",
+      screen:"six",
+      kf:{ pos:[0.5,3.0,6.7], look:[0,2.5,0.1] },
+      labels:[
+        { p:[0,1.9,0.6], t:"Confidence, earned", cat:"confirmed" }
+      ]
+    }
+  ];
+
+  // ---------- small helpers ----------
+  function hexRGBA(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + a + ")";
+  }
+
+  // ============================================================
+  // BUILD THE STEP CARDS from STAGES
+  // ============================================================
+  var stepsEl = document.getElementById("steps");
+  STAGES.forEach(function(st, i){
+    var col = PAL[st.cat];
+    var sec = document.createElement("section");
+    sec.className = "step";
+    sec.setAttribute("data-i", i);
+    var bodyHtml = '<p>' + st.body + '</p>';
+    if (st.quote) bodyHtml += '<p class="quote">' + st.quote + '</p>';
+    // per-step numeric chips for the reveal / correction steps
+    var chips = "";
+    if (st.id === "cmd59") chips = chip("Displayed", "~92%", PAL.suspected) + chip("Measured", "59%", PAL.misdiagnosed);
+    else if (st.id === "cbsd21") chips = chip("Single-leaf CBSD", "21%", PAL.misdiagnosed);
+    else if (st.id === "mild") chips = chip("Mild symptoms", "13–37%", PAL.undetected) + chip("Intermediate", "up to 83%", PAL.suspected);
+    else if (st.id === "earned") chips = chip("CMD", "59% → 93%", PAL.confirmed) + chip("CBSD", "21% → 73%", PAL.confirmed);
+    var chipHtml = chips ? '<div class="rec-num">' + chips + '</div>' : "";
+    sec.innerHTML =
+      '<div class="step-card" style="--cat:' + col + '">' +
+        '<div class="step-kicker">' +
+          '<span class="cat-chip" style="color:' + col + ';border-color:' + hexRGBA(col,0.5) + '">' +
+            '<span class="dot" style="background:' + col + '"></span>' + CAT_NAME[st.cat] +
+          '</span>' +
+          '<span>' + st.tag + '</span>' +
+          '<span class="num">Step ' + (i+1) + ' of ' + STAGES.length + '</span>' +
+        '</div>' +
+        '<h3>' + st.title + '</h3>' +
+        bodyHtml +
+        '<details>' +
+          '<summary><span class="sig">§</span> The working</summary>' +
+          '<div class="rec-grid">' +
+            '<div><h5>What happens at this step</h5><p>' + st.what + '</p></div>' +
+            '<div><h5>Where confidence is won or lost</h5><p>' + st.why + '</p></div>' +
+          '</div>' +
+          chipHtml +
+          '<div class="rec-cat">Ontology: <b style="color:' + col + '">' +
+            CAT_NAME[st.cat].toLowerCase() + '</b> — ' + CAT_DEF[st.cat] + '</div>' +
+        '</details>' +
+      '</div>';
+    stepsEl.appendChild(sec);
+  });
+  function chip(label, val, col){
+    return '<span class="chip"><b style="color:' + col + '">' + val + '</b> · ' + label + '</span>';
+  }
+  var stepEls = Array.prototype.slice.call(document.querySelectorAll(".step"));
+
+  // ============================================================
+  // HUD METERS + ACTIVE-STEP STATE (independent of the 3D engine)
+  // ============================================================
+  var confPct  = document.getElementById("confPct");
+  var confFill = document.getElementById("confFill");
+  var confNote = document.getElementById("confNote");
+  var leafPct  = document.getElementById("leafPct");
+  var leafFill = document.getElementById("leafFill");
+  var leafNote = document.getElementById("leafNote");
+  var stageChip = document.getElementById("stageChip");
+  var stageCat  = document.getElementById("stageCat");
+  var stageName = document.getElementById("stageName");
+  var fbScene   = document.getElementById("fbScene");
+
+  var activeIdx = 0;
+  var camTargetIdx = 0;   // read by the 3D loop
+  var screenApply = null; // set by the 3D build to swap phone screens
+
+  function setActive(i){
+    if (i === activeIdx && stepEls[i].classList.contains("active")) return;
+    activeIdx = i;
+    camTargetIdx = i;
+    var st = STAGES[i];
+    var col = PAL[st.cat];
+
+    stepEls.forEach(function(el, j){
+      el.classList.toggle("active", j === i);
+      el.querySelector(".step-card").style.borderLeftColor =
+        (j === i) ? PAL[STAGES[j].cat] : "var(--line)";
+    });
+
+    // confidence meter — V-shaped, colour driven straight by the ontology
+    if (st.conf === null){
+      confPct.textContent = "—";
+      confFill.style.width = "0%";
+    } else {
+      confPct.textContent = st.conf + "%";
+      confFill.style.width = st.conf + "%";
+      confFill.style.backgroundColor = col;
+    }
+    confNote.textContent = st.confNote;
+
+    // leaves-sampled meter — the one thing that changes
+    leafPct.textContent = st.leaves;
+    leafFill.style.width = (st.leaves / 6 * 100) + "%";
+    leafFill.style.backgroundColor = (st.leaves >= 6) ? PAL.confirmed : PAL.aggregated;
+    leafNote.textContent = st.leavesNote;
+
+    // stage line
+    stageChip.style.color = col;
+    stageChip.style.borderColor = hexRGBA(col, 0.5);
+    stageChip.querySelector(".dot").style.background = col;
+    stageCat.textContent = CAT_NAME[st.cat];
+    stageName.textContent = st.title;
+    if (fbScene) fbScene.textContent = "Scene · " + st.title.toLowerCase();
+
+    allLabelEls.forEach(function(l){ l.el.classList.toggle("on", l.stage === i); });
+    if (screenApply) screenApply(i);
+  }
+
+  // labels DOM
+  var labelsRoot = document.getElementById("labels");
+  var allLabelEls = [];
+  STAGES.forEach(function(st, i){
+    (st.labels || []).forEach(function(L){
+      var d = document.createElement("div");
+      d.className = "lbl";
+      d.innerHTML = '<span class="dot" style="background:' + PAL[L.cat || st.cat] + '"></span>' + L.t;
+      labelsRoot.appendChild(d);
+      allLabelEls.push({ el:d, stage:i, p:L.p });
+    });
+  });
+
+  // IntersectionObserver drives the whole journey
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          setActive(parseInt(en.target.getAttribute("data-i"), 10));
+        }
+      });
+    }, { rootMargin:"-45% 0px -45%", threshold:0 });
+    stepEls.forEach(function(el){ io.observe(el); });
+  } else {
+    var onScrollFallback = function(){
+      var mid = window.innerHeight / 2, best = 0, bestD = Infinity;
+      stepEls.forEach(function(el, j){
+        var r = el.getBoundingClientRect();
+        var d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bestD){ bestD = d; best = j; }
+      });
+      setActive(best);
+    };
+    window.addEventListener("scroll", onScrollFallback, { passive:true });
+    onScrollFallback();
+  }
+  setActive(0);
+
+  // ---------- scroll progress bar ----------
+  var barEl = document.getElementById("bar");
+  var barTick = false;
+  window.addEventListener("scroll", function(){
+    if (barTick) return;
+    barTick = true;
+    requestAnimationFrame(function(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      barEl.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+      barTick = false;
+    });
+  }, { passive:true });
+
+  // ============================================================
+  // PEST / DISEASE CANVAS TEXTURES (inlined Fable assets)
+  //   drawCassavaCMD, drawCassavaCBSD, drawWhitefly
+  // The visual heart of this piece — real, recognizable leaves
+  // and the whitefly vector, drawn straight into canvas textures.
+  // ============================================================
+  function drawCassavaCMD(ctx, w, h) {
+    var s = 0x9d2c07 >>> 0;
+    function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    function rr(a, b) { return a + (b - a) * rnd(); }
+    var GREEN_DARK = "#1c3a1e", GREEN_MID = "#356b2c", GREEN_HI = "#5a9a3c";
+    var CHLOR_1 = "#a7bd45", CHLOR_2 = "#d3c94f", CHLOR_3 = "#e6d873";
+    var bg = ctx.createRadialGradient(w * 0.42, h * 0.40, w * 0.05, w * 0.5, h * 0.5, w * 0.75);
+    bg.addColorStop(0, "#12181a"); bg.addColorStop(0.55, "#0c1013"); bg.addColorStop(1, "#06090b");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    var cx = w * 0.5, cy = h * 0.66, R = Math.min(w, h) * 0.42;
+    var baseAngles = [-170, -130, -90, -50, -10], lens = [0.80, 0.94, 1.00, 0.94, 0.80], wid = [0.30, 0.34, 0.36, 0.34, 0.30];
+    function prof(t) { return Math.sin(Math.PI * Math.pow(t, 1.35)); }
+    var lobes = [];
+    for (var i = 0; i < baseAngles.length; i++) {
+      var a = baseAngles[i] * Math.PI / 180, L = R * lens[i], Wd = R * wid[i];
+      var curl = rr(-0.16, 0.16), wob = rr(0.6, 1.1), N = 30, left = [], right = [], mid = [];
+      for (var k = 0; k <= N; k++) {
+        var t = k / N, bend = curl * Math.sin(t * Math.PI) * L * 0.4, pa = a + Math.PI / 2;
+        var ax = cx + Math.cos(a) * t * L + Math.cos(pa) * bend, ay = cy + Math.sin(a) * t * L + Math.sin(pa) * bend;
+        mid.push({ x: ax, y: ay });
+        var wv = prof(t) * (1 + 0.08 * Math.sin(t * Math.PI * 6 * wob)), hw = wv * Wd * 0.5;
+        left.push({ x: ax + Math.cos(pa) * hw, y: ay + Math.sin(pa) * hw });
+        right.push({ x: ax - Math.cos(pa) * hw, y: ay - Math.sin(pa) * hw });
+      }
+      lobes.push({ left: left, right: right, mid: mid, a: a, L: L });
+    }
+    function lobePath() {
+      var p = new Path2D();
+      for (var i = 0; i < lobes.length; i++) {
+        var lo = lobes[i];
+        p.moveTo(lo.left[0].x, lo.left[0].y);
+        for (var k = 1; k < lo.left.length; k++) p.lineTo(lo.left[k].x, lo.left[k].y);
+        for (var k2 = lo.right.length - 1; k2 >= 0; k2--) p.lineTo(lo.right[k2].x, lo.right[k2].y);
+        p.closePath();
+      }
+      return p;
+    }
+    var leaf = lobePath();
+    ctx.save(); ctx.translate(w * 0.02, h * 0.03); ctx.filter = "blur(" + (w * 0.02) + "px)";
+    ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fill(lobePath()); ctx.restore();
+    ctx.save();
+    var pg = ctx.createLinearGradient(cx, cy, cx + w * 0.02, h);
+    pg.addColorStop(0, "#6a7a2e"); pg.addColorStop(1, "#3a4a1c");
+    ctx.strokeStyle = pg; ctx.lineWidth = R * 0.045; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(cx + w * 0.03, cy + h * 0.18, cx + w * 0.06, h + 10); ctx.stroke();
+    ctx.strokeStyle = "rgba(200,220,120,0.35)"; ctx.lineWidth = R * 0.012;
+    ctx.beginPath(); ctx.moveTo(cx - 2, cy); ctx.quadraticCurveTo(cx + w * 0.028, cy + h * 0.18, cx + w * 0.055, h + 10); ctx.stroke();
+    ctx.restore();
+    ctx.save(); ctx.clip(leaf);
+    var lg = ctx.createLinearGradient(cx - R * 0.5, cy - R, cx + R * 0.5, cy + R * 0.2);
+    lg.addColorStop(0, GREEN_HI); lg.addColorStop(0.5, GREEN_MID); lg.addColorStop(1, GREEN_DARK);
+    ctx.fillStyle = lg; ctx.fillRect(0, 0, w, h);
+    for (var n = 0; n < 2600; n++) {
+      var nx = rr(cx - R, cx + R), ny = rr(cy - R * 1.1, cy + R * 0.3);
+      ctx.fillStyle = "rgba(" + (rnd() < 0.5 ? "20,40,20" : "120,150,80") + "," + rr(0.03, 0.10).toFixed(3) + ")";
+      ctx.fillRect(nx, ny, rr(1, 2.5), rr(1, 2.5));
+    }
+    var clusters = 26;
+    for (var c = 0; c < clusters; c++) {
+      var ccx = rr(cx - R * 0.85, cx + R * 0.85), ccy = rr(cy - R * 1.0, cy + R * 0.15), spread = rr(R * 0.06, R * 0.20);
+      var blobs = 6 + (rnd() * 10) | 0;
+      for (var b = 0; b < blobs; b++) {
+        var bx = ccx + rr(-spread, spread), by = ccy + rr(-spread, spread), br = rr(R * 0.03, R * 0.10);
+        var pick = rnd(), col = pick < 0.34 ? CHLOR_1 : pick < 0.70 ? CHLOR_2 : CHLOR_3, rgb = hx(col);
+        var g = ctx.createRadialGradient(bx, by, 0, bx, by, br), al = rr(0.42, 0.78);
+        g.addColorStop(0, "rgba(" + rgb + "," + al.toFixed(3) + ")");
+        g.addColorStop(0.6, "rgba(" + rgb + "," + (al * 0.5).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(" + rgb + ",0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    for (var d = 0; d < 60; d++) {
+      var dx = rr(cx - R * 0.8, cx + R * 0.8), dy = rr(cy - R * 0.95, cy + R * 0.1), drr = rr(R * 0.02, R * 0.06);
+      var dg = ctx.createRadialGradient(dx, dy, 0, dx, dy, drr);
+      dg.addColorStop(0, "rgba(18,42,20,0.5)"); dg.addColorStop(1, "rgba(18,42,20,0)");
+      ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(dx, dy, drr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    ctx.save(); ctx.clip(leaf);
+    for (var i2 = 0; i2 < lobes.length; i2++) {
+      var lo2 = lobes[i2];
+      ctx.strokeStyle = "rgba(210,220,150,0.55)"; ctx.lineWidth = Math.max(1.5, R * 0.010);
+      ctx.beginPath(); ctx.moveTo(lo2.mid[0].x, lo2.mid[0].y);
+      for (var m = 1; m < lo2.mid.length; m++) ctx.lineTo(lo2.mid[m].x, lo2.mid[m].y); ctx.stroke();
+      ctx.strokeStyle = "rgba(10,25,12,0.4)"; ctx.lineWidth = Math.max(1, R * 0.006);
+      ctx.beginPath(); ctx.moveTo(lo2.mid[0].x + 1.5, lo2.mid[0].y + 1.5);
+      for (var m2 = 1; m2 < lo2.mid.length; m2++) ctx.lineTo(lo2.mid[m2].x + 1.5, lo2.mid[m2].y + 1.5); ctx.stroke();
+      ctx.strokeStyle = "rgba(190,205,140,0.30)"; ctx.lineWidth = Math.max(0.8, R * 0.0038);
+      var off = 3;
+      for (var v = 3; v < lo2.mid.length - off - 1; v += 3) {
+        var pm = lo2.mid[v], ei = Math.min(lo2.mid.length - 1, v + off), pl = lo2.left[ei], prg = lo2.right[ei];
+        var mlx = (pl.x + pm.x) / 2 + (pm.y - pl.y) * 0.10, mly = (pl.y + pm.y) / 2 - (pm.x - pl.x) * 0.10;
+        ctx.beginPath(); ctx.moveTo(pm.x, pm.y); ctx.quadraticCurveTo(mlx, mly, pl.x, pl.y); ctx.stroke();
+        var mrx = (prg.x + pm.x) / 2 + (pm.y - prg.y) * 0.10, mry = (prg.y + pm.y) / 2 - (pm.x - prg.x) * 0.10;
+        ctx.beginPath(); ctx.moveTo(pm.x, pm.y); ctx.quadraticCurveTo(mrx, mry, prg.x, prg.y); ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.save(); ctx.clip(leaf);
+    var kl = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.6, 0, cx - R * 0.35, cy - R * 0.6, R * 1.3);
+    kl.addColorStop(0, "rgba(255,250,210,0.22)"); kl.addColorStop(0.5, "rgba(255,250,210,0.05)"); kl.addColorStop(1, "rgba(255,250,210,0)");
+    ctx.fillStyle = kl; ctx.fillRect(0, 0, w, h);
+    var sh = ctx.createRadialGradient(cx + R * 0.4, cy - R * 0.1, 0, cx + R * 0.4, cy - R * 0.1, R * 1.1);
+    sh.addColorStop(0, "rgba(0,10,0,0)"); sh.addColorStop(1, "rgba(0,12,4,0.5)");
+    ctx.fillStyle = sh; ctx.fillRect(0, 0, w, h); ctx.restore();
+    ctx.save(); ctx.lineWidth = Math.max(1, R * 0.006); ctx.strokeStyle = "rgba(220,235,170,0.5)"; ctx.stroke(leaf); ctx.restore();
+    ctx.save(); ctx.clip(leaf);
+    for (var dw = 0; dw < 5; dw++) {
+      var wx = rr(cx - R * 0.5, cx + R * 0.5), wy = rr(cy - R * 0.8, cy - R * 0.1), wr = rr(R * 0.012, R * 0.03);
+      var dgd = ctx.createRadialGradient(wx - wr * 0.3, wy - wr * 0.3, 0, wx, wy, wr);
+      dgd.addColorStop(0, "rgba(255,255,240,0.8)"); dgd.addColorStop(0.4, "rgba(255,255,240,0.15)"); dgd.addColorStop(1, "rgba(255,255,240,0)");
+      ctx.fillStyle = dgd; ctx.beginPath(); ctx.arc(wx, wy, wr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    var vg = ctx.createRadialGradient(w / 2, h / 2, w * 0.30, w / 2, h / 2, w * 0.72);
+    vg.addColorStop(0, "rgba(4,7,9,0)"); vg.addColorStop(1, "rgba(4,7,9,0.92)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+    function hx(hex) { var n = parseInt(hex.slice(1), 16); return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255); }
+  }
+
+  function drawCassavaCBSD(ctx, w, h) {
+    var s = 0x51e2af >>> 0;
+    function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    function rr(a, b) { return a + (b - a) * rnd(); }
+    function hx(hex) { var n = parseInt(hex.slice(1), 16); return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255); }
+    var GREEN_DARK = "#20401f", GREEN_MID = "#3e6f2b", GREEN_HI = "#6a9a3a";
+    var VEIN_YEL = "#e4d15a", BLOTCH_YEL = "#cdbf46", NECRO_1 = "#7a4a1e", NECRO_2 = "#4a2a12";
+    var bg = ctx.createRadialGradient(w * 0.44, h * 0.40, w * 0.05, w * 0.5, h * 0.5, w * 0.75);
+    bg.addColorStop(0, "#141a15"); bg.addColorStop(0.55, "#0c100d"); bg.addColorStop(1, "#060907");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    var cx = w * 0.5, cy = h * 0.66, R = Math.min(w, h) * 0.42;
+    var baseAngles = [-168, -128, -90, -52, -12], lens = [0.82, 0.95, 1.0, 0.95, 0.82], wid = [0.30, 0.34, 0.36, 0.34, 0.30];
+    function prof(t) { return Math.sin(Math.PI * Math.pow(t, 1.35)); }
+    var lobes = [];
+    for (var i = 0; i < baseAngles.length; i++) {
+      var a = baseAngles[i] * Math.PI / 180, L = R * lens[i], Wd = R * wid[i];
+      var curl = rr(-0.14, 0.14), wob = rr(0.6, 1.1), N = 30, left = [], right = [], mid = [];
+      for (var k = 0; k <= N; k++) {
+        var t = k / N, bend = curl * Math.sin(t * Math.PI) * L * 0.4, pa = a + Math.PI / 2;
+        var ax = cx + Math.cos(a) * t * L + Math.cos(pa) * bend, ay = cy + Math.sin(a) * t * L + Math.sin(pa) * bend;
+        mid.push({ x: ax, y: ay });
+        var wv = prof(t) * (1 + 0.07 * Math.sin(t * Math.PI * 6 * wob)), hw = wv * Wd * 0.5;
+        left.push({ x: ax + Math.cos(pa) * hw, y: ay + Math.sin(pa) * hw });
+        right.push({ x: ax - Math.cos(pa) * hw, y: ay - Math.sin(pa) * hw });
+      }
+      lobes.push({ left: left, right: right, mid: mid, a: a, L: L });
+    }
+    function lobePath() {
+      var p = new Path2D();
+      for (var i = 0; i < lobes.length; i++) {
+        var lo = lobes[i];
+        p.moveTo(lo.left[0].x, lo.left[0].y);
+        for (var k = 1; k < lo.left.length; k++) p.lineTo(lo.left[k].x, lo.left[k].y);
+        for (var k2 = lo.right.length - 1; k2 >= 0; k2--) p.lineTo(lo.right[k2].x, lo.right[k2].y);
+        p.closePath();
+      }
+      return p;
+    }
+    var leaf = lobePath();
+    ctx.save(); ctx.translate(w * 0.02, h * 0.03); ctx.filter = "blur(" + (w * 0.02) + "px)";
+    ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fill(lobePath()); ctx.restore();
+    ctx.save();
+    var pg = ctx.createLinearGradient(cx, cy, cx + w * 0.02, h);
+    pg.addColorStop(0, "#7a7a2e"); pg.addColorStop(1, "#3a3a18");
+    ctx.strokeStyle = pg; ctx.lineWidth = R * 0.045; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(cx + w * 0.03, cy + h * 0.18, cx + w * 0.06, h + 10); ctx.stroke();
+    ctx.strokeStyle = "rgba(210,210,120,0.35)"; ctx.lineWidth = R * 0.012;
+    ctx.beginPath(); ctx.moveTo(cx - 2, cy); ctx.quadraticCurveTo(cx + w * 0.028, cy + h * 0.18, cx + w * 0.055, h + 10); ctx.stroke();
+    ctx.restore();
+    function forEachVein(cb) {
+      for (var i = 0; i < lobes.length; i++) {
+        var lo = lobes[i]; cb(lo.mid, true); var off = 3;
+        for (var v = 3; v < lo.mid.length - off - 1; v += 3) {
+          var pm = lo.mid[v], ei = Math.min(lo.mid.length - 1, v + off);
+          cb([pm, lo.left[ei]], false); cb([pm, lo.right[ei]], false);
+        }
+      }
+    }
+    ctx.save(); ctx.clip(leaf);
+    var lg = ctx.createLinearGradient(cx - R * 0.5, cy - R, cx + R * 0.5, cy + R * 0.2);
+    lg.addColorStop(0, GREEN_HI); lg.addColorStop(0.5, GREEN_MID); lg.addColorStop(1, GREEN_DARK);
+    ctx.fillStyle = lg; ctx.fillRect(0, 0, w, h);
+    var yw = ctx.createRadialGradient(cx, cy - R * 0.4, R * 0.1, cx, cy - R * 0.3, R * 1.1);
+    yw.addColorStop(0, "rgba(210,195,80,0.16)"); yw.addColorStop(1, "rgba(210,195,80,0.02)");
+    ctx.fillStyle = yw; ctx.fillRect(0, 0, w, h);
+    for (var n = 0; n < 2400; n++) {
+      var nx = rr(cx - R, cx + R), ny = rr(cy - R * 1.1, cy + R * 0.3);
+      ctx.fillStyle = "rgba(" + (rnd() < 0.5 ? "24,44,20" : "150,150,70") + "," + rr(0.03, 0.09).toFixed(3) + ")";
+      ctx.fillRect(nx, ny, rr(1, 2.5), rr(1, 2.5));
+    }
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    var yrgb = hx(VEIN_YEL);
+    forEachVein(function (pts, isMid) {
+      ctx.strokeStyle = "rgba(" + yrgb + "," + (isMid ? 0.30 : 0.22) + ")";
+      ctx.lineWidth = (isMid ? R * 0.055 : R * 0.03);
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (var q = 1; q < pts.length; q++) ctx.lineTo(pts[q].x, pts[q].y); ctx.stroke();
+    });
+    forEachVein(function (pts, isMid) {
+      ctx.strokeStyle = "rgba(" + yrgb + "," + (isMid ? 0.42 : 0.30) + ")";
+      ctx.lineWidth = (isMid ? R * 0.024 : R * 0.013);
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (var q = 1; q < pts.length; q++) ctx.lineTo(pts[q].x, pts[q].y); ctx.stroke();
+    });
+    var brgb = hx(BLOTCH_YEL);
+    for (var c = 0; c < 90; c++) {
+      var bx = rr(cx - R * 0.8, cx + R * 0.8), by = rr(cy - R * 0.98, cy + R * 0.1), br = rr(R * 0.03, R * 0.11);
+      var g = ctx.createRadialGradient(bx, by, 0, bx, by, br), al = rr(0.18, 0.45);
+      g.addColorStop(0, "rgba(" + brgb + "," + al.toFixed(3) + ")"); g.addColorStop(1, "rgba(" + brgb + ",0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+    }
+    for (var st2 = 0; st2 < 26; st2++) {
+      var lo3 = lobes[(rnd() * lobes.length) | 0], ti = 4 + (rnd() * (lo3.mid.length - 8)) | 0, basePt = lo3.mid[ti];
+      var dir = rr(0, Math.PI * 2), slen = rr(R * 0.04, R * 0.14);
+      var sx = basePt.x + rr(-R * 0.12, R * 0.12), sy = basePt.y + rr(-R * 0.12, R * 0.12);
+      var ex = sx + Math.cos(dir) * slen, ey = sy + Math.sin(dir) * slen;
+      var midx = (sx + ex) / 2 + rr(-6, 6), midy = (sy + ey) / 2 + rr(-6, 6);
+      ctx.strokeStyle = "rgba(" + hx(NECRO_1) + "," + rr(0.35, 0.6).toFixed(3) + ")";
+      ctx.lineWidth = rr(R * 0.006, R * 0.014); ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(midx, midy, ex, ey); ctx.stroke();
+      ctx.strokeStyle = "rgba(" + hx(NECRO_2) + "," + rr(0.4, 0.7).toFixed(3) + ")";
+      ctx.lineWidth = rr(R * 0.002, R * 0.006);
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(midx, midy, ex, ey); ctx.stroke();
+    }
+    for (var sp = 0; sp < 18; sp++) {
+      var px2 = rr(cx - R * 0.7, cx + R * 0.7), py2 = rr(cy - R * 0.85, cy + R * 0.05), pr = rr(R * 0.004, R * 0.016);
+      var sg = ctx.createRadialGradient(px2, py2, 0, px2, py2, pr * 2.4);
+      sg.addColorStop(0, "rgba(" + hx(NECRO_2) + ",0.75)"); sg.addColorStop(0.5, "rgba(" + hx(NECRO_1) + ",0.4)"); sg.addColorStop(1, "rgba(" + hx(NECRO_1) + ",0)");
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(px2, py2, pr * 2.4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    ctx.save(); ctx.clip(leaf);
+    for (var i2 = 0; i2 < lobes.length; i2++) {
+      var lo2 = lobes[i2];
+      ctx.strokeStyle = "rgba(225,225,160,0.5)"; ctx.lineWidth = Math.max(1.4, R * 0.009);
+      ctx.beginPath(); ctx.moveTo(lo2.mid[0].x, lo2.mid[0].y);
+      for (var m = 1; m < lo2.mid.length; m++) ctx.lineTo(lo2.mid[m].x, lo2.mid[m].y); ctx.stroke();
+      ctx.strokeStyle = "rgba(200,205,140,0.30)"; ctx.lineWidth = Math.max(0.8, R * 0.0035);
+      var off2 = 3;
+      for (var v2 = 3; v2 < lo2.mid.length - off2 - 1; v2 += 3) {
+        var pm2 = lo2.mid[v2], ei2 = Math.min(lo2.mid.length - 1, v2 + off2), pl2 = lo2.left[ei2], prg2 = lo2.right[ei2];
+        var mlx = (pl2.x + pm2.x) / 2 + (pm2.y - pl2.y) * 0.1, mly = (pl2.y + pm2.y) / 2 - (pm2.x - pl2.x) * 0.1;
+        ctx.beginPath(); ctx.moveTo(pm2.x, pm2.y); ctx.quadraticCurveTo(mlx, mly, pl2.x, pl2.y); ctx.stroke();
+        var mrx = (prg2.x + pm2.x) / 2 + (pm2.y - prg2.y) * 0.1, mry = (prg2.y + pm2.y) / 2 - (pm2.x - prg2.x) * 0.1;
+        ctx.beginPath(); ctx.moveTo(pm2.x, pm2.y); ctx.quadraticCurveTo(mrx, mry, prg2.x, prg2.y); ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.save(); ctx.clip(leaf);
+    var kl = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.6, 0, cx - R * 0.35, cy - R * 0.6, R * 1.3);
+    kl.addColorStop(0, "rgba(255,250,205,0.22)"); kl.addColorStop(0.5, "rgba(255,250,205,0.05)"); kl.addColorStop(1, "rgba(255,250,205,0)");
+    ctx.fillStyle = kl; ctx.fillRect(0, 0, w, h);
+    var sh = ctx.createRadialGradient(cx + R * 0.4, cy - R * 0.1, 0, cx + R * 0.4, cy - R * 0.1, R * 1.1);
+    sh.addColorStop(0, "rgba(0,10,0,0)"); sh.addColorStop(1, "rgba(2,12,4,0.5)");
+    ctx.fillStyle = sh; ctx.fillRect(0, 0, w, h); ctx.restore();
+    ctx.save(); ctx.lineWidth = Math.max(1, R * 0.006); ctx.strokeStyle = "rgba(225,230,160,0.5)"; ctx.stroke(leaf); ctx.restore();
+    ctx.save(); ctx.clip(leaf);
+    for (var dw = 0; dw < 4; dw++) {
+      var wx = rr(cx - R * 0.5, cx + R * 0.5), wy = rr(cy - R * 0.8, cy - R * 0.1), wr = rr(R * 0.012, R * 0.028);
+      var dgd = ctx.createRadialGradient(wx - wr * 0.3, wy - wr * 0.3, 0, wx, wy, wr);
+      dgd.addColorStop(0, "rgba(255,255,240,0.8)"); dgd.addColorStop(0.4, "rgba(255,255,240,0.15)"); dgd.addColorStop(1, "rgba(255,255,240,0)");
+      ctx.fillStyle = dgd; ctx.beginPath(); ctx.arc(wx, wy, wr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    var vg = ctx.createRadialGradient(w / 2, h / 2, w * 0.30, w / 2, h / 2, w * 0.72);
+    vg.addColorStop(0, "rgba(4,7,7,0)"); vg.addColorStop(1, "rgba(4,7,7,0.92)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+  }
+
+  function drawWhitefly(ctx, w, h) {
+    var s = 0x2ab41c >>> 0;
+    function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    function rr(a, b) { return a + (b - a) * rnd(); }
+    var bg = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.05, w * 0.5, h * 0.55, w * 0.8);
+    bg.addColorStop(0, "#141b16"); bg.addColorStop(0.5, "#0d1210"); bg.addColorStop(1, "#070a09");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.filter = "blur(" + (w * 0.02) + "px)";
+    ctx.strokeStyle = "rgba(120,150,90,0.10)"; ctx.lineWidth = w * 0.01;
+    for (var lv = 0; lv < 5; lv++) {
+      ctx.beginPath(); ctx.moveTo(rr(0, w), rr(0, h * 0.3));
+      ctx.quadraticCurveTo(rr(0, w), h * 0.5, rr(0, w), rr(h * 0.7, h)); ctx.stroke();
+    }
+    ctx.restore();
+    function fly(x, y, sc, rot, alpha, blur) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); ctx.globalAlpha = alpha;
+      if (blur > 0) ctx.filter = "blur(" + blur + "px)";
+      var sh = ctx.createRadialGradient(4, 20, 4, 4, 24, 120);
+      sh.addColorStop(0, "rgba(0,0,0,0.5)"); sh.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sh; ctx.beginPath(); ctx.ellipse(4, 26, 96, 60, 0, 0, Math.PI * 2); ctx.fill();
+      var bodyGrad = ctx.createLinearGradient(0, -66, 0, 62);
+      bodyGrad.addColorStop(0, "#f4e9b0"); bodyGrad.addColorStop(0.5, "#e6d488"); bodyGrad.addColorStop(1, "#b89a4e");
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath(); ctx.moveTo(0, -66);
+      ctx.bezierCurveTo(16, -62, 18, -20, 11, 36); ctx.bezierCurveTo(7, 58, -7, 58, -11, 36); ctx.bezierCurveTo(-18, -20, -16, -62, 0, -66);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(120,95,40,0.35)"; ctx.lineWidth = 1.4;
+      for (var sgm = 0; sgm < 5; sgm++) { var yy = -6 + sgm * 11, hwd = 12 - sgm * 1.8; ctx.beginPath(); ctx.moveTo(-hwd, yy); ctx.quadraticCurveTo(0, yy + 3, hwd, yy); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(150,125,70,0.85)"; ctx.lineWidth = 2; ctx.lineCap = "round";
+      var legDefs = [[-10,-46,-30,-44,-40,-30],[10,-46,30,-44,40,-30],[-11,-20,-34,-14,-44,2],[11,-20,34,-14,44,2],[-10,6,-30,18,-38,34],[10,6,30,18,38,34]];
+      for (var lg2 = 0; lg2 < legDefs.length; lg2++) { var dd = legDefs[lg2]; ctx.beginPath(); ctx.moveTo(dd[0], dd[1]); ctx.quadraticCurveTo(dd[2], dd[3], dd[4], dd[5]); ctx.stroke(); }
+      var headGrad = ctx.createRadialGradient(-2, -74, 2, 0, -74, 18);
+      headGrad.addColorStop(0, "#f6ecc0"); headGrad.addColorStop(1, "#c9ad63");
+      ctx.fillStyle = headGrad; ctx.beginPath(); ctx.ellipse(0, -72, 14, 12, 0, 0, Math.PI * 2); ctx.fill();
+      for (var e = 0; e < 2; e++) {
+        var ex = e ? 8 : -8;
+        var eg = ctx.createRadialGradient(ex - 2, -78, 1, ex, -77, 6.5);
+        eg.addColorStop(0, "#c0402e"); eg.addColorStop(0.6, "#7e1e14"); eg.addColorStop(1, "#3c0d08");
+        ctx.fillStyle = eg; ctx.beginPath(); ctx.ellipse(ex, -77, 5.5, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,230,220,0.85)"; ctx.beginPath(); ctx.ellipse(ex - 1.8, -80, 1.4, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = "rgba(175,148,90,0.85)"; ctx.lineWidth = 1.8; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(-6, -80); ctx.quadraticCurveTo(-20, -92, -30, -88); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(6, -80); ctx.quadraticCurveTo(20, -92, 30, -88); ctx.stroke();
+      function wing(side, a) {
+        var g = ctx.createLinearGradient(0, -54, side * 60, 70);
+        g.addColorStop(0, "rgba(255,255,252," + (a * 0.95) + ")"); g.addColorStop(0.5, "rgba(246,247,242," + (a * 0.85) + ")"); g.addColorStop(1, "rgba(212,220,212," + (a * 0.7) + ")");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(side * 2, -54);
+        ctx.bezierCurveTo(side * 40, -52, side * 62, -16, side * 56, 34); ctx.bezierCurveTo(side * 52, 68, side * 26, 90, side * 11, 82); ctx.bezierCurveTo(side * 6, 44, side * 3, -10, side * 2, -54);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255," + (a * 0.5) + ")"; ctx.lineWidth = 1.3; ctx.stroke();
+        ctx.save();
+        ctx.beginPath(); ctx.moveTo(side * 2, -54);
+        ctx.bezierCurveTo(side * 40, -52, side * 62, -16, side * 56, 34); ctx.bezierCurveTo(side * 52, 68, side * 26, 90, side * 11, 82); ctx.bezierCurveTo(side * 6, 44, side * 3, -10, side * 2, -54);
+        ctx.closePath(); ctx.clip();
+        ctx.strokeStyle = "rgba(150,160,150," + (a * 0.22) + ")"; ctx.lineWidth = 0.9;
+        for (var vn = 0; vn < 4; vn++) { ctx.beginPath(); ctx.moveTo(side * 3, -46); ctx.quadraticCurveTo(side * (28 + vn * 16), 0, side * (18 + vn * 12), 60); ctx.stroke(); }
+        for (var wx2 = 0; wx2 < 70; wx2++) { var px = side * rr(4, 60), py = rr(-46, 82); ctx.fillStyle = "rgba(255,255,255," + (a * rr(0.08, 0.34)).toFixed(3) + ")"; ctx.beginPath(); ctx.arc(px, py, rr(0.6, 1.7), 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore();
+      }
+      ctx.globalAlpha = alpha * 0.92; wing(-1, 0.95); wing(1, 0.95); ctx.globalAlpha = alpha;
+      ctx.restore();
+    }
+    fly(w * 0.24, h * 0.30, 0.55, -0.5, 0.5, 7);
+    fly(w * 0.80, h * 0.68, 0.7, 0.6, 0.6, 5);
+    fly(w * 0.72, h * 0.22, 0.4, 0.2, 0.4, 9);
+    fly(w * 0.47, h * 0.50, 2.5, -0.16, 1.0, 0);
+    var kl = ctx.createRadialGradient(w * 0.34, h * 0.30, 0, w * 0.34, h * 0.30, w * 0.7);
+    kl.addColorStop(0, "rgba(255,250,225,0.14)"); kl.addColorStop(0.5, "rgba(255,250,225,0.03)"); kl.addColorStop(1, "rgba(255,250,225,0)");
+    ctx.fillStyle = kl; ctx.fillRect(0, 0, w, h);
+    var vg = ctx.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.72);
+    vg.addColorStop(0, "rgba(5,8,7,0)"); vg.addColorStop(1, "rgba(5,8,7,0.92)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+  }
+
+  // ============================================================
+  // 3D STAGE — an intimate diorama: a hero phone at centre whose
+  // screen swaps CMD/CBSD/six-leaf; a whitefly plane to the right;
+  // an accuracy chart to the left; a six-leaf results board above.
+  // ============================================================
+  function showFallback(){
+    var f = document.getElementById("fallback");
+    if (f) f.classList.add("show");
+    var c = document.getElementById("gl");
+    if (c) c.style.display = "none";
+    if (labelsRoot) labelsRoot.style.display = "none";
+  }
+
+  if (window.__noPC || typeof pc === "undefined"){ showFallback(); return; }
+
+  try {
+
+  var seed = 2020; // the year of the field study
+  function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  // pre-render the leaf textures once as source canvases (for compositing)
+  function leafCanvas(drawFn, size){
+    var cv = document.createElement("canvas");
+    cv.width = size; cv.height = size;
+    drawFn(cv.getContext("2d"), size, size);
+    return cv;
+  }
+  var cmdCv  = leafCanvas(drawCassavaCMD, 1024);
+  var cbsdCv = leafCanvas(drawCassavaCBSD, 1024);
+
+  // canvas → PlayCanvas texture
+  function texFromCanvas(app, cv){
+    var fmt = (pc.PIXELFORMAT_RGBA8 !== undefined) ? pc.PIXELFORMAT_RGBA8 : pc.PIXELFORMAT_R8_G8_B8_A8;
+    var tex = new pc.Texture(app.graphicsDevice, { width: cv.width, height: cv.height, format: fmt, mipmaps: true });
+    tex.setSource(cv);
+    tex.minFilter = pc.FILTER_LINEAR_MIPMAP_LINEAR;
+    tex.magFilter = pc.FILTER_LINEAR;
+    tex.addressU = pc.ADDRESS_CLAMP_TO_EDGE;
+    tex.addressV = pc.ADDRESS_CLAMP_TO_EDGE;
+    return tex;
+  }
+  function ctex(app, w, h, drawFn){
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    drawFn(cv.getContext("2d"), w, h);
+    return texFromCanvas(app, cv);
+  }
+
+  // ---- the phone screen composite (portrait): leaf + Nuru UI chrome ----
+  // mode 'live'  = viewfinder crosshair, "Analysing…"
+  // mode 'diag'  = detection box + a diagnosis card with a confidence bar
+  // mode 'six'   = 2×3 leaf thumbnails + "6 / 6 leaves" + confirmed accuracy
+  function drawPhoneScreen(ctx, w, h, opts){
+    var leafC = opts.leaf, pad = w * 0.045;
+    // dark UI base
+    ctx.fillStyle = "#0a0e13"; ctx.fillRect(0, 0, w, h);
+    // status strip
+    ctx.fillStyle = "rgba(20,28,38,0.9)"; ctx.fillRect(0, 0, w, h * 0.062);
+    ctx.fillStyle = "#e8eef4"; ctx.textBaseline = "middle";
+    ctx.font = "700 " + (w * 0.05) + "px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.fillText("Nuru", pad, h * 0.033);
+    ctx.font = "500 " + (w * 0.03) + "px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.fillStyle = "#64788c"; ctx.textAlign = "right";
+    ctx.fillText("PlantVillage · offline", w - pad, h * 0.033);
+    ctx.textAlign = "left";
+
+    if (opts.mode === "six"){
+      // header
+      ctx.fillStyle = "#46c78a"; ctx.font = "700 " + (w * 0.055) + "px 'Avenir Next',sans-serif";
+      ctx.fillText("6 / 6 leaves", pad, h * 0.125);
+      ctx.fillStyle = "#9db0c2"; ctx.font = "500 " + (w * 0.032) + "px 'Avenir Next',sans-serif";
+      ctx.fillText("three upper · three lower", pad, h * 0.168);
+      // 2×3 thumbnail grid
+      var gx0 = pad, gy0 = h * 0.21, gw = (w - pad * 2 - w * 0.03 * 2) / 3, gh = gw * 1.05;
+      for (var r = 0; r < 2; r++){
+        for (var cc = 0; cc < 3; cc++){
+          var tx = gx0 + cc * (gw + w * 0.03), ty = gy0 + r * (gh + w * 0.03);
+          ctx.save();
+          ctx.beginPath(); roundRect(ctx, tx, ty, gw, gh, w * 0.02); ctx.clip();
+          var src = ((r * 3 + cc) % 2 === 0) ? cmdCv : cbsdCv;
+          ctx.drawImage(src, tx - gw * 0.08, ty - gh * 0.18, gw * 1.16, gh * 1.5);
+          ctx.restore();
+          ctx.strokeStyle = "rgba(70,199,138,0.55)"; ctx.lineWidth = w * 0.006;
+          roundRect(ctx, tx, ty, gw, gh, w * 0.02); ctx.stroke();
+          // little check
+          ctx.fillStyle = "#46c78a"; ctx.font = "700 " + (gw * 0.28) + "px 'Avenir Next',sans-serif";
+          ctx.fillText("✓", tx + gw * 0.06, ty + gh * 0.16);
+        }
+      }
+      // aggregated verdict card
+      var cy0 = gy0 + 2 * (gh + w * 0.03) + h * 0.02;
+      ctx.fillStyle = "rgba(70,199,138,0.10)"; roundRect(ctx, pad, cy0, w - pad * 2, h * 0.235, w * 0.03); ctx.fill();
+      ctx.strokeStyle = "rgba(70,199,138,0.5)"; ctx.lineWidth = w * 0.005; roundRect(ctx, pad, cy0, w - pad * 2, h * 0.235, w * 0.03); ctx.stroke();
+      ctx.fillStyle = "#64788c"; ctx.font = "600 " + (w * 0.03) + "px 'Avenir Next',sans-serif";
+      ctx.fillText("AGGREGATED DIAGNOSIS", pad * 1.6, cy0 + h * 0.035);
+      ctx.fillStyle = "#e8eef4"; ctx.font = "700 " + (w * 0.05) + "px 'Avenir Next',sans-serif";
+      ctx.fillText("CMD  93%", pad * 1.6, cy0 + h * 0.088);
+      ctx.fillText("CBSD  73%", pad * 1.6, cy0 + h * 0.15);
+      // two bars
+      bar(ctx, pad * 1.6, cy0 + h * 0.108, w - pad * 3.2, h * 0.014, 0.93, "#46c78a");
+      bar(ctx, pad * 1.6, cy0 + h * 0.17, w - pad * 3.2, h * 0.014, 0.73, "#46c78a");
+      ctx.fillStyle = "#46c78a"; ctx.font = "600 " + (w * 0.03) + "px 'Avenir Next',sans-serif";
+      ctx.fillText("Trustworthy — confidence earned", pad * 1.6, cy0 + h * 0.205);
+      return;
+    }
+
+    // live / diag modes — big leaf viewport
+    var vpX = pad, vpY = h * 0.085, vpW = w - pad * 2, vpH = h * 0.60;
+    ctx.save();
+    roundRect(ctx, vpX, vpY, vpW, vpH, w * 0.03); ctx.clip();
+    // fill viewport with the leaf (cover)
+    var scaleC = Math.max(vpW / leafC.width, vpH / leafC.height) * 1.02;
+    var dw = leafC.width * scaleC, dh = leafC.height * scaleC;
+    ctx.drawImage(leafC, vpX + (vpW - dw) / 2, vpY + (vpH - dh) / 2 - vpH * 0.02, dw, dh);
+    ctx.restore();
+
+    if (opts.mode === "live"){
+      // viewfinder crosshair + scanning frame
+      ctx.strokeStyle = "rgba(242,178,74,0.9)"; ctx.lineWidth = w * 0.008;
+      var bx = vpX + vpW * 0.18, by = vpY + vpH * 0.14, bw = vpW * 0.64, bh = vpH * 0.72, cLen = w * 0.06;
+      corners(ctx, bx, by, bw, bh, cLen);
+      ctx.strokeStyle = "rgba(242,178,74,0.35)"; ctx.lineWidth = w * 0.004;
+      ctx.beginPath(); ctx.moveTo(vpX + vpW / 2, by); ctx.lineTo(vpX + vpW / 2, by + bh); ctx.moveTo(bx, vpY + vpH / 2); ctx.lineTo(bx + bw, vpY + vpH / 2); ctx.stroke();
+      ctx.fillStyle = "#f2b24a"; ctx.font = "600 " + (w * 0.036) + "px 'Avenir Next',sans-serif";
+      ctx.fillText("Analysing leaf…", vpX + vpW * 0.06, vpY + vpH + h * 0.05);
+      return;
+    }
+
+    // diag mode — detection box + diagnosis card
+    ctx.strokeStyle = "rgba(242,178,74,0.85)"; ctx.lineWidth = w * 0.008;
+    corners(ctx, vpX + vpW * 0.14, vpY + vpH * 0.12, vpW * 0.72, vpH * 0.74, w * 0.06);
+
+    var cardY = vpY + vpH + h * 0.02, cardH = h * 0.22;
+    ctx.fillStyle = "rgba(20,28,38,0.95)"; roundRect(ctx, pad, cardY, w - pad * 2, cardH, w * 0.03); ctx.fill();
+    ctx.strokeStyle = hexRGBA(opts.confCol, 0.5); ctx.lineWidth = w * 0.005; roundRect(ctx, pad, cardY, w - pad * 2, cardH, w * 0.03); ctx.stroke();
+    ctx.fillStyle = "#64788c"; ctx.font = "600 " + (w * 0.03) + "px 'Avenir Next',sans-serif";
+    ctx.fillText("DIAGNOSIS", pad * 1.6, cardY + h * 0.032);
+    ctx.fillStyle = "#e8eef4"; ctx.font = "700 " + (w * 0.052) + "px 'Avenir Next',sans-serif";
+    ctx.fillText(opts.disease, pad * 1.6, cardY + h * 0.082);
+    // confidence bar
+    ctx.fillStyle = "#9db0c2"; ctx.font = "500 " + (w * 0.03) + "px 'Avenir Next',sans-serif";
+    ctx.fillText(opts.confLabel, pad * 1.6, cardY + h * 0.128);
+    bar(ctx, pad * 1.6, cardY + h * 0.14, w - pad * 3.2, h * 0.016, opts.conf / 100, opts.confCol);
+    ctx.fillStyle = opts.confCol; ctx.textAlign = "right"; ctx.font = "700 " + (w * 0.05) + "px 'Avenir Next',sans-serif";
+    ctx.fillText(opts.conf + "%", w - pad * 1.6, cardY + h * 0.082);
+    ctx.textAlign = "left";
+  }
+  // shared drawing helpers (used by drawPhoneScreen)
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function bar(ctx, x, y, w, h, frac, col){
+    ctx.fillStyle = "rgba(36,49,65,0.9)"; roundRect(ctx, x, y, w, h, h / 2); ctx.fill();
+    ctx.fillStyle = col; roundRect(ctx, x, y, Math.max(h, w * frac), h, h / 2); ctx.fill();
+  }
+  function corners(ctx, x, y, w, h, len){
+    ctx.beginPath();
+    ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
+    ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
+    ctx.moveTo(x + w, y + h - len); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w - len, y + h);
+    ctx.moveTo(x + len, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h - len);
+    ctx.stroke();
+  }
+
+  // ---- the accuracy chart panel ----
+  function drawAccuracyChart(ctx, w, h){
+    ctx.fillStyle = "rgba(10,15,20,0.96)"; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(36,49,65,0.9)"; ctx.lineWidth = 3; ctx.strokeRect(6, 6, w - 12, h - 12);
+    ctx.fillStyle = "#e8eef4"; ctx.textBaseline = "alphabetic";
+    ctx.font = "700 " + (w * 0.055) + "px 'Avenir Next',sans-serif";
+    ctx.fillText("Field accuracy", w * 0.06, h * 0.115);
+    ctx.fillStyle = "#64788c"; ctx.font = "500 " + (w * 0.032) + "px 'Avenir Next',sans-serif";
+    ctx.fillText("Nuru vs laboratory · 2020 study", w * 0.06, h * 0.16);
+    var rows = [
+      { l: "Single-leaf CMD", v: 59, c: "#ef6a5a" },
+      { l: "Single-leaf CBSD", v: 21, c: "#ef6a5a" },
+      { l: "Mild symptoms", v: 25, c: "#e368b8", rng: "13–37%" },
+      { l: "Six-leaf CMD", v: 93, c: "#46c78a" },
+      { l: "Six-leaf CBSD", v: 73, c: "#46c78a" }
+    ];
+    var x0 = w * 0.06, x1 = w * 0.94, top = h * 0.24, rowH = (h * 0.70) / rows.length;
+    for (var i = 0; i < rows.length; i++){
+      var ry = top + i * rowH, r = rows[i];
+      ctx.fillStyle = "#9db0c2"; ctx.font = "600 " + (w * 0.03) + "px 'Avenir Next',sans-serif";
+      ctx.fillText(r.l, x0, ry - rowH * 0.12);
+      // track
+      ctx.fillStyle = "rgba(36,49,65,0.9)"; ctx.fillRect(x0, ry, x1 - x0, rowH * 0.34);
+      // value bar
+      ctx.fillStyle = r.c; ctx.fillRect(x0, ry, (x1 - x0) * (r.v / 100), rowH * 0.34);
+      // value label
+      ctx.fillStyle = "#e8eef4"; ctx.textAlign = "right"; ctx.font = "700 " + (w * 0.032) + "px 'Avenir Next',sans-serif";
+      ctx.fillText(r.rng || (r.v + "%"), x1, ry - rowH * 0.12);
+      ctx.textAlign = "left";
+    }
+  }
+
+  // ---- material helpers ----
+  function texMat(tex, additive){
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(0.02, 0.025, 0.03);
+    m.emissiveMap = tex; m.emissive = new pc.Color(1, 1, 1);
+    m.opacityMap = tex; m.opacityMapChannel = "a"; m.blendType = pc.BLEND_NORMAL;
+    if (additive){ m.blendType = pc.BLEND_ADDITIVE; m.depthWrite = false; }
+    m.cull = pc.CULLFACE_NONE; // double-sided — planes read from either side
+    m.update();
+    return m;
+  }
+  function solidMat(hex, emissiveAmt, diffuseAmt){
+    var m = new pc.StandardMaterial();
+    var n = parseInt(hex.slice(1), 16);
+    var col = new pc.Color(((n>>16)&255)/255, ((n>>8)&255)/255, (n&255)/255);
+    var d = (diffuseAmt === undefined) ? 0.35 : diffuseAmt;
+    m.diffuse = new pc.Color(col.r*d, col.g*d, col.b*d);
+    m.emissive = new pc.Color(col.r*emissiveAmt, col.g*emissiveAmt, col.b*emissiveAmt);
+    m.update();
+    return m;
+  }
+
+  // boot
+  var canvas = document.getElementById("gl");
+  var app = new pc.Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: false } });
+  app.setCanvasFillMode(pc.FILLMODE_NONE);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+  var graphicEl = document.getElementById("graphic");
+  function sizeCanvas(){ app.resizeCanvas(graphicEl.clientWidth, graphicEl.clientHeight); }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+  app.start();
+
+  var BG = new pc.Color(0.043, 0.059, 0.078);
+  app.scene.ambientLight = new pc.Color(0.30, 0.32, 0.34);
+  if (app.scene.fog && typeof app.scene.fog === "object"){
+    app.scene.fog.type = pc.FOG_LINEAR; app.scene.fog.color = BG; app.scene.fog.start = 14; app.scene.fog.end = 44;
+  } else {
+    app.scene.fog = pc.FOG_LINEAR; app.scene.fogColor = BG; app.scene.fogStart = 14; app.scene.fogEnd = 44;
+  }
+
+  var camera = new pc.Entity("camera");
+  camera.addComponent("camera", { clearColor: BG, fov: 40, nearClip: 0.1, farClip: 220 });
+  app.root.addChild(camera);
+
+  var sun = new pc.Entity("sun");
+  sun.addComponent("light", { type: "directional", color: new pc.Color(1.0, 0.97, 0.92), intensity: 0.7, castShadows: false });
+  sun.setEulerAngles(48, -34, 0);
+  app.root.addChild(sun);
+
+  // ---- entity builders ----
+  // a standing plane (faces +z / the camera), width sx, height sz
+  function standPlane(name, mat, sx, sz, x, y, z, yaw){
+    var e = new pc.Entity(name);
+    e.addComponent("render", { type:"plane" });
+    e.render.material = mat;
+    e.setLocalScale(sx, 1, sz);
+    e.setLocalPosition(x, y, z);
+    e.setEulerAngles(90, yaw || 0, 0);
+    app.root.addChild(e);
+    return e;
+  }
+  function box(name, mat, sx, sy, sz, x, y, z){
+    var e = new pc.Entity(name);
+    e.addComponent("render", { type:"box" });
+    e.render.material = mat;
+    e.setLocalScale(sx, sy, sz);
+    e.setLocalPosition(x, y, z);
+    app.root.addChild(e);
+    return e;
+  }
+  function glowTexFor(hex){
+    return ctex(app, 256, 256, function(ctx, w, h){
+      var g = ctx.createRadialGradient(w/2, h/2, 4, w/2, h/2, w/2);
+      g.addColorStop(0, hexRGBA(hex, 0.55)); g.addColorStop(0.55, hexRGBA(hex, 0.14)); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    });
+  }
+
+  // ---------- prop registry: opacity fade per active stage ----------
+  var props = [];
+  function reg(ents, mats, onStages, base){
+    props.push({ ents: ents, mats: mats, on: onStages, base: (base === undefined ? 1 : base), cur: 0 });
+  }
+
+  // ---------- ground ----------
+  var groundTex = ctex(app, 1024, 1024, function(ctx, w, h){
+    ctx.fillStyle = "#0c1310"; ctx.fillRect(0, 0, w, h);
+    // soil mottling
+    for (var i = 0; i < 900; i++){
+      ctx.fillStyle = "rgba(" + (rnd()<0.5?"40,52,30":"20,28,18") + "," + (0.04 + rnd()*0.10).toFixed(3) + ")";
+      var x = rnd()*w, y = rnd()*h, r = 4 + rnd()*22;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+    }
+    // faint cassava planting rows
+    ctx.strokeStyle = "rgba(70,120,60,0.10)"; ctx.lineWidth = 6;
+    for (var r2 = 0; r2 < 8; r2++){ var ry = (r2 + 0.5) * h / 8; ctx.beginPath(); ctx.moveTo(0, ry); ctx.lineTo(w, ry); ctx.stroke(); }
+  });
+  var ground = new pc.Entity("ground");
+  ground.addComponent("render", { type:"plane" });
+  ground.render.material = texMat(groundTex, false);
+  ground.setLocalScale(60, 1, 60);
+  ground.setLocalPosition(0, 0, 0);
+  app.root.addChild(ground);
+
+  // ---------- background cassava plant (context, left-back) ----------
+  var cmdTex = texFromCanvas(app, cmdCv);
+  var cbsdTex = texFromCanvas(app, cbsdCv);
+  var plantEnts = [], plantMats = [];
+  var plantDefs = [
+    { x:-5.0, y:3.4, z:-3.2, s:4.2, yaw:18 },
+    { x:-6.3, y:2.9, z:-3.8, s:3.4, yaw:34 },
+    { x:-3.9, y:3.0, z:-3.6, s:3.6, yaw:6 },
+    { x:-5.4, y:4.6, z:-3.4, s:3.0, yaw:22 }
+  ];
+  plantDefs.forEach(function(d, i){
+    var m = texMat(i % 2 === 0 ? cmdTex : cbsdTex, false);
+    var e = standPlane("plant-" + i, m, d.s, d.s, d.x, d.y, d.z, d.yaw);
+    plantEnts.push(e); plantMats.push(m);
+  });
+  reg(plantEnts, plantMats, [0,1,2,3,4,5,6,7,8,9], 0.9);
+
+  // ---------- hero phone (screen swaps) ----------
+  var phoneRoot = new pc.Entity("phone-root");
+  phoneRoot.setLocalPosition(0, 2.55, 0);
+  phoneRoot.setEulerAngles(-7, 0, 0);
+  app.root.addChild(phoneRoot);
+  // body (dark bezel)
+  var bodyE = new pc.Entity("phone-body");
+  bodyE.addComponent("render", { type:"box" });
+  bodyE.render.material = solidMat("#05080c", 0.05, 0.6);
+  bodyE.setLocalScale(2.75, 5.1, 0.16);
+  bodyE.setLocalPosition(0, 0, -0.09);
+  phoneRoot.addChild(bodyE);
+  // screen plane
+  var screenMats = {};
+  function screenTex(opts){
+    return ctex(app, 560, 1040, function(ctx, w, h){ drawPhoneScreen(ctx, w, h, opts); });
+  }
+  screenMats.live = texMat(screenTex({ mode:"live", leaf:cmdCv }), false);
+  screenMats.cmd  = texMat(screenTex({ mode:"diag", leaf:cmdCv, disease:"Cassava Mosaic Disease", conf:92, confCol:"#f2b24a", confLabel:"Displayed confidence" }), false);
+  screenMats.cbsd = texMat(screenTex({ mode:"diag", leaf:cbsdCv, disease:"Cassava Brown Streak", conf:88, confCol:"#f2b24a", confLabel:"Displayed confidence" }), false);
+  screenMats.six  = texMat(screenTex({ mode:"six" }), false);
+  var screenE = new pc.Entity("phone-screen");
+  screenE.addComponent("render", { type:"plane" });
+  screenE.render.material = screenMats.live;
+  screenE.setLocalScale(2.5, 1, 4.65);
+  screenE.setLocalPosition(0, 0, 0.005);
+  screenE.setEulerAngles(90, 0, 0);
+  phoneRoot.addChild(screenE);
+  // register the screen swap with setActive
+  screenApply = function(i){
+    var key = STAGES[i].screen;
+    if (screenMats[key]) screenE.render.material = screenMats[key];
+  };
+
+  // ---------- accuracy chart (left) ----------
+  var chartTex = ctex(app, 720, 520, drawAccuracyChart);
+  var chartMat = texMat(chartTex, false);
+  var chartE = standPlane("chart", chartMat, 4.6, 3.3, -4.7, 2.9, 0.4, 20);
+  reg([chartE], [chartMat], [3,4,5], 0.96);
+  var chartGlowM = texMat(glowTexFor(PAL.misdiagnosed), true);
+  var chartGlow = standPlane("chart-glow", chartGlowM, 8, 7, -4.7, 2.9, 0.1, 20);
+  reg([chartGlow], [chartGlowM], [3,4,5], 0.32);
+
+  // ---------- whitefly plane (right) ----------
+  var flyTex = ctex(app, 1024, 1024, drawWhitefly);
+  var flyMat = texMat(flyTex, false);
+  var flyE = standPlane("whitefly", flyMat, 5.0, 5.0, 4.3, 2.7, 0.5, -16);
+  reg([flyE], [flyMat], [6], 1);
+  var flyGlowM = texMat(glowTexFor(PAL.suspected), true);
+  var flyGlow = standPlane("fly-glow", flyGlowM, 9, 9, 4.3, 2.7, 0.2, -16);
+  reg([flyGlow], [flyGlowM], [6], 0.4);
+
+  // ---------- six-leaf results board (above the phone) ----------
+  var sixEnts = [], sixMats = [];
+  var sixDefs = [
+    { x:-3.6, y:6.0, z:0.4 }, { x:0, y:6.2, z:0.4 }, { x:3.6, y:6.0, z:0.4 },
+    { x:-3.6, y:4.15, z:0.4 }, { x:0, y:4.35, z:0.4 }, { x:3.6, y:4.15, z:0.4 }
+  ];
+  sixDefs.forEach(function(d, i){
+    var m = texMat(i % 2 === 0 ? cmdTex : cbsdTex, false);
+    var yaw = d.x < -0.1 ? 12 : (d.x > 0.1 ? -12 : 0);
+    var e = standPlane("six-" + i, m, 1.85, 1.85, d.x, d.y, d.z, yaw);
+    sixEnts.push(e); sixMats.push(m);
+  });
+  reg(sixEnts, sixMats, [7,8,9], 1);
+  // a soft confirmed glow behind the board
+  var boardGlowM = texMat(glowTexFor(PAL.confirmed), true);
+  var boardGlow = standPlane("board-glow", boardGlowM, 14, 7, 0, 5.1, -0.3, 0);
+  reg([boardGlow], [boardGlowM], [7,8,9], 0.16);
+
+  // ---------- zone floor glows ----------
+  function floorGlow(hex, sx, sz, x, z, on, base){
+    var m = texMat(glowTexFor(hex), true);
+    var e = new pc.Entity("fg");
+    e.addComponent("render", { type:"plane" });
+    e.render.material = m;
+    e.setLocalScale(sx, 1, sz);
+    e.setLocalPosition(x, 0.03, z);
+    app.root.addChild(e);
+    reg([e], [m], on, base);
+  }
+  floorGlow(PAL.suspected, 10, 8, 0, 0, [0,1,2], 0.5);
+  floorGlow(PAL.misdiagnosed, 10, 8, -1.5, 0, [3,4,5], 0.42);
+  floorGlow(PAL.suspected, 9, 7, 4.0, 0.5, [6], 0.42);
+  floorGlow(PAL.confirmed, 9, 7, 0, 0.5, [7,8,9], 0.15);
+
+  // ============================================================
+  // CAMERA + label projection + per-frame prop fades
+  // ============================================================
+  var curPos  = new pc.Vec3(STAGES[0].kf.pos[0], STAGES[0].kf.pos[1], STAGES[0].kf.pos[2]);
+  var curLook = new pc.Vec3(STAGES[0].kf.look[0], STAGES[0].kf.look[1], STAGES[0].kf.look[2]);
+  var tgtPos = new pc.Vec3(), tgtLook = new pc.Vec3();
+  var driftT = 0, tmpPos = new pc.Vec3(), tmpLook = new pc.Vec3();
+
+  var vpMat = new pc.Mat4(), viewInv = new pc.Mat4(), v4 = new pc.Vec4();
+  function projectLabels(){
+    viewInv.copy(camera.getWorldTransform()).invert();
+    vpMat.mul2(camera.camera.projectionMatrix, viewInv);
+    for (var li = 0; li < allLabelEls.length; li++){
+      var L = allLabelEls[li];
+      if (L.stage !== activeIdx){ continue; }
+      v4.set(L.p[0], L.p[1], L.p[2], 1);
+      vpMat.transformVec4(v4, v4);
+      if (v4.w <= 0.001){ L.el.style.opacity = 0; continue; }
+      var nx = v4.x / v4.w, ny = v4.y / v4.w;
+      if (nx < -1.15 || nx > 1.15 || ny < -1.15 || ny > 1.15){ L.el.style.opacity = 0; continue; }
+      L.el.style.opacity = "";
+      L.el.style.left = ((nx * 0.5 + 0.5) * 100) + "%";
+      L.el.style.top  = ((1 - (ny * 0.5 + 0.5)) * 100) + "%";
+    }
+  }
+
+  app.on("update", function(dt){
+    var kf = STAGES[camTargetIdx].kf;
+    tgtPos.set(kf.pos[0], kf.pos[1], kf.pos[2]);
+    tgtLook.set(kf.look[0], kf.look[1], kf.look[2]);
+    var k = reduceMotion ? 1 : Math.min(1, dt * 2.0);
+    curPos.lerp(curPos, tgtPos, k);
+    curLook.lerp(curLook, tgtLook, k);
+    if (!reduceMotion) driftT += dt;
+    tmpPos.set(
+      curPos.x + Math.sin(driftT * 0.31) * 0.20,
+      curPos.y + Math.sin(driftT * 0.23) * 0.13,
+      curPos.z + Math.cos(driftT * 0.27) * 0.16
+    );
+    tmpLook.set(
+      curLook.x + Math.sin(driftT * 0.17) * 0.08,
+      curLook.y + Math.cos(driftT * 0.19) * 0.05,
+      curLook.z
+    );
+    camera.setPosition(tmpPos);
+    camera.lookAt(tmpLook);
+
+    // prop opacity fades
+    for (var p = 0; p < props.length; p++){
+      var pr = props[p];
+      var target = (pr.on.indexOf(activeIdx) >= 0) ? pr.base : 0;
+      pr.cur += (target - pr.cur) * Math.min(1, dt * 3.0);
+      for (var mi = 0; mi < pr.mats.length; mi++){
+        var mat = pr.mats[mi];
+        mat.opacity = pr.cur;
+        mat.update();
+      }
+      var vis = pr.cur > 0.015;
+      for (var ei = 0; ei < pr.ents.length; ei++){
+        if (pr.ents[ei].enabled !== vis) pr.ents[ei].enabled = vis;
+      }
+    }
+
+    projectLabels();
+  });
+
+  } catch (e) {
+    if (window.console && console.log) console.log("[six-leaf] scene error:", String(e).slice(0, 300));
+    showFallback();
+  }
+})();
+</script>
+</body>
+</html>

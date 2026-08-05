@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0.78% — Kaswari AgTech Confidence Report — AegisBlight™</title>
+<style>
+  /* ============================================================
+     Kaswari AgTech Confidence Report — AegisBlight™
+     Piece 8 of 9 · 0.78%
+     A deliberately short, held piece: one number, let it land.
+     ============================================================ */
+  html{scroll-behavior:auto}
+  :root{
+    --c-confirmed:#46c78a;     /* confirmed — a lab-verified record exists */
+    --c-aggregated:#39d0c8;    /* aggregated — consolidated into a global feed */
+    --c-misdiagnosed:#ef6a5a;  /* misdiagnosed — a wrong call */
+    --c-suspected:#f2b24a;     /* suspected / modelled — flagged, not yet verified */
+    --c-undetected:#e368b8;    /* undetected — never entered any system */
+    --bg:#0b0f14;
+    --bg-2:#10161e;
+    --panel:#141c26;
+    --panel-2:#182231;
+    --line:#243141;
+    --ink:#e8eef4;
+    --ink-dim:#9db0c2;
+    --ink-faint:#64788c;
+    --accent:#46c78a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(70,199,138,.32)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .zh{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;}
+
+  /* ---------- fixed chrome ---------- */
+  .kicker{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-dim);
+    background:linear-gradient(to bottom,rgba(11,15,20,.85),rgba(11,15,20,0));
+    pointer-events:none;
+  }
+  .kicker b{color:var(--ink);font-weight:600}
+  .footer-mark{
+    position:fixed;bottom:14px;right:22px;z-index:50;
+    font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+    pointer-events:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;height:100vh;min-height:560px;overflow:hidden;
+    background:linear-gradient(160deg,#0b0f14 0%,#0e1620 55%,#10201a 100%);
+  }
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero-veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(11,15,20,.25) 0%,rgba(11,15,20,0) 30%,rgba(11,15,20,0) 55%,rgba(11,15,20,.92) 92%,var(--bg) 100%);
+  }
+  .hero-copy{
+    position:absolute;left:0;right:0;bottom:9vh;z-index:5;
+    padding:0 22px;text-align:center;
+  }
+  .hero-series{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-dim);margin-bottom:14px;
+  }
+  .hero-title{
+    font-size:clamp(34px,6.4vw,72px);
+    font-weight:700;letter-spacing:-.015em;line-height:1.05;
+    margin-bottom:16px;
+  }
+  .hero-promise{
+    font-size:clamp(15px,2vw,19px);color:var(--ink-dim);
+    max-width:660px;margin:0 auto 8px;
+  }
+  .hero-promise b{color:var(--ink);font-weight:600}
+  .hero-thesis{
+    font-size:clamp(13px,1.6vw,15px);color:var(--ink-faint);
+    max-width:560px;margin:0 auto;
+  }
+  .hero-fallback{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    text-align:center;color:var(--ink-faint);font-size:13px;letter-spacing:.06em;
+    padding:0 24px;
+    background:
+      radial-gradient(ellipse 55% 40% at 50% 42%,rgba(70,199,138,.10),transparent 70%),
+      radial-gradient(ellipse 45% 35% at 32% 66%,rgba(242,178,74,.05),transparent 70%),
+      linear-gradient(160deg,#0b0f14,#10161e);
+  }
+  .hero-fallback.show{display:flex}
+  .scroll-cue{
+    position:absolute;bottom:2.6vh;left:50%;transform:translateX(-50%);
+    z-index:5;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--ink-faint);animation:cue 2.6s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{opacity:.35}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+  /* ---------- page body ---------- */
+  main{position:relative;z-index:2;background:var(--bg)}
+  section{max-width:960px;margin:0 auto;padding:72px 22px}
+  .sec-label{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px;font-weight:600;
+  }
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em;margin-bottom:18px;line-height:1.2}
+  .lede{font-size:clamp(15px,1.9vw,18px);color:var(--ink-dim);max-width:760px;margin-bottom:18px}
+  p{color:var(--ink-dim);max-width:760px;margin-bottom:14px;font-size:15px}
+  p strong{color:var(--ink)}
+
+  /* ---------- the one figure, held huge ---------- */
+  .headline-fig{
+    margin:6px 0 8px;max-width:760px;
+  }
+  .headline-fig .big{
+    font-size:clamp(76px,17vw,190px);font-weight:800;letter-spacing:-.03em;
+    line-height:.9;color:var(--c-confirmed);
+    text-shadow:0 0 60px rgba(70,199,138,.22);
+  }
+  .headline-fig .cap{
+    font-size:clamp(15px,2vw,19px);color:var(--ink);margin-top:10px;font-weight:600;
+  }
+  .headline-fig .cap .zh{color:var(--ink-dim);font-weight:500}
+
+  /* ---------- the three magnitudes ---------- */
+  .budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+  .budget .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:22px 22px 18px;position:relative;overflow:hidden;
+  }
+  .stat .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .stat .num{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+  .stat .unit{font-size:14px;color:var(--ink-dim);font-weight:500}
+  .stat .desc{font-size:13px;color:var(--ink-faint);margin-top:8px;line-height:1.5}
+  .stat .desc strong{color:var(--ink)}
+  .stat .scope{
+    display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-faint);
+    border:1px solid var(--line);border-radius:99px;padding:3px 10px;
+  }
+
+  /* "§" expandable — provenance detail (pattern shared across the collection) */
+  details.prov{
+    margin-top:24px;border-top:1px solid var(--line);padding-top:12px;max-width:760px;
+  }
+  details.prov summary{
+    cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;user-select:none;
+  }
+  details.prov summary::-webkit-details-marker{display:none}
+  details.prov summary .sig{font-size:13px;font-weight:400}
+  details.prov summary::after{content:"+";font-size:13px;color:var(--ink-faint)}
+  details.prov[open] summary::after{content:"−"}
+  details.prov .prov-body{margin-top:12px}
+  details.prov h5{
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin:10px 0 3px;font-weight:700;
+  }
+  details.prov p{font-size:13px;color:var(--ink-dim);margin:0 0 6px;line-height:1.55}
+
+  /* ---------- the stated point ---------- */
+  .statement{
+    border-left:3px solid var(--c-confirmed);
+    padding:6px 0 6px 22px;margin-top:10px;max-width:760px;
+  }
+  .statement p{font-size:17px;color:var(--ink)}
+
+  /* ---------- confidence statement ---------- */
+  .conf-box{
+    border:1px solid rgba(70,199,138,.45);
+    border-left:4px solid var(--c-confirmed);
+    background:linear-gradient(135deg,rgba(70,199,138,.07),rgba(70,199,138,.015));
+    border-radius:10px;padding:26px 28px;margin-top:6px;
+  }
+  .conf-box h3{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--c-confirmed);margin-bottom:14px;font-weight:700;
+  }
+  .conf-box .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 26px}
+  .conf-box h4{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);margin:10px 0 6px;font-weight:700;
+  }
+  .conf-box ul{list-style:none}
+  .conf-box li{
+    padding:7px 0 7px 24px;position:relative;
+    color:var(--ink-dim);font-size:14px;line-height:1.55;
+  }
+  .conf-box li strong{color:var(--ink)}
+  .conf-box .can li::before{
+    content:"✓";position:absolute;left:2px;top:7px;
+    color:var(--c-confirmed);font-weight:700;font-size:13px;
+  }
+  .conf-box .cannot li::before{
+    content:"✕";position:absolute;left:2px;top:7px;
+    color:var(--c-misdiagnosed);font-weight:700;font-size:13px;
+  }
+  .conf-box .fine{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+
+  /* ---------- prev / next pager ---------- */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    max-width:960px;margin:0 auto;padding:0 22px 14px;
+  }
+  .pager a{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .pager a:hover{border-color:#3a4d63;text-decoration:none;transform:translateY(-2px)}
+  .pager .dir{
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:6px;
+  }
+  .pager .dest{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .pager .next{text-align:right}
+  @media (max-width:560px){.pager{grid-template-columns:1fr}}
+
+  .hublink{
+    max-width:960px;margin:0 auto;padding:0 22px 30px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .hublink a{color:var(--ink-dim)}
+
+  footer.page-end{
+    max-width:960px;margin:0 auto;padding:20px 22px 90px;
+    font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div class="kicker">
+  <span><b>Kaswari AgTech</b> · AegisBlight · 0.78%</span>
+  <span>Piece 8 of 9</span>
+</div>
+<div class="footer-mark">© Kaswari AgTech</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="hero">
+  <canvas id="gl"></canvas>
+  <div class="hero-fallback" id="fallback">
+    The interactive figure could not load in this browser.<br>
+    The one number it holds is stated in full below — read on.
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-copy">
+    <div class="hero-series">Kaswari AgTech Confidence Report · Piece 8</div>
+    <h1 class="hero-title">0.78%</h1>
+    <p class="hero-promise"><b>One outbreak. One year. Nearly a hundredth of a national economy.</b> This is what the whole layer is finally about.</p>
+    <p class="hero-thesis">A deliberately short piece — it holds a single number and lets it land.</p>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</div>
+
+<main>
+
+<!-- ================= THE NUMBER, HELD ================= -->
+<section id="figure">
+  <div class="sec-label">The number, held</div>
+  <h2>What a single undetected outbreak costs</h2>
+  <div class="headline-fig">
+    <div class="big">0.78%</div>
+    <div class="cap">of <span class="zh">中国</span> China's 2019 GDP <span class="zh">国内生产总值</span></div>
+  </div>
+  <p class="lede">The total economic loss from China's <span class="zh">中国</span> African Swine Fever <span class="zh">非洲猪瘟</span> outbreak of August 2018 to July 2019 accounted for <strong>0.78% of China's 2019 gross domestic product</strong> <span class="zh">国内生产总值</span> (Nature Food, 2021). Not a farm's loss, not a province's — a fraction of an entire national economy, from one disease event.</p>
+  <p>The same study modelled where the damage could have gone under worse assumptions. Two pathways — one driven by the fall in pig production, one by the price increase that followed — reach far higher. These are <strong>modelled scenarios</strong>, not the confirmed outcome, which is exactly why they sit apart from the 0.78%.</p>
+  <div class="budget">
+    <div class="stat">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="num">0.78<span class="unit">% of GDP</span></div>
+      <div class="desc"><strong>Confirmed loss.</strong> The measured total economic loss from the Aug 2018–Jul 2019 outbreak, as a share of China's 2019 GDP.</div>
+      <span class="scope">Confirmed · Nature Food 2021</span>
+    </div>
+    <div class="stat">
+      <div class="bar" style="background:var(--c-suspected)"></div>
+      <div class="num">1.4<span class="unit">% of GDP</span></div>
+      <div class="desc"><strong>Modelled — production pathway.</strong> Worst-case scenario driven by the reduction in pig production.</div>
+      <span class="scope">Modelled scenario · same study</span>
+    </div>
+    <div class="stat">
+      <div class="bar" style="background:var(--c-suspected)"></div>
+      <div class="num">2.07<span class="unit">% of GDP</span></div>
+      <div class="desc"><strong>Modelled — price pathway.</strong> Worst-case scenario driven by the price increase that followed the supply shock.</div>
+      <span class="scope">Modelled scenario · same study</span>
+    </div>
+  </div>
+  <p style="margin-top:22px">Beneath the headline figure sat two things the percentage alone does not carry: <strong>a substantial decrease in consumer surplus</strong>, and losses felt <strong>across almost all economic sectors</strong> through their links to the pork industry. A pig disease did not stay a pig disease.</p>
+  <details class="prov">
+    <summary><span class="sig">§</span> Where this figure comes from</summary>
+    <div class="prov-body">
+      <h5>Provenance</h5>
+      <p>All figures are from a 2021 <i>Nature Food</i> economic analysis of African Swine Fever's impact in China. The 0.78% is the study's central estimate of realised total economic loss for the August 2018–July 2019 outbreak, expressed as a share of China's 2019 GDP; the 1.4% and 2.07% are the study's modelled worst-case scenarios under a pig-production-reduction pathway and a price-increase pathway respectively.</p>
+      <h5>Why 0.78% and the modelled figures are coloured differently</h5>
+      <p>House ontology: <strong style="color:var(--c-confirmed)">confirmed</strong> figures — the realised 0.78% — are shown in green; <strong style="color:var(--c-suspected)">modelled / inferred</strong> figures — the 1.4% and 2.07% scenario ceilings — are shown in amber. The distinction is deliberate and never collapsed: one number happened, the other two are projections of how much worse it could have been.</p>
+      <h5>Where this figure appears in the layer</h5>
+      <p>The 0.78% is first previewed as the closing beat of Piece 5, "The Notification Gap". This piece is its only dedicated treatment; it adds no new number, it just holds the one that matters at full size.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= WHY THIS IS THE ANSWER ================= -->
+<section id="why">
+  <div class="sec-label">Why any of this matters</div>
+  <h2>A GDP-fraction event</h2>
+  <p>Everything else in this layer — the six-leaf correction, the notification gap, the boar the terrain hides, the compartment that broke — is about the distance between when an outbreak begins and when a system first sees it. This piece is the reason that distance is worth measuring at all.</p>
+  <p>A single undetected or late-detected outbreak, allowed to run at national scale, is not a farm-level loss or a regional inconvenience. It is a <strong>GDP-fraction event</strong> — and China's 2018–19 outbreak is the confirmed proof, not a projection. The modelled ceilings above show it could have been close to three times worse.</p>
+  <div class="statement">
+    <p><strong>This is what detection buys.</strong> Not certainty, not zero risk — but the difference between catching an outbreak early and paying a fraction of a national economy to notice it late. Every piece before this one was, in the end, about protecting this number from getting larger.</p>
+  </div>
+  <p style="margin-top:18px">The layer cannot promise it will catch every outbreak — its whole argument has been how much of an outbreak's life happens before anyone official sees it. What it can do is state, plainly and at full size, the scale of what goes uncaught when detection fails. That is this piece.</p>
+</section>
+
+<!-- ================= CONFIDENCE STATEMENT ================= -->
+<section id="confidence">
+  <div class="sec-label">Confidence Statement</div>
+  <h2>What this piece can and cannot carry</h2>
+  <p class="lede">The standing discipline of this collection: every piece closes by disclosing, in plain language, what its material supports.</p>
+  <div class="conf-box">
+    <h3>Confidence Statement · 0.78%</h3>
+    <div class="cols">
+      <div>
+        <h4>This piece supports</h4>
+        <ul class="can">
+          <li>Citing <strong>0.78% of China's 2019 GDP</strong> as the confirmed total economic loss from the August 2018–July 2019 African Swine Fever outbreak, per the 2021 <i>Nature Food</i> analysis.</li>
+          <li>Citing <strong>1.4% and 2.07% of GDP</strong> as that study's <strong>modelled</strong> worst-case scenarios — production-reduction and price-increase pathways — held distinct from the confirmed figure.</li>
+          <li>The framing that a single undetected or late-detected outbreak at national scale is a <strong>GDP-fraction event</strong>, and that this is the layer's answer to why detection matters.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>It does not support</h4>
+        <ul class="cannot">
+          <li>Treating the modelled <strong>1.4% or 2.07%</strong> as things that happened. They are scenario projections, not realised outcomes.</li>
+          <li>Generalising the 0.78% to <strong>every outbreak, disease or territory</strong>. It is one country, one disease, one outbreak window — cited as a demonstration of scale, not a universal rate.</li>
+          <li>Reading this figure as a <strong>prediction</strong> that AegisBlight would have prevented this loss. The layer detects and reports; it does not intervene, and it makes no counterfactual claim here.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Figures from Nature Food (2021). The 0.78% is first previewed in Piece 5, "The Notification Gap"; this piece is its only dedicated treatment and re-derives nothing. China-attributed figures are labelled bilingually (English + 简体中文) per this layer's house rule.</p>
+  </div>
+  <p style="margin-top:22px">One number remains: the number of everything this layer is built on. The coda gathers it — the full Watch List of sources, the Operating Envelope restated, and the honest note that a layer named for a plant blight holds its most detailed data about livestock.</p>
+</section>
+
+</main>
+
+<!-- ================= PREV / NEXT ================= -->
+<nav class="pager">
+  <a href="aegisblight-south-africa.html">
+    <div class="dir">← Previous · Piece 7</div>
+    <div class="dest">South Africa: When the Compartment Breaks</div>
+  </a>
+  <a class="next" href="aegisblight-watch-list.html">
+    <div class="dir">Next · Piece 9 →</div>
+    <div class="dest">Watch List</div>
+  </a>
+</nav>
+<div class="hublink">← Back to <a href="index.html">AegisBlight hub</a></div>
+
+<footer class="page-end">
+  Kaswari AgTech Confidence Report — AegisBlight™ · Piece 8 of 9 · The 0.78% figure and the 1.4% / 2.07% modelled scenarios are from a 2021 Nature Food analysis of African Swine Fever's economic impact in China. Bar and fill proportions in the visual are illustrative of the cited GDP-fraction magnitudes, not a dataset. Equations and worked figures across this collection are standard published forms and illustrative magnitudes; mission and outbreak facts trace to their cited sources.
+</footer>
+
+<!-- ================= 3D HERO ENGINE ================= -->
+<script src="https://code.playcanvas.com/playcanvas-stable.min.js" onerror="window.__noPC=true"></script>
+<script>
+(function(){
+  "use strict";
+
+  // ---------- palette (five-category ontology, AegisBlight meanings) ----------
+  var PAL = {
+    confirmed:    "#46c78a",
+    aggregated:   "#39d0c8",
+    misdiagnosed: "#ef6a5a",
+    suspected:    "#f2b24a",
+    undetected:   "#e368b8"
+  };
+
+  function showFallback(){
+    var f = document.getElementById("fallback");
+    if (f) f.classList.add("show");
+    var c = document.getElementById("gl");
+    if (c) c.style.display = "none";
+  }
+
+  if (window.__noPC || typeof pc === "undefined"){ showFallback(); return; }
+
+  try {
+
+  // ---------- the GDP-fraction ruler ----------
+  // A 0%–2.5% scale. The confirmed loss (0.78%) is filled bright green;
+  // the two modelled ceilings (1.4%, 2.07%) sit ahead of it as amber marks.
+  var SCALE_MAX = 2.5;      // ruler runs 0 .. 2.5 % of GDP
+  var TRACK_LEN = 20;       // world units, left..right
+  var TRACK_X0  = -TRACK_LEN / 2;
+  function xAt(pct){ return TRACK_X0 + (pct / SCALE_MAX) * TRACK_LEN; }
+
+  function hexRGBA(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + a + ")";
+  }
+
+  // ---------- canvas-texture helper (shared technique across the collection) --
+  function ctex(app, w, h, drawFn){
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    drawFn(cv.getContext("2d"), w, h);
+    var fmt = (pc.PIXELFORMAT_RGBA8 !== undefined) ? pc.PIXELFORMAT_RGBA8
+                                                   : pc.PIXELFORMAT_R8_G8_B8_A8;
+    var tex = new pc.Texture(app.graphicsDevice, {
+      width: w, height: h, format: fmt, mipmaps: true
+    });
+    tex.setSource(cv);
+    tex.minFilter = pc.FILTER_LINEAR_MIPMAP_LINEAR;
+    tex.magFilter = pc.FILTER_LINEAR;
+    tex.addressU = pc.ADDRESS_CLAMP_TO_EDGE;
+    tex.addressV = pc.ADDRESS_CLAMP_TO_EDGE;
+    return tex;
+  }
+
+  // ---------- boot PlayCanvas ----------
+  var canvas = document.getElementById("gl");
+  var app = new pc.Application(canvas, {
+    graphicsDeviceOptions: { antialias: true, alpha: false }
+  });
+  app.setCanvasFillMode(pc.FILLMODE_NONE);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+
+  function sizeCanvas(){
+    var hero = document.getElementById("hero");
+    app.resizeCanvas(hero.clientWidth, hero.clientHeight);
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+
+  app.start();
+
+  var BG = new pc.Color(0.043, 0.059, 0.078);
+  app.scene.ambientLight = new pc.Color(0.26, 0.29, 0.33);
+  if (app.scene.fog && typeof app.scene.fog === "object"){
+    app.scene.fog.type = pc.FOG_LINEAR;
+    app.scene.fog.color = BG;
+    app.scene.fog.start = 30;
+    app.scene.fog.end = 78;
+  } else {
+    app.scene.fog = pc.FOG_LINEAR;
+    app.scene.fogColor = BG;
+    app.scene.fogStart = 30;
+    app.scene.fogEnd = 78;
+  }
+
+  // ---------- camera ----------
+  var camera = new pc.Entity("camera");
+  camera.addComponent("camera", {
+    clearColor: BG, fov: 40, nearClip: 0.1, farClip: 260
+  });
+  app.root.addChild(camera);
+
+  // ---------- light ----------
+  var sun = new pc.Entity("sun");
+  sun.addComponent("light", {
+    type: "directional",
+    color: new pc.Color(1.0, 0.97, 0.92),
+    intensity: 0.8,
+    castShadows: false
+  });
+  sun.setEulerAngles(54, -26, 0);
+  app.root.addChild(sun);
+
+  // ---------- material helpers (StandardMaterial only — no GLSL) ----------
+  function solidMat(hex, emissiveAmt, diffuseAmt){
+    var m = new pc.StandardMaterial();
+    var n = parseInt(hex.slice(1), 16);
+    var col = new pc.Color(((n>>16)&255)/255, ((n>>8)&255)/255, (n&255)/255);
+    var d = (diffuseAmt === undefined) ? 0.35 : diffuseAmt;
+    m.diffuse = new pc.Color(col.r * d, col.g * d, col.b * d);
+    m.emissive = new pc.Color(col.r * emissiveAmt, col.g * emissiveAmt, col.b * emissiveAmt);
+    m.update();
+    return m;
+  }
+  function texMat(tex){
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(0.02, 0.025, 0.03);
+    m.emissiveMap = tex;
+    m.emissive = new pc.Color(1, 1, 1);
+    m.blendType = pc.BLEND_NORMAL;
+    m.opacityMap = tex;
+    m.opacityMapChannel = "a";
+    m.update();
+    return m;
+  }
+
+  // ---------- the ruler track (0% .. 2.5% of GDP) ----------
+  var trackY = 0;
+  var track = new pc.Entity("track");
+  track.addComponent("render", { type:"box" });
+  track.render.material = solidMat("#243141", 0.18, 0.5);
+  track.setLocalScale(TRACK_LEN, 0.22, 1.1);
+  track.setLocalPosition(0, trackY, 0);
+  app.root.addChild(track);
+
+  // ---------- the confirmed fill: 0 .. 0.78% ----------
+  var fillEnd = xAt(0.78);
+  var fillLen = fillEnd - TRACK_X0;
+  var fill = new pc.Entity("fill");
+  fill.addComponent("render", { type:"box" });
+  fill.render.material = solidMat(PAL.confirmed, 0.62, 0.4);
+  fill.setLocalScale(fillLen, 0.42, 1.35);
+  fill.setLocalPosition(TRACK_X0 + fillLen/2, trackY + 0.02, 0);
+  app.root.addChild(fill);
+
+  // a soft glow slab just behind the fill
+  var glow = new pc.Entity("fillglow");
+  glow.addComponent("render", { type:"box" });
+  glow.render.material = solidMat(PAL.confirmed, 0.9, 0.0);
+  var gm = glow.render.material;
+  gm.blendType = pc.BLEND_ADDITIVE; gm.opacity = 0.16; gm.depthWrite = false; gm.update();
+  glow.setLocalScale(fillLen, 1.6, 0.2);
+  glow.setLocalPosition(TRACK_X0 + fillLen/2, trackY + 0.1, -0.6);
+  app.root.addChild(glow);
+
+  // ---------- scale ticks at 0, 1, 2 % ----------
+  [0,1,2].forEach(function(p){
+    var tk = new pc.Entity("scaletick");
+    tk.addComponent("render", { type:"box" });
+    tk.render.material = solidMat("#64788c", 0.35, 0.4);
+    tk.setLocalScale(0.06, 0.6, 1.1);
+    tk.setLocalPosition(xAt(p), trackY - 0.05, 0);
+    app.root.addChild(tk);
+  });
+
+  // ---------- modelled ceiling markers at 1.4% and 2.07% ----------
+  function ceilingMarker(pct, label){
+    var mx = xAt(pct);
+    // vertical amber post
+    var post = new pc.Entity("ceil");
+    post.addComponent("render", { type:"box" });
+    post.render.material = solidMat(PAL.suspected, 0.5, 0.35);
+    post.setLocalScale(0.12, 2.6, 0.12);
+    post.setLocalPosition(mx, trackY + 1.3, 0);
+    app.root.addChild(post);
+    // small plaque at the top of the post
+    var pt = ctex(app, 384, 200, function(ctx, w, h){
+      ctx.clearRect(0,0,w,h);
+      ctx.textAlign = "center";
+      ctx.fillStyle = hexRGBA(PAL.suspected, 0.96);
+      ctx.font = "800 96px 'Avenir Next','Segoe UI',sans-serif";
+      ctx.fillText(label, w/2, 92);
+      ctx.fillStyle = "rgba(157,176,194,0.8)";
+      ctx.font = "600 26px 'Avenir Next','Segoe UI',sans-serif";
+      ctx.fillText("MODELLED CEILING", w/2, 138);
+      ctx.fillStyle = hexRGBA(PAL.suspected, 0.5);
+      ctx.font = "500 22px 'Avenir Next','Segoe UI',sans-serif";
+      ctx.fillText("of GDP", w/2, 170);
+    });
+    var plq = new pc.Entity("ceilplaque");
+    plq.addComponent("render", { type:"plane" });
+    plq.render.material = texMat(pt);
+    plq.setLocalScale(2.6, 1, 1.36);
+    plq.setLocalPosition(mx, trackY + 3.15, 0);
+    plq.setLocalEulerAngles(90, 0, 0);
+    app.root.addChild(plq);
+  }
+  ceilingMarker(1.4, "1.4%");
+  ceilingMarker(2.07, "2.07%");
+
+  // ---------- header plaque above the ruler (bilingual China attribution) ----
+  // The HTML hero title carries the number itself; the 3D holds the data.
+  var hdrTex = ctex(app, 1200, 300, function(ctx, w, h){
+    ctx.clearRect(0,0,w,h);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(232,238,244,0.94)";
+    ctx.font = "700 56px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.fillText("Share of China 中国 · 2019 GDP", w/2, 66);
+    ctx.fillStyle = "rgba(157,176,194,0.82)";
+    ctx.font = "600 40px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.fillText("国内生产总值 · lost to one ASF outbreak", w/2, 128);
+    ctx.fillStyle = hexRGBA(PAL.confirmed, 0.85);
+    ctx.font = "600 32px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.fillText("AFRICAN SWINE FEVER 非洲猪瘟 · AUG 2018 – JUL 2019", w/2, 208);
+  });
+  var hdr = new pc.Entity("header");
+  hdr.addComponent("render", { type:"plane" });
+  hdr.render.material = texMat(hdrTex);
+  hdr.setLocalScale(13.5, 1, 13.5*(300/1200));
+  hdr.setLocalPosition(0, trackY + 6.4, -0.2);
+  hdr.setLocalEulerAngles(90, 0, 0);
+  app.root.addChild(hdr);
+
+  // caption directly under the fill: what the green segment is
+  var segTex = ctex(app, 640, 128, function(ctx, w, h){
+    ctx.clearRect(0,0,w,h);
+    ctx.textAlign = "center";
+    ctx.fillStyle = hexRGBA(PAL.confirmed, 0.95);
+    ctx.font = "700 44px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.fillText("0.78% — CONFIRMED LOSS", w/2, 58);
+    ctx.fillStyle = "rgba(157,176,194,0.7)";
+    ctx.font = "500 28px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.fillText("realised · Nature Food 2021", w/2, 100);
+  });
+  var seg = new pc.Entity("segcap");
+  seg.addComponent("render", { type:"plane" });
+  seg.render.material = texMat(segTex);
+  seg.setLocalScale(5.2, 1, 5.2*(128/640));
+  // position under the middle of the fill span (0 .. 0.78%)
+  seg.setLocalPosition((TRACK_X0 + fillEnd)/2, trackY - 1.25, 0);
+  seg.setLocalEulerAngles(90, 0, 0);
+  app.root.addChild(seg);
+
+  // ---------- one held shot, gently breathing — no keyframe journey ------
+  // Keyframe discipline: start twice as far out as feels natural.
+  var camDist = 23;
+  var camHeight = 4.4;
+  var t = 0;
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function placeCamera(time){
+    var ang = Math.sin(time * 0.05) * 0.10;               // gentle azimuth sway
+    var lift = camHeight + Math.sin(time * 0.033) * 0.5;  // slow breathing height
+    var px = Math.sin(ang) * camDist;
+    var pz = Math.cos(ang) * camDist;
+    camera.setPosition(px, lift, pz);
+    camera.lookAt(0, trackY + 2.6, 0);
+  }
+  placeCamera(0);
+
+  app.on("update", function(dt){
+    if (!reduceMotion) t += dt;
+    placeCamera(t);
+  });
+
+  } catch (e) {
+    showFallback();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrain That Hides a Boar — Kaswari AgTech Confidence Report — AegisBlight™</title>
+<style>
+  /* ============================================================
+     Kaswari AgTech Confidence Report — AegisBlight™
+     Piece 6 of 9 · Terrain That Hides a Boar (South Korea)
+     A deliberately light piece: one held shot, one mechanism.
+     The blind spot is geographic, not institutional — the terrain
+     itself decides what surveillance can see. Strong "black box"
+     (undetected) anchor for the layer.
+     ============================================================ */
+  html{scroll-behavior:auto}
+  :root{
+    /* five-category ontology, AegisBlight meanings */
+    --c-confirmed:#46c78a;      /* measured — a lab-verified outbreak record exists */
+    --c-aggregated:#39d0c8;     /* averaging — consolidated into a global feed */
+    --c-misdiagnosed:#ef6a5a;   /* contamination — a wrong call */
+    --c-suspected:#f2b24a;      /* inference — flagged, pending confirmation */
+    --c-undetected:#e368b8;     /* black box — never entered any system at all */
+    --bg:#0b0f14;
+    --bg-2:#10161e;
+    --panel:#141c26;
+    --panel-2:#182231;
+    --line:#243141;
+    --ink:#e8eef4;
+    --ink-dim:#9db0c2;
+    --ink-faint:#64788c;
+    --accent:#e368b8;           /* this piece's anchor is "undetected" */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(227,104,184,.35)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- fixed chrome ---------- */
+  .kicker{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-dim);
+    background:linear-gradient(to bottom,rgba(11,15,20,.85),rgba(11,15,20,0));
+    pointer-events:none;
+  }
+  .kicker b{color:var(--ink);font-weight:600}
+  .footer-mark{
+    position:fixed;bottom:14px;right:22px;z-index:50;
+    font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+    pointer-events:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;height:100vh;min-height:560px;overflow:hidden;
+    background:linear-gradient(160deg,#0b0f14 0%,#101722 55%,#141425 100%);
+  }
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero-veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(11,15,20,.35) 0%,rgba(11,15,20,0) 26%,rgba(11,15,20,0) 52%,rgba(11,15,20,.92) 90%,var(--bg) 100%);
+  }
+  .hero-copy{
+    position:absolute;left:0;right:0;bottom:8vh;z-index:5;
+    padding:0 22px;text-align:center;
+  }
+  .hero-series{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-dim);margin-bottom:14px;
+  }
+  .hero-title{
+    font-size:clamp(34px,6.4vw,72px);
+    font-weight:700;letter-spacing:-.015em;line-height:1.05;
+    margin-bottom:16px;
+    text-shadow:0 2px 30px rgba(6,8,7,.85);
+  }
+  .hero-promise{
+    font-size:clamp(15px,2vw,19px);color:var(--ink-dim);
+    max-width:680px;margin:0 auto 8px;
+    text-shadow:0 1px 16px rgba(6,8,7,.8);
+  }
+  .hero-promise b{color:var(--ink);font-weight:600}
+  .hero-thesis{
+    font-size:clamp(13px,1.6vw,15px);color:var(--ink-faint);
+    max-width:580px;margin:0 auto;
+    text-shadow:0 1px 12px rgba(6,8,7,.8);
+  }
+  .hero-fallback{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    text-align:center;color:var(--ink-faint);font-size:13px;letter-spacing:.06em;
+    padding:0 24px;
+    background:
+      radial-gradient(ellipse 55% 40% at 50% 40%,rgba(227,104,184,.09),transparent 70%),
+      radial-gradient(ellipse 45% 35% at 30% 65%,rgba(70,199,138,.05),transparent 70%),
+      linear-gradient(160deg,#0b0f14,#10161e);
+  }
+  .hero-fallback.show{display:flex}
+  .scroll-cue{
+    position:absolute;bottom:2.6vh;left:50%;transform:translateX(-50%);
+    z-index:5;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--ink-faint);animation:cue 2.6s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{opacity:.35}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+  /* ---------- page body ---------- */
+  main{position:relative;z-index:2;background:var(--bg)}
+  section{max-width:960px;margin:0 auto;padding:72px 22px}
+  .sec-label{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px;font-weight:600;
+  }
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em;margin-bottom:18px;line-height:1.2}
+  .lede{font-size:clamp(15px,1.9vw,18px);color:var(--ink-dim);max-width:760px;margin-bottom:18px}
+  p{color:var(--ink-dim);max-width:760px;margin-bottom:14px;font-size:15px}
+  p strong{color:var(--ink)}
+
+  /* ---------- the two correlations (glowing stat pattern) ---------- */
+  .budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+  .budget .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:24px 22px 20px;position:relative;overflow:hidden;
+  }
+  .stat .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .stat .lbl{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-faint);font-weight:700;margin-bottom:10px;
+  }
+  .stat .num{font-size:44px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.05}
+  .stat .num .rho{font-size:22px;color:var(--ink-dim);font-weight:600;font-style:italic}
+  .stat .p{font-size:13px;color:var(--ink-faint);margin-top:4px}
+  /* the strength meter — |rho| toward 1 */
+  .stat .meter{margin-top:16px;height:8px;border-radius:99px;background:rgba(255,255,255,.05);overflow:hidden}
+  .stat .meter i{display:block;height:100%;border-radius:99px}
+  .stat .desc{font-size:13.5px;color:var(--ink-dim);margin-top:14px;line-height:1.55}
+  .stat .desc strong{color:var(--ink)}
+
+  /* ---------- terrain coverage cross-section ---------- */
+  figure.terrain{margin-top:26px}
+  .terrain-wrap{
+    background:linear-gradient(180deg,#0d1218 0%,#0a0e12 100%);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;
+  }
+  #terrainCanvas{display:block;width:100%;height:auto}
+  .terrain-legend{
+    display:flex;flex-wrap:wrap;gap:16px 22px;
+    padding:14px 18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink-dim);
+  }
+  .terrain-legend .k{display:inline-flex;align-items:center;gap:8px}
+  .terrain-legend .sw{width:12px;height:12px;border-radius:3px;flex:none}
+  figure.terrain figcaption{
+    font-size:12.5px;color:var(--ink-faint);margin-top:12px;line-height:1.55;max-width:760px;
+  }
+
+  /* ---------- the stated point ---------- */
+  .statement{
+    border-left:3px solid var(--c-undetected);
+    padding:6px 0 6px 22px;margin-top:12px;max-width:760px;
+  }
+  .statement p{font-size:17px;color:var(--ink)}
+
+  /* ---------- contrast: two kinds of blind spot ---------- */
+  .use{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:24px}
+  .use .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:20px 20px 18px;position:relative;overflow:hidden;
+  }
+  .use .card .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .use .num{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:8px;font-weight:700;
+  }
+  .use h4{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:7px;letter-spacing:-.01em}
+  .use p{font-size:13.5px;color:var(--ink-dim);margin:0;line-height:1.55}
+  .use p strong{color:var(--ink)}
+
+  /* "§" expandable — provenance detail */
+  details.prov{
+    margin-top:22px;border-top:1px solid var(--line);padding-top:12px;max-width:760px;
+  }
+  details.prov summary{
+    cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;user-select:none;
+  }
+  details.prov summary::-webkit-details-marker{display:none}
+  details.prov summary .sig{font-size:13px;font-weight:400}
+  details.prov summary::after{content:"+";font-size:13px;color:var(--ink-faint)}
+  details.prov[open] summary::after{content:"−"}
+  details.prov .prov-body{margin-top:12px}
+  details.prov h5{
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin:10px 0 3px;font-weight:700;
+  }
+  details.prov p{font-size:13px;color:var(--ink-dim);margin:0 0 6px;line-height:1.55}
+
+  /* ---------- confidence statement ---------- */
+  .conf-box{
+    border:1px solid rgba(227,104,184,.4);
+    border-left:4px solid var(--c-undetected);
+    background:linear-gradient(135deg,rgba(227,104,184,.07),rgba(227,104,184,.015));
+    border-radius:10px;padding:26px 28px;margin-top:6px;
+  }
+  .conf-box h3{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--c-undetected);margin-bottom:14px;font-weight:700;
+  }
+  .conf-box .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 26px}
+  .conf-box h4{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);margin:10px 0 6px;font-weight:700;
+  }
+  .conf-box ul{list-style:none}
+  .conf-box li{
+    padding:7px 0 7px 24px;position:relative;
+    color:var(--ink-dim);font-size:14px;line-height:1.55;
+  }
+  .conf-box .can li::before{
+    content:"✓";position:absolute;left:2px;top:7px;
+    color:var(--c-confirmed);font-weight:700;font-size:13px;
+  }
+  .conf-box .cannot li::before{
+    content:"✕";position:absolute;left:2px;top:7px;
+    color:var(--c-misdiagnosed);font-weight:700;font-size:13px;
+  }
+  .conf-box .fine{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+
+  /* ---------- prev / next pager ---------- */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    max-width:960px;margin:0 auto;padding:0 22px 40px;
+  }
+  .pager a{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .pager a:hover{border-color:#3a4d63;text-decoration:none;transform:translateY(-2px)}
+  .pager .dir{
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:6px;
+  }
+  .pager .dest{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .pager .next{text-align:right}
+  @media (max-width:560px){.pager{grid-template-columns:1fr}}
+
+  .hub-link{
+    max-width:960px;margin:0 auto;padding:0 22px 8px;
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .hub-link a{color:var(--ink-dim)}
+
+  footer.page-end{
+    max-width:960px;margin:0 auto;padding:20px 22px 90px;
+    font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div class="kicker">
+  <span><b>Kaswari AgTech</b> · AegisBlight · Terrain That Hides a Boar</span>
+  <span>Piece 6 of 9</span>
+</div>
+<div class="footer-mark">© Kaswari AgTech</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="hero">
+  <canvas id="gl"></canvas>
+  <div class="hero-fallback" id="fallback">
+    The interactive scene could not load in this browser.<br>
+    The finding it holds — where an ASF-positive carcass goes undetected — is stated in full below.
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-copy">
+    <div class="hero-series">Kaswari AgTech Confidence Report · Piece 6</div>
+    <h1 class="hero-title">Terrain That Hides a Boar</h1>
+    <p class="hero-promise"><b>Some outbreaks are missed not because no one is looking, but because no one can reach where they are.</b> In South Korea, where an ASF-positive wild boar carcass goes undetected is predicted almost perfectly by two things: how high it lies, and how far it sits from the nearest road.</p>
+    <p class="hero-thesis">A different kind of blind spot from the last piece — not institutional, but geographic. The terrain itself decides what surveillance can see.</p>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</div>
+
+<main>
+
+<!-- ================= THE FINDING ================= -->
+<section id="finding">
+  <div class="sec-label">The finding · Ito et al., 2024, PLOS ONE</div>
+  <h2>Two numbers, one mountain</h2>
+  <p class="lede">A 2024 study of African Swine Fever surveillance in South Korean wild boar asked a blunt question: where do infected carcasses go unfound? It correlated detection against terrain, and both variables it tested came back <strong>almost perfectly negative</strong> — the higher and the more road-distant the ground, the fewer carcasses were ever recovered.</p>
+  <div class="budget">
+    <div class="stat">
+      <div class="bar" style="background:var(--c-undetected)"></div>
+      <div class="lbl">Elevation</div>
+      <div class="num"><span class="rho">ρ =</span> −0.908</div>
+      <div class="p">Spearman correlation · p &lt; 0.001</div>
+      <div class="meter"><i style="width:90.8%;background:linear-gradient(90deg,rgba(227,104,184,.35),var(--c-undetected))"></i></div>
+      <div class="desc"><strong>The higher the ground, the fewer carcasses found.</strong> A correlation this close to −1 means elevation alone tracks detection almost monotonically — climb, and the record thins toward nothing.</div>
+    </div>
+    <div class="stat">
+      <div class="bar" style="background:var(--c-undetected)"></div>
+      <div class="lbl">Distance from roads</div>
+      <div class="num"><span class="rho">ρ =</span> −0.979</div>
+      <div class="p">Spearman correlation · p &lt; 0.001</div>
+      <div class="meter"><i style="width:97.9%;background:linear-gradient(90deg,rgba(227,104,184,.35),var(--c-undetected))"></i></div>
+      <div class="desc"><strong>The farther from a road, the fewer carcasses found.</strong> At −0.979 this is nearly a straight line: surveillance effort follows the road network, and the record fades in step with the walk from the nearest one.</div>
+    </div>
+  </div>
+  <p style="margin-top:22px">Read the two together and the mechanism is unmistakable. Detection is not falling off because the disease is absent up there — wild boar range across the whole massif, and a dead one on a ridge is exactly as infectious as a dead one in a ditch beside the road. It is falling off because <strong>a searcher has to physically get there</strong>, and steep, roadless ground is where the searcher does not go. The signal being measured is the topography of human access, not the distribution of the pathogen.</p>
+</section>
+
+<!-- ================= THE TERRAIN CROSS-SECTION ================= -->
+<section id="coverage">
+  <div class="sec-label">Where coverage runs out</div>
+  <h2>The map of what can be seen</h2>
+  <p>Picture a single slope in section. A road runs along the valley floor; the ground climbs away from it into forested ridge. Surveillance reaches out from the road — patrol routes, carcass-search teams, the places a person can actually walk to and back in a day. That reach has an edge, and the edge is drawn by the land, not by anyone's diligence.</p>
+  <figure class="terrain">
+    <div class="terrain-wrap">
+      <canvas id="terrainCanvas" width="1200" height="440" role="img"
+        aria-label="A terrain cross-section: near the valley road, detected carcasses are marked in green within a lit surveillance zone; higher and farther up the roadless ridge, undetected carcasses are marked in magenta where coverage cannot reach."></canvas>
+      <div class="terrain-legend">
+        <span class="k"><span class="sw" style="background:var(--c-confirmed)"></span>Detected — a record exists</span>
+        <span class="k"><span class="sw" style="background:var(--c-undetected)"></span>Undetected — never entered any system</span>
+        <span class="k"><span class="sw" style="background:rgba(70,199,138,.28);border:1px solid rgba(70,199,138,.5)"></span>Reachable surveillance coverage</span>
+      </div>
+    </div>
+    <figcaption>Illustrative of the mechanism the two correlations describe — not the study's spatial data. Coverage shading fades with both height above the valley and distance from the road; the carcass markers sit where the record does and does not reach. The boar in the hero above stands where the magenta stands: high, road-distant, unseen.</figcaption>
+  </figure>
+  <div class="statement">
+    <p><strong>This is a blind spot no one built and no one can simply decide to close.</strong> It is not a country reporting slowly, or an agency under-resourced, or a farmer staying quiet. It is a hillside — and a hillside answers to nobody's will.</p>
+  </div>
+</section>
+
+<!-- ================= TWO KINDS OF BLIND SPOT ================= -->
+<section id="contrast">
+  <div class="sec-label">A blind spot with no one to blame</div>
+  <h2>Geography is a different failure from will</h2>
+  <p class="lede">The previous piece shaded a globe by <em>notification performance</em> — countries detecting and reporting at wildly different speeds, a failure of institutions and capacity. This piece is about a failure that sits underneath all of that, and would persist even if every institution were perfect.</p>
+  <div class="use">
+    <div class="card">
+      <div class="bar" style="background:var(--c-suspected)"></div>
+      <div class="num">The Notification Gap · Piece 5</div>
+      <h4>Institutional bias</h4>
+      <p>Detection performance varies by <strong>who is watching and how well</strong> — personnel, labs, sample transport, reporting discipline. In principle it is closable: fund the system, train the people, and the gap narrows. It is a failure of <strong>capacity and will</strong>.</p>
+    </div>
+    <div class="card">
+      <div class="bar" style="background:var(--c-undetected)"></div>
+      <div class="num">Terrain That Hides a Boar · this piece</div>
+      <h4>Geospatial bias</h4>
+      <p>Detection falls off with <strong>elevation and road-distance</strong> — with the shape of the ground itself. You can add every resource in the world and a carcass on a roadless ridge is still a carcass on a roadless ridge. It is a failure of <strong>reach</strong>, and reach is set by topography.</p>
+    </div>
+  </div>
+  <p style="margin-top:22px">Both produce the same downstream fact — an outbreak that no feed ever recorded — but they are not the same problem, and they do not have the same fix. Conflating them is how a surveillance system talks itself into believing that spending will make it complete. Some of the map is not under-watched. It is <strong>unwatchable at any budget</strong>, and honesty about a biosecurity layer starts with saying which is which.</p>
+  <details class="prov">
+    <summary><span class="sig">§</span> Where these figures come from</summary>
+    <div class="prov-body">
+      <h5>Primary source</h5>
+      <p>Ito et al., 2024, <em>PLOS ONE</em>: a spatial analysis of ASF surveillance in South Korean wild boar. The reported Spearman rank correlations against carcass detection are <strong>ρ = −0.908 for elevation</strong> and <strong>ρ = −0.979 for distance from roads</strong>, both at p &lt; 0.001.</p>
+      <h5>What a Spearman ρ near −1 means</h5>
+      <p>ρ measures how consistently one quantity falls as another rises, on a −1 to +1 scale. At −0.9 and below the relationship is nearly monotonic: rank the ground by height, or by walk-distance from a road, and detection falls in almost the same order. It is a statement about ranking and consistency, not a claim that terrain <em>causes</em> a fixed percentage drop.</p>
+      <h5>What is illustrative here</h5>
+      <p>The cross-section diagram is a schematic of the mechanism these correlations describe — a way to see why access-shaped coverage leaves high, road-distant ground unrecorded. It is not the study's own spatial data, and the carcass positions in it are drawn to explain, not to report.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= WHY IT MATTERS ================= -->
+<section id="stakes">
+  <div class="sec-label">Why it lands in the black box</div>
+  <h2>The category with nothing in it</h2>
+  <p>This layer classifies every record it carries. A confirmed outbreak is <span style="color:var(--c-confirmed)">measured</span>; a flagged one is <span style="color:var(--c-suspected)">suspected</span>; a global-feed roll-up is <span style="color:var(--c-aggregated)">aggregated</span>. The carcass on the ridge is none of those. It is <strong style="color:var(--c-undetected)">undetected</strong> — the layer's true namesake category, the outbreak that never entered any system at all, and so by definition can never appear in any confidence grade, any feed, or any count.</p>
+  <p>That is why this piece matters out of proportion to its length. A wild boar population is a <strong>reservoir</strong>: ASF circulating undetected in it is the quiet supply line to the farmed outbreaks that carry real cost — the same disease whose 2018–19 run cost China an estimated <strong>0.78% of that year's GDP</strong> (held on its own in Piece 8). An early carcass found on a roadside is a warning. The same carcass, unfound on a ridge, is the warning that never arrives — not because the system chose to ignore it, but because the system could never see it.</p>
+  <div class="statement">
+    <p><strong>A biosecurity layer cannot count what terrain hid from the people feeding it.</strong> The honest version of "no outbreak reported" is not "no outbreak" — on ground like this, it is "no one could get there to look."</p>
+  </div>
+</section>
+
+<!-- ================= CONFIDENCE STATEMENT ================= -->
+<section id="confidence">
+  <div class="sec-label">Confidence Statement</div>
+  <h2>What this piece can and cannot carry</h2>
+  <p class="lede">The standing discipline of this collection: every piece closes by disclosing, in plain language, what its material supports.</p>
+  <div class="conf-box">
+    <h3>Confidence Statement · Terrain That Hides a Boar</h3>
+    <div class="cols">
+      <div>
+        <h4>This piece supports</h4>
+        <ul class="can">
+          <li>Using the two cited correlations — <strong style="color:var(--ink)">elevation ρ = −0.908</strong> and <strong style="color:var(--ink)">distance-from-roads ρ = −0.979</strong>, both p &lt; 0.001 (Ito et al., 2024) — to show that ASF carcass detection in South Korean wild boar falls off strongly and consistently with rugged, road-distant terrain.</li>
+          <li>The core distinction: this is a <strong style="color:var(--ink)">geospatial</strong> detection bias driven by physical access, structurally different from the <strong style="color:var(--ink)">institutional</strong> bias in Piece 5, and not closable by capacity or will alone.</li>
+          <li>Reading terrain-hidden outbreaks as <strong style="color:var(--ink)">"undetected"</strong> — the layer's black-box category — records that can never enter any feed, grade or count.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>It does not support</h4>
+        <ul class="cannot">
+          <li>Reading the correlations as a claim that terrain <strong style="color:var(--ink)">causes</strong> a specific percentage of outbreaks to be missed, or that they transfer unchanged to other countries or diseases. They describe South Korean wild boar ASF surveillance in one study.</li>
+          <li>Treating the cross-section diagram as <strong style="color:var(--ink)">data</strong>. It is a schematic of the mechanism; the carcass positions and coverage edge are illustrative, not measured.</li>
+          <li>Concluding that geographic blind spots are <strong style="color:var(--ink)">unimprovable</strong> — remote sensing, drones and citizen reporting can extend reach. The claim is narrower: they are not closable by institutional will and budget the way Piece 5's gap is.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Primary source: Ito et al., 2024, <em>PLOS ONE</em>. The 0.78%-of-GDP ASF stakes figure (Nature Food, 2021) is previewed here and held in full in Piece 8, "0.78%". Correlation values are the study's reported figures; the terrain visual is illustrative of the mechanism, not the study's spatial dataset.</p>
+  </div>
+  <p style="margin-top:22px">Terrain is one way a system loses sight of a disease it never chose to ignore. The next piece follows the thread into a place where the sightlines were meant to be perfect by design — South Africa's protected pig compartments, built expressly to keep ASF out, and what happened when the walls broke.</p>
+</section>
+
+</main>
+
+<!-- ================= PREV / NEXT ================= -->
+<nav class="pager">
+  <a href="aegisblight-notification-gap.html">
+    <div class="dir">← Previous · Piece 5</div>
+    <div class="dest">The Notification Gap</div>
+  </a>
+  <a class="next" href="aegisblight-south-africa.html">
+    <div class="dir">Next · Piece 7 →</div>
+    <div class="dest">South Africa: When the Compartment Breaks</div>
+  </a>
+</nav>
+<div class="hub-link">↑ <a href="index.html">Back to the AegisBlight hub</a></div>
+
+<footer class="page-end">
+  Kaswari AgTech Confidence Report — AegisBlight™ · Piece 6 of 9 · Primary source: Ito et al., 2024, PLOS ONE (ASF surveillance in South Korean wild boar). The terrain cross-section is a schematic of the access-shaped-coverage mechanism, not the study's spatial data. The 0.78%-of-GDP stakes figure is held in full in Piece 8.
+</footer>
+
+<!-- ================= INLINE TERRAIN CROSS-SECTION (no dependencies) ================= -->
+<script>
+(function(){
+  "use strict";
+  var cv = document.getElementById("terrainCanvas");
+  if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height;
+
+  var COL = {
+    confirmed:  "#46c78a",
+    undetected: "#e368b8"
+  };
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // --- sky/atmosphere behind the slope ---
+    var sky = ctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,"#121a22");
+    sky.addColorStop(1,"#0a0e12");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0,0,W,H);
+
+    // valley floor y and ridge top y
+    var floorY = H*0.86;   // road / valley
+    var topY   = H*0.20;   // ridge crest at right
+
+    // terrain profile: rises from valley (left) to ridge (right), with roughness.
+    // ground(x) returns the surface y for a given x.
+    function ground(x){
+      var t = x / W;                        // 0 left .. 1 right
+      var base = floorY + (topY - floorY) * Math.pow(t, 0.78);
+      // add a couple of gentle rolls so it reads as terrain, not a ramp
+      var roll = Math.sin(t*7.5)*8*t + Math.sin(t*3.1+1.2)*14*t;
+      return base - roll;
+    }
+
+    // --- surveillance coverage: reachable zone hugging the road/valley,
+    //     fading out with BOTH height above the valley and distance from
+    //     the road (which sits at the left/valley). This is the whole point. ---
+    // Build a coverage band just above the ground, brightest low & near-road.
+    var covImg = ctx.createLinearGradient(0,0,W,0);
+    // horizontal falloff (distance from road at far left)
+    covImg.addColorStop(0.0,"rgba(70,199,138,0.30)");
+    covImg.addColorStop(0.28,"rgba(70,199,138,0.20)");
+    covImg.addColorStop(0.55,"rgba(70,199,138,0.06)");
+    covImg.addColorStop(0.75,"rgba(70,199,138,0.0)");
+    covImg.addColorStop(1.0,"rgba(70,199,138,0.0)");
+
+    // draw coverage as a filled region between the ground and a ceiling that
+    // also lowers toward the right (height falloff)
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    for (var x=0;x<=W;x+=4){ ctx.lineTo(x, ground(x)); }
+    ctx.lineTo(W,H);
+    ctx.closePath();
+    ctx.clip();
+
+    // coverage glow: radial pool anchored at the road on the valley floor
+    var pool = ctx.createRadialGradient(W*0.08, floorY, 10, W*0.08, floorY, W*0.62);
+    pool.addColorStop(0,"rgba(70,199,138,0.34)");
+    pool.addColorStop(0.45,"rgba(70,199,138,0.12)");
+    pool.addColorStop(0.75,"rgba(70,199,138,0.02)");
+    pool.addColorStop(1,"rgba(70,199,138,0)");
+    ctx.fillStyle = pool;
+    ctx.fillRect(0,0,W,H);
+    ctx.restore();
+
+    // --- the ground body itself (solid, dark) drawn OVER nothing but sky ---
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    for (var x2=0;x2<=W;x2+=4){ ctx.lineTo(x2, ground(x2)); }
+    ctx.lineTo(W,H);
+    ctx.closePath();
+    var gnd = ctx.createLinearGradient(0,topY,0,H);
+    gnd.addColorStop(0,"#1a2530");
+    gnd.addColorStop(0.5,"#141d26");
+    gnd.addColorStop(1,"#0c1116");
+    ctx.fillStyle = gnd;
+    ctx.fill();
+
+    // re-apply coverage tint on top of the ground surface so the lit zone reads
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    for (var x3=0;x3<=W;x3+=4){ ctx.lineTo(x3, ground(x3)); }
+    ctx.lineTo(W,H);
+    ctx.closePath();
+    ctx.clip();
+    var pool2 = ctx.createRadialGradient(W*0.08, floorY, 10, W*0.08, floorY, W*0.60);
+    pool2.addColorStop(0,"rgba(70,199,138,0.22)");
+    pool2.addColorStop(0.5,"rgba(70,199,138,0.07)");
+    pool2.addColorStop(0.8,"rgba(70,199,138,0)");
+    ctx.fillStyle = pool2;
+    ctx.fillRect(0,0,W,H);
+    ctx.restore();
+
+    // --- the road on the valley floor (near left) ---
+    ctx.strokeStyle = "rgba(157,176,194,0.55)";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([14,10]);
+    ctx.beginPath();
+    ctx.moveTo(0, floorY+6);
+    ctx.bezierCurveTo(W*0.14, floorY+2, W*0.24, floorY+10, W*0.34, floorY+4);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // road label
+    ctx.fillStyle = "rgba(157,176,194,0.8)";
+    ctx.font = "600 15px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("ROAD", 14, floorY+34);
+    ctx.fillStyle = "rgba(100,120,140,0.75)";
+    ctx.font = "500 12px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.fillText("surveillance starts here", 14, floorY+52);
+
+    // axis hints: elevation (up the right) + distance (across)
+    ctx.strokeStyle = "rgba(157,176,194,0.22)";
+    ctx.lineWidth = 1.4;
+    // elevation arrow, right side
+    ctx.beginPath();
+    ctx.moveTo(W-30, floorY);
+    ctx.lineTo(W-30, topY+6);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W-34, topY+16); ctx.lineTo(W-30, topY+4); ctx.lineTo(W-26, topY+16); ctx.stroke();
+    ctx.save();
+    ctx.translate(W-40, (floorY+topY)/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillStyle = "rgba(157,176,194,0.55)";
+    ctx.font = "600 12px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("ELEVATION ↑", 0, 0);
+    ctx.restore();
+    // distance arrow, along the bottom
+    ctx.strokeStyle = "rgba(157,176,194,0.22)";
+    ctx.beginPath();
+    ctx.moveTo(W*0.40, H-16);
+    ctx.lineTo(W*0.94, H-16);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W*0.94-12, H-20); ctx.lineTo(W*0.94, H-16); ctx.lineTo(W*0.94-12, H-12); ctx.stroke();
+    ctx.fillStyle = "rgba(157,176,194,0.55)";
+    ctx.font = "600 12px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("DISTANCE FROM ROAD →", W*0.42, H-22);
+
+    // --- carcass markers ---
+    // detected (green ✓) low & near-road; undetected (magenta ✕) high & far.
+    function marker(x, kind){
+      var y = ground(x) - 6;
+      if (kind === "det"){
+        ctx.fillStyle = COL.confirmed;
+        ctx.shadowColor = COL.confirmed; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "#0b0f14"; ctx.lineWidth = 2; ctx.lineCap="round";
+        ctx.beginPath();
+        ctx.moveTo(x-3, y); ctx.lineTo(x-1, y+2.6); ctx.lineTo(x+3.4, y-2.8);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = COL.undetected;
+        ctx.shadowColor = COL.undetected; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "#0b0f14"; ctx.lineWidth = 2; ctx.lineCap="round";
+        ctx.beginPath();
+        ctx.moveTo(x-3, y-3); ctx.lineTo(x+3, y+3);
+        ctx.moveTo(x+3, y-3); ctx.lineTo(x-3, y+3);
+        ctx.stroke();
+      }
+    }
+    // detected cluster in the lit valley
+    marker(W*0.10, "det");
+    marker(W*0.17, "det");
+    marker(W*0.26, "det");
+    marker(W*0.35, "det");
+    // undetected up the roadless ridge
+    marker(W*0.58, "und");
+    marker(W*0.70, "und");
+    marker(W*0.80, "und");
+    marker(W*0.89, "und");
+    marker(W*0.64, "und");
+
+    // a faint "coverage edge" line where the lit pool dies out
+    ctx.strokeStyle = "rgba(70,199,138,0.35)";
+    ctx.setLineDash([6,7]);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    var edgeX = W*0.46;
+    ctx.moveTo(edgeX, ground(edgeX));
+    ctx.lineTo(edgeX, ground(edgeX)-140);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(120,200,165,0.7)";
+    ctx.font = "600 11px 'Avenir Next','Segoe UI',sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("COVERAGE EDGE", edgeX, ground(edgeX)-150);
+  }
+
+  draw();
+  // redraw on DPR-aware resize for crispness (canvas is fluid-width via CSS)
+  var ro;
+  window.addEventListener("resize", function(){
+    clearTimeout(ro);
+    ro = setTimeout(draw, 150);
+  });
+})();
+</script>
+
+<!-- ================= 3D HERO ENGINE ================= -->
+<script src="https://code.playcanvas.com/playcanvas-stable.min.js" onerror="window.__noPC=true"></script>
+<script>
+(function(){
+  "use strict";
+
+  function showFallback(){
+    var f = document.getElementById("fallback");
+    if (f) f.classList.add("show");
+    var c = document.getElementById("gl");
+    if (c) c.style.display = "none";
+  }
+
+  if (window.__noPC || typeof pc === "undefined"){ showFallback(); return; }
+
+  /* ============================================================
+     Fable pest/bug asset — Wild Boar (Sus scrofa) in rugged terrain.
+     Inlined verbatim from assets/wild-boar.js per the build handoff:
+     this is the piece's namesake subject and the hero visual. The
+     asset carries its own misty layered-ridge backdrop (elevation)
+     and a faint distant switchback track (distance-from-roads) — the
+     two variables Ito et al. (2024) found predict undetected carcasses.
+     ============================================================ */
+  function drawWildBoar(ctx, w, h) {
+    "use strict";
+    var s = 0x1f6ad3 >>> 0;
+    function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    function rr(a, b) { return a + (b - a) * rnd(); }
+
+    // ---------------- BACKGROUND: dusk sky + layered ridges ----------------
+    var sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, "#141c26");
+    sky.addColorStop(0.42, "#1b2630");
+    sky.addColorStop(0.62, "#212a2c");
+    sky.addColorStop(1, "#0a0d0c");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // faint cool moon-glow pool upper-right (the rim-light source)
+    var glow = ctx.createRadialGradient(w * 0.74, h * 0.24, 0, w * 0.74, h * 0.24, w * 0.55);
+    glow.addColorStop(0, "rgba(150,180,200,0.20)");
+    glow.addColorStop(0.5, "rgba(120,150,175,0.05)");
+    glow.addColorStop(1, "rgba(120,150,175,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // layered mountain ridges (far -> near). Mist handled separately, softly.
+    function ridge(baseY, amp, rough, col) {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      ctx.lineTo(0, baseY);
+      var x = 0, y = baseY;
+      while (x <= w) {
+        x += rr(rough * 0.5, rough);
+        y = baseY + Math.sin(x * 0.006) * amp * 0.5 + rr(-amp, amp);
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ridge(h * 0.34, 34, 46, "#25313b");
+    ridge(h * 0.45, 40, 40, "#1e2932");
+    ridge(h * 0.55, 46, 34, "#18222a");
+
+    // soft valley mist — feathered patches, blurred, low alpha (no hard bands)
+    ctx.save();
+    ctx.filter = "blur(28px)";
+    for (var mp = 0; mp < 7; mp++) {
+      var my0 = h * rr(0.36, 0.60);
+      var mgr = ctx.createRadialGradient(rr(0, w), my0, 0, rr(0, w), my0, rr(w * 0.18, w * 0.34));
+      mgr.addColorStop(0, "rgba(160,178,192," + rr(0.05, 0.11).toFixed(3) + ")");
+      mgr.addColorStop(1, "rgba(160,178,192,0)");
+      ctx.fillStyle = mgr;
+      ctx.fillRect(0, my0 - h * 0.2, w, h * 0.4);
+    }
+    ctx.restore();
+
+    // a faint distant switchback track on a far slope (distance-from-roads motif)
+    ctx.save();
+    ctx.strokeStyle = "rgba(150,160,150,0.10)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.60, h * 0.30);
+    ctx.bezierCurveTo(w * 0.72, h * 0.33, w * 0.66, h * 0.38, w * 0.80, h * 0.40);
+    ctx.bezierCurveTo(w * 0.90, h * 0.42, w * 0.82, h * 0.47, w * 0.95, h * 0.48);
+    ctx.stroke();
+    ctx.restore();
+
+    // near forest floor — feathered top edge so there is NO hard horizontal seam
+    var floor = ctx.createLinearGradient(0, h * 0.52, 0, h);
+    floor.addColorStop(0, "rgba(15,20,16,0)");
+    floor.addColorStop(0.28, "rgba(14,18,15,0.55)");
+    floor.addColorStop(0.6, "#0d110e");
+    floor.addColorStop(1, "#060807");
+    ctx.fillStyle = floor;
+    ctx.fillRect(0, h * 0.5, w, h * 0.5);
+
+    // ---------------- BOAR silhouette (profile, facing left) ----------------
+    var boar = new Path2D();
+    boar.moveTo(170, 648);
+    boar.bezierCurveTo(166, 626, 202, 604, 252, 596);
+    boar.bezierCurveTo(304, 586, 344, 558, 374, 530);
+    boar.bezierCurveTo(394, 512, 414, 520, 440, 550);
+    boar.bezierCurveTo(474, 512, 502, 492, 530, 496);
+    boar.bezierCurveTo(594, 504, 654, 542, 716, 588);
+    boar.bezierCurveTo(764, 620, 808, 636, 830, 672);
+    boar.bezierCurveTo(846, 706, 838, 748, 812, 778);
+    boar.bezierCurveTo(788, 802, 716, 806, 636, 806);
+    boar.bezierCurveTo(512, 806, 402, 812, 338, 806);
+    boar.bezierCurveTo(300, 802, 284, 776, 272, 750);
+    boar.bezierCurveTo(252, 726, 226, 710, 206, 692);
+    boar.bezierCurveTo(192, 680, 180, 664, 170, 648);
+    boar.closePath();
+
+    // cast shadow on the ground
+    ctx.save();
+    ctx.filter = "blur(16px)";
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.beginPath();
+    ctx.ellipse(520, 902, 300, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // ---- LEGS ----
+    function boarLeg(joints, col, hoofW) {
+      var n = joints.length;
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(joints[0][0] - joints[0][2], joints[0][1]);
+      for (var i = 1; i < n; i++) ctx.lineTo(joints[i][0] - joints[i][2], joints[i][1]);
+      for (var j = n - 1; j >= 0; j--) ctx.lineTo(joints[j][0] + joints[j][2], joints[j][1]);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,0.4)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(joints[0][0] + joints[0][2] * 0.4, joints[0][1]);
+      for (var k = 1; k < n; k++) ctx.lineTo(joints[k][0] + joints[k][2] * 0.4, joints[k][1]);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      for (var m2 = 1; m2 < n - 1; m2++) {
+        ctx.beginPath(); ctx.arc(joints[m2][0], joints[m2][1], joints[m2][2] * 0.9, 0, 6.3); ctx.fill();
+      }
+      var f = joints[n - 1];
+      ctx.fillStyle = "#0b0908";
+      ctx.beginPath();
+      ctx.moveTo(f[0] - hoofW, f[1] - 4);
+      ctx.lineTo(f[0] + hoofW, f[1] - 4);
+      ctx.lineTo(f[0] + hoofW * 0.85, f[1] + 16);
+      ctx.lineTo(f[0] - hoofW * 0.85, f[1] + 16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "rgba(70,64,56,0.7)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(f[0], f[1] - 2); ctx.lineTo(f[0], f[1] + 16); ctx.stroke();
+      ctx.strokeStyle = "rgba(150,170,185,0.25)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(f[0] - hoofW, f[1] - 3); ctx.lineTo(f[0] + hoofW, f[1] - 3); ctx.stroke();
+    }
+    boarLeg([[726, 768, 19], [752, 828, 12], [728, 888, 8]], "#12160f", 12);
+    boarLeg([[372, 782, 15], [368, 834, 10], [376, 888, 8]], "#12160f", 11);
+    boarLeg([[770, 760, 24], [800, 826, 14], [772, 894, 9]], "#1e2217", 13);
+    boarLeg([[344, 786, 18], [340, 840, 12], [348, 896, 9]], "#1e2217", 12);
+
+    // ---- body base fill ----
+    ctx.save();
+    ctx.clip(boar);
+    var body = ctx.createLinearGradient(300, 500, 620, 800);
+    body.addColorStop(0, "#4c4638");
+    body.addColorStop(0.5, "#33301f");
+    body.addColorStop(1, "#191710");
+    ctx.fillStyle = body;
+    ctx.fillRect(0, 0, w, h);
+
+    var bs = ctx.createLinearGradient(0, 640, 0, 812);
+    bs.addColorStop(0, "rgba(0,0,0,0)");
+    bs.addColorStop(1, "rgba(0,0,0,0.6)");
+    ctx.fillStyle = bs;
+    ctx.fillRect(0, 0, w, h);
+
+    var vol = ctx.createRadialGradient(500, 560, 20, 500, 600, 380);
+    vol.addColorStop(0, "rgba(120,110,80,0.22)");
+    vol.addColorStop(1, "rgba(120,110,80,0)");
+    ctx.fillStyle = vol;
+    ctx.fillRect(0, 0, w, h);
+
+    var mz = ctx.createRadialGradient(190, 650, 4, 190, 650, 150);
+    mz.addColorStop(0, "rgba(10,8,6,0.6)");
+    mz.addColorStop(1, "rgba(10,8,6,0)");
+    ctx.fillStyle = mz;
+    ctx.fillRect(0, 0, w, h);
+
+    // ---- coarse bristly FUR ----
+    var strokes = 3000;
+    for (var i2 = 0; i2 < strokes; i2++) {
+      var px = rr(170, 835);
+      var py = rr(496, 806);
+      var backness = 1 - Math.min(1, (py - 496) / 260);
+      var ang = 0.14 + rr(-0.25, 0.25) - backness * 0.5;
+      var len = rr(6, 15) * (0.7 + backness * 0.8);
+      var lift = -backness * rr(0, 6);
+      var shade = rnd();
+      var col2;
+      if (shade < 0.5) col2 = "rgba(20,18,12," + rr(0.25, 0.5).toFixed(3) + ")";
+      else if (shade < 0.82) col2 = "rgba(80,72,50," + rr(0.2, 0.4).toFixed(3) + ")";
+      else col2 = "rgba(155,144,108," + rr(0.15, 0.4).toFixed(3) + ")";
+      ctx.strokeStyle = col2;
+      ctx.lineWidth = rr(0.8, 2.0);
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px + Math.cos(ang) * len, py + Math.sin(ang) * len + lift);
+      ctx.stroke();
+    }
+
+    // dorsal MANE
+    for (var m = 0; m < 300; m++) {
+      var t = rnd();
+      var rx, ry;
+      if (t < 0.45) { var u = t / 0.45; rx = 374 + u * 154; ry = 532 + (500 - 532) * u; }
+      else { var u2 = (t - 0.45) / 0.55; rx = 528 + u2 * 152; ry = 500 + (566 - 500) * u2; }
+      rx += rr(-6, 6); ry += rr(-4, 6);
+      var dens = t < 0.5 ? 1.0 : 0.7;
+      var mlen = rr(16, 40) * dens;
+      var mang = -1.4 + rr(-0.28, 0.28);
+      var g = rnd();
+      ctx.strokeStyle = g < 0.5 ? "rgba(12,10,7,0.6)" : "rgba(120,110,80,0.42)";
+      ctx.lineWidth = rr(1, 2.4);
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx + Math.cos(mang) * mlen * 0.35, ry + Math.sin(mang) * mlen);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // ---- RIM LIGHT ----
+    ctx.save();
+    ctx.clip(boar);
+    var rim = new Path2D();
+    rim.moveTo(252, 596);
+    rim.bezierCurveTo(304, 586, 344, 558, 374, 530);
+    rim.bezierCurveTo(394, 512, 414, 520, 440, 550);
+    rim.bezierCurveTo(474, 512, 502, 492, 530, 496);
+    rim.bezierCurveTo(594, 504, 654, 542, 716, 588);
+    rim.bezierCurveTo(764, 620, 808, 636, 830, 672);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(150,185,210,0.5)";
+    ctx.lineWidth = 5; ctx.filter = "blur(3px)";
+    ctx.stroke(rim);
+    ctx.strokeStyle = "rgba(205,222,235,0.65)";
+    ctx.lineWidth = 2; ctx.filter = "blur(1px)";
+    ctx.stroke(rim);
+    ctx.restore();
+
+    // warm key accent on the shoulder hump
+    ctx.save();
+    ctx.clip(boar);
+    var hump = ctx.createRadialGradient(500, 540, 4, 500, 540, 160);
+    hump.addColorStop(0, "rgba(200,168,116,0.18)");
+    hump.addColorStop(1, "rgba(200,168,116,0)");
+    ctx.fillStyle = hump;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+
+    // ---- HEAD DETAILS ----
+    // ear
+    ctx.save();
+    var earGrad = ctx.createLinearGradient(396, 546, 436, 476);
+    earGrad.addColorStop(0, "#2a2618");
+    earGrad.addColorStop(1, "#4c4228");
+    ctx.fillStyle = earGrad;
+    ctx.beginPath();
+    ctx.moveTo(392, 548);
+    ctx.quadraticCurveTo(408, 480, 440, 474);
+    ctx.quadraticCurveTo(438, 516, 422, 552);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "rgba(10,8,5,0.6)";
+    ctx.beginPath();
+    ctx.moveTo(402, 544);
+    ctx.quadraticCurveTo(414, 494, 432, 488);
+    ctx.quadraticCurveTo(428, 518, 416, 546);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(170,195,215,0.5)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(408, 480); ctx.quadraticCurveTo(428, 476, 440, 474); ctx.stroke();
+    ctx.strokeStyle = "rgba(200,190,150,0.5)"; ctx.lineWidth = 1;
+    for (var eb = 0; eb < 12; eb++) {
+      var ebx = rr(398, 438), eby = rr(478, 520);
+      ctx.beginPath(); ctx.moveTo(ebx, eby); ctx.lineTo(ebx + rr(-3, 3), eby - rr(6, 14)); ctx.stroke();
+    }
+    ctx.restore();
+
+    // eye
+    ctx.save();
+    var eg2 = ctx.createRadialGradient(306, 586, 1, 308, 588, 12);
+    eg2.addColorStop(0, "#5a3a1e");
+    eg2.addColorStop(0.5, "#241408");
+    eg2.addColorStop(1, "#0a0603");
+    ctx.fillStyle = eg2;
+    ctx.beginPath(); ctx.ellipse(308, 588, 10, 8, -0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(180,200,215,0.8)";
+    ctx.beginPath(); ctx.ellipse(305, 585, 2.2, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,0.4)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(296, 578); ctx.quadraticCurveTo(314, 574, 328, 580); ctx.stroke();
+    ctx.restore();
+
+    // snout disc + nostrils
+    ctx.save();
+    var snoutG = ctx.createRadialGradient(176, 640, 2, 178, 646, 26);
+    snoutG.addColorStop(0, "#3c3228");
+    snoutG.addColorStop(1, "#160f08");
+    ctx.fillStyle = snoutG;
+    ctx.beginPath(); ctx.ellipse(178, 646, 20, 24, -0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(160,185,205,0.35)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(163, 630); ctx.quadraticCurveTo(161, 646, 168, 664); ctx.stroke();
+    ctx.fillStyle = "rgba(5,4,3,0.9)";
+    ctx.beginPath(); ctx.ellipse(172, 640, 3.2, 4.4, -0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(176, 654, 3.0, 4.2, -0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // tusk + mouth line
+    ctx.save();
+    var tg = ctx.createLinearGradient(202, 694, 218, 672);
+    tg.addColorStop(0, "#c9c0a6");
+    tg.addColorStop(1, "#f0ead6");
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.moveTo(206, 698);
+    ctx.quadraticCurveTo(200, 678, 216, 668);
+    ctx.quadraticCurveTo(222, 678, 218, 688);
+    ctx.quadraticCurveTo(214, 696, 206, 698);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,0.3)"; ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.strokeStyle = "rgba(0,0,0,0.5)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(184, 672); ctx.quadraticCurveTo(206, 688, 236, 692); ctx.stroke();
+    ctx.restore();
+
+    // tail
+    ctx.save();
+    ctx.strokeStyle = "#20201a"; ctx.lineWidth = 5; ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(832, 682);
+    ctx.quadraticCurveTo(866, 712, 852, 756);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(20,18,12,0.9)"; ctx.lineWidth = 2;
+    for (var tt = 0; tt < 9; tt++) {
+      ctx.beginPath(); ctx.moveTo(852, 756); ctx.lineTo(852 + rr(-8, 8), 756 + rr(6, 22)); ctx.stroke();
+    }
+    ctx.restore();
+
+    // ---- foreground undergrowth ----
+    ctx.save();
+    for (var gb = 0; gb < 90; gb++) {
+      var gx = rr(0, w), gh = rr(20, 80), gy = h - rr(-6, 30);
+      var sway = rr(-14, 14);
+      var dark = rnd() < 0.7;
+      ctx.strokeStyle = dark ? "rgba(4,6,4,0.9)" : "rgba(30,40,26,0.7)";
+      ctx.lineWidth = rr(1.5, 3.5);
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.quadraticCurveTo(gx + sway * 0.5, gy - gh * 0.6, gx + sway, gy - gh);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // ---- atmosphere + vignette ----
+    var atmo = ctx.createLinearGradient(0, h * 0.5, 0, h * 0.72);
+    atmo.addColorStop(0, "rgba(150,170,185,0.05)");
+    atmo.addColorStop(1, "rgba(150,170,185,0)");
+    ctx.fillStyle = atmo;
+    ctx.fillRect(0, 0, w, h);
+
+    var vg = ctx.createRadialGradient(w * 0.48, h * 0.52, w * 0.28, w * 0.5, h * 0.5, w * 0.75);
+    vg.addColorStop(0, "rgba(4,6,6,0)");
+    vg.addColorStop(1, "rgba(4,6,6,0.92)");
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  try {
+
+  // ---------- canvas-texture helper (shared technique) ----------
+  function ctex(app, w, h, drawFn){
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    drawFn(cv.getContext("2d"), w, h);
+    var fmt = (pc.PIXELFORMAT_RGBA8 !== undefined) ? pc.PIXELFORMAT_RGBA8
+                                                   : pc.PIXELFORMAT_R8_G8_B8_A8;
+    var tex = new pc.Texture(app.graphicsDevice, {
+      width: w, height: h, format: fmt, mipmaps: true
+    });
+    tex.setSource(cv);
+    tex.minFilter = pc.FILTER_LINEAR_MIPMAP_LINEAR;
+    tex.magFilter = pc.FILTER_LINEAR;
+    tex.addressU = pc.ADDRESS_CLAMP_TO_EDGE;
+    tex.addressV = pc.ADDRESS_CLAMP_TO_EDGE;
+    return tex;
+  }
+
+  // ---------- boot PlayCanvas ----------
+  var canvas = document.getElementById("gl");
+  var app = new pc.Application(canvas, {
+    graphicsDeviceOptions: { antialias: true, alpha: false }
+  });
+  app.setCanvasFillMode(pc.FILLMODE_NONE);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+
+  function sizeCanvas(){
+    var hero = document.getElementById("hero");
+    app.resizeCanvas(hero.clientWidth, hero.clientHeight);
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+
+  app.start();
+
+  // background matches the asset's near-black vignette corners
+  var BG = new pc.Color(0.024, 0.031, 0.027);
+  app.scene.ambientLight = new pc.Color(0.9, 0.9, 0.95);
+
+  // ---------- camera ----------
+  var camera = new pc.Entity("camera");
+  camera.addComponent("camera", {
+    clearColor: BG, fov: 42, nearClip: 0.1, farClip: 220
+  });
+  app.root.addChild(camera);
+
+  // ---------- the hero: the boar scene, drawn to a large plane ----------
+  // The asset is a full 1024x1024 painterly scene (boar + misty ridges +
+  // distant track). We render it emissive so scene lighting can't mute it —
+  // it IS the lighting. Held straight-on with a gentle parallax breath so the
+  // still never looks dead (reality-check's "one held shot" discipline).
+  var boarTex = ctex(app, 1024, 1024, drawWildBoar);
+
+  var boarMat = new pc.StandardMaterial();
+  boarMat.diffuse = new pc.Color(0, 0, 0);
+  boarMat.emissiveMap = boarTex;
+  boarMat.emissive = new pc.Color(1, 1, 1);
+  boarMat.useLighting = false;
+  boarMat.update();
+
+  // The asset is square (1:1) but the hero frame is ~16:9. Make the plane
+  // large enough to OVERFILL the frame width (so no background bands show),
+  // and lift it up in world-Y so the boar — which sits in the lower half of
+  // the square image — rises into the UPPER portion of the frame, clear of the
+  // title/copy block anchored at the bottom. The veil gradient darkens the
+  // lower frame for text legibility; the cropped top (empty sky) is no loss.
+  var PLANE = 48; // world units square
+  var scene = new pc.Entity("boarScene");
+  scene.addComponent("render", { type: "plane" });
+  scene.render.material = boarMat;
+  // plane's default normal is +y; stand it upright facing +z (image upright)
+  scene.setLocalEulerAngles(90, 0, 0);
+  scene.setLocalScale(PLANE, 1, PLANE);
+  scene.setLocalPosition(0, 9, 0); // lift: boar rises above frame centre, keeps ridge band on top
+  app.root.addChild(scene);
+
+  // ---------- held shot, gently breathing (subtle parallax) ----------
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t = 0;
+  // dist chosen so the 48u plane still overfills the 42° fov frame width at 16:9
+  // (no side bands) while revealing the misty ridge backdrop + full dorsal hump
+  var baseDist = 34;
+
+  function placeCamera(time){
+    var swayX = Math.sin(time * 0.16) * 0.55;   // slow horizontal parallax
+    var swayY = Math.sin(time * 0.11) * 0.30;
+    var dz = baseDist + Math.sin(time * 0.07) * 0.9; // breathing dolly
+    camera.setPosition(swayX, 2.5 + swayY, dz);
+    camera.lookAt(swayX * 0.4, 2.5 + swayY * 0.5, 0);
+  }
+  placeCamera(0);
+
+  app.on("update", function(dt){
+    if (!reduceMotion) t += dt;
+    placeCamera(t);
+  });
+
+  } catch (e) {
+    showFallback();
+  }
+})();
+</script>
+</body>
+</html>

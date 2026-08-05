@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Names, One Blight — Kaswari AgTech Confidence Report — AegisBlight™</title>
+<style>
+  /* ============================================================
+     Kaswari AgTech Confidence Report — AegisBlight™
+     Piece 2 of 9 · Two Names, One Blight
+     Five-category colour ontology (AegisBlight meanings):
+       confirmed  #46c78a  (measured)    — a lab-verified outbreak record exists
+       aggregated #39d0c8  (averaging)    — consolidated into a global feed (EMPRES-i)
+       misdiagnosed #ef6a5a (contamination) — a wrong call, false positive or negative
+       suspected  #f2b24a  (inference)    — flagged, pending confirmation
+       undetected #e368b8  (black box)    — never entered any system at all
+     ============================================================ */
+  html{scroll-behavior:auto}
+  :root{
+    --c-confirmed:#46c78a;
+    --c-aggregated:#39d0c8;
+    --c-misdiagnosed:#ef6a5a;
+    --c-suspected:#f2b24a;
+    --c-undetected:#e368b8;
+    --bg:#0b0f14;
+    --bg-2:#10161e;
+    --panel:#141c26;
+    --panel-2:#182231;
+    --line:#243141;
+    --ink:#e8eef4;
+    --ink-dim:#9db0c2;
+    --ink-faint:#64788c;
+    --accent:#46c78a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(70,199,138,.32)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  /* Simplified Chinese renders in an appropriate face where present */
+  .zh{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;}
+
+  /* ---------- fixed chrome ---------- */
+  .kicker{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-dim);
+    background:linear-gradient(to bottom,rgba(11,15,20,.85),rgba(11,15,20,0));
+    pointer-events:none;
+  }
+  .kicker b{color:var(--ink);font-weight:600}
+  .footer-mark{
+    position:fixed;bottom:14px;right:22px;z-index:50;
+    font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+    pointer-events:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;height:100vh;min-height:580px;overflow:hidden;
+    background:linear-gradient(160deg,#0b0f14 0%,#0e1620 55%,#101a20 100%);
+  }
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero-veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(11,15,20,.30) 0%,rgba(11,15,20,0) 26%,rgba(11,15,20,0) 52%,rgba(11,15,20,.93) 90%,var(--bg) 100%);
+  }
+  .hero-copy{
+    position:absolute;left:0;right:0;bottom:8.5vh;z-index:5;
+    padding:0 22px;text-align:center;
+  }
+  .hero-series{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-dim);margin-bottom:14px;
+  }
+  .hero-title{
+    font-size:clamp(34px,6.4vw,72px);
+    font-weight:700;letter-spacing:-.015em;line-height:1.05;
+    margin-bottom:16px;
+  }
+  .hero-promise{
+    font-size:clamp(15px,2vw,19px);color:var(--ink-dim);
+    max-width:660px;margin:0 auto 8px;
+  }
+  .hero-promise b{color:var(--ink);font-weight:600}
+  .hero-thesis{
+    font-size:clamp(13px,1.6vw,15px);color:var(--ink-faint);
+    max-width:600px;margin:0 auto;
+  }
+  .hero-fallback{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    text-align:center;color:var(--ink-faint);font-size:13px;letter-spacing:.06em;
+    padding:0 24px;
+  }
+  .hero-fallback.show{display:flex}
+  .scroll-cue{
+    position:absolute;bottom:2.6vh;left:50%;transform:translateX(-50%);
+    z-index:5;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--ink-faint);animation:cue 2.6s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{opacity:.35}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+  /* ---------- page body ---------- */
+  main{position:relative;z-index:2;background:var(--bg)}
+  section{max-width:980px;margin:0 auto;padding:74px 22px}
+  .sec-label{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px;font-weight:600;
+  }
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em;margin-bottom:18px;line-height:1.2}
+  .lede{font-size:clamp(15px,1.9vw,18px);color:var(--ink-dim);max-width:780px;margin-bottom:18px}
+  p{color:var(--ink-dim);max-width:780px;margin-bottom:14px;font-size:15px}
+  p strong{color:var(--ink)}
+
+  /* ---------- the two-system comparison ---------- */
+  .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:22px}
+  .sys{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:24px 24px 20px;position:relative;overflow:hidden;
+  }
+  .sys .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .sys .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:700;margin-bottom:6px;
+  }
+  .sys .tag .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .sys .grade{
+    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);border:1px solid var(--line);border-radius:99px;
+    padding:2px 9px;margin-left:auto;
+  }
+  .sys .taghead{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .sys h3{font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:3px}
+  .sys .zh-sub{font-size:14px;color:var(--ink-dim);margin-bottom:12px;font-weight:600}
+  .sys .domain{
+    display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:700;margin-bottom:12px;padding:3px 10px;border-radius:99px;
+  }
+  .sys ul{list-style:none;margin-bottom:14px}
+  .sys li{
+    padding:8px 0 8px 22px;position:relative;
+    color:var(--ink-dim);font-size:14px;line-height:1.55;
+    border-top:1px solid var(--line);
+  }
+  .sys li:first-child{border-top:none}
+  .sys li::before{
+    content:"";position:absolute;left:2px;top:15px;
+    width:7px;height:7px;border-radius:50%;
+  }
+  .sys.plant .tag,.sys.plant .domain{color:var(--c-confirmed)}
+  .sys.plant .domain{background:rgba(70,199,138,.10);border:1px solid rgba(70,199,138,.4)}
+  .sys.plant li::before{background:var(--c-confirmed)}
+  .sys.animal .tag,.sys.animal .domain{color:var(--c-confirmed)}
+  .sys.animal .domain{background:rgba(70,199,138,.10);border:1px solid rgba(70,199,138,.4)}
+  .sys.animal li::before{background:var(--c-confirmed)}
+  .sys li strong{color:var(--ink)}
+  .sys .who{
+    margin-top:4px;border-top:1px solid var(--line);padding-top:14px;
+    font-size:13px;color:var(--ink-faint);line-height:1.55;
+  }
+  .sys .who b{color:var(--ink);font-weight:600}
+
+  /* ---------- the five bilingual diseases ---------- */
+  .diseases{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:12px;margin-top:22px;
+  }
+  .dz{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:16px 17px;position:relative;overflow:hidden;
+  }
+  .dz .bar{position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--c-confirmed)}
+  .dz .en{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:5px}
+  .dz .zh{font-size:16px;color:var(--c-confirmed);font-weight:600;letter-spacing:.02em}
+  .dz .note{font-size:11.5px;color:var(--ink-faint);margin-top:7px;line-height:1.45}
+
+  /* ---------- ontology legend (map key) ---------- */
+  .legend{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;margin-top:22px;
+  }
+  .legend .chip{
+    background:var(--panel);border:1px solid var(--line);border-radius:9px;
+    padding:14px 15px;
+  }
+  .chip .swatch{width:26px;height:8px;border-radius:4px;margin-bottom:10px}
+  .chip .name{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .chip .name .u{font-weight:500;color:var(--ink-faint);font-size:11px;letter-spacing:.04em}
+  .chip .def{font-size:12px;color:var(--ink-faint);line-height:1.45}
+
+  /* ---------- stat cards ---------- */
+  .budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+  .budget .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:22px 22px 18px;position:relative;overflow:hidden;
+  }
+  .stat .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .stat .num{font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+  .stat .unit{font-size:14px;color:var(--ink-dim);font-weight:500}
+  .stat .desc{font-size:13px;color:var(--ink-faint);margin-top:8px;line-height:1.5}
+  .stat .scope{
+    display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-faint);
+    border:1px solid var(--line);border-radius:99px;padding:3px 10px;
+  }
+
+  /* ---------- pest specimen plate ---------- */
+  .plate{
+    display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:22px;align-items:center;
+    margin-top:24px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:20px;overflow:hidden;
+  }
+  .plate canvas{width:100%;height:auto;display:block;border-radius:9px;background:#0a0908}
+  .plate .cap .who{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--c-confirmed);font-weight:700;margin-bottom:8px;
+  }
+  .plate .cap h4{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
+  .plate .cap .sci{font-style:italic;color:var(--ink-dim);font-size:14px;margin-bottom:10px}
+  .plate .cap p{font-size:13.5px;color:var(--ink-faint);margin:0}
+  @media (max-width:620px){.plate{grid-template-columns:1fr}}
+
+  /* ---------- callout cards ---------- */
+  .callouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px}
+  .card{
+    display:block;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:20px 20px 18px;color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  a.card:hover{border-color:#3a4d63;text-decoration:none;transform:translateY(-2px)}
+  .card .idx{
+    font-size:11px;letter-spacing:.16em;color:var(--ink-faint);
+    text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .card .idx .tag{
+    font-size:10px;letter-spacing:.1em;border-radius:99px;padding:2px 9px;
+    border:1px solid var(--accent);color:var(--accent);white-space:nowrap;
+  }
+  .card h4{font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+  .card p{font-size:13px;color:var(--ink-faint);margin:0;line-height:1.5}
+
+  /* ---------- confidence statement ---------- */
+  .conf-box{
+    border:1px solid rgba(70,199,138,.45);
+    border-left:4px solid var(--c-confirmed);
+    background:linear-gradient(135deg,rgba(70,199,138,.07),rgba(70,199,138,.015));
+    border-radius:10px;padding:26px 28px;margin-top:6px;
+  }
+  .conf-box h3{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--c-confirmed);margin-bottom:14px;font-weight:700;
+  }
+  .conf-box .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 26px}
+  .conf-box h4{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);margin:10px 0 6px;font-weight:700;
+  }
+  .conf-box ul{list-style:none}
+  .conf-box li{
+    padding:7px 0 7px 24px;position:relative;
+    color:var(--ink-dim);font-size:14px;line-height:1.55;
+  }
+  .conf-box .can li::before{
+    content:"✓";position:absolute;left:2px;top:7px;
+    color:var(--c-confirmed);font-weight:700;font-size:13px;
+  }
+  .conf-box .cannot li::before{
+    content:"✕";position:absolute;left:2px;top:7px;
+    color:var(--c-misdiagnosed);font-weight:700;font-size:13px;
+  }
+  .conf-box .fine{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+
+  /* ---------- prev / next pager ---------- */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;
+    max-width:980px;margin:0 auto;padding:0 22px 40px;
+  }
+  .pager a{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .pager a:hover{border-color:#3a4d63;text-decoration:none;transform:translateY(-2px)}
+  .pager .dir{
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:6px;
+  }
+  .pager .dest{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .pager .hub{text-align:center}
+  .pager .next{text-align:right}
+  @media (max-width:640px){.pager{grid-template-columns:1fr}.pager .hub,.pager .next{text-align:left}}
+
+  footer.page-end{
+    max-width:980px;margin:0 auto;padding:20px 22px 90px;
+    font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div class="kicker">
+  <span><b>Kaswari AgTech</b> · AegisBlight · Two Names, One Blight</span>
+  <span>Piece 2 of 9</span>
+</div>
+<div class="footer-mark">© Kaswari AgTech</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="hero">
+  <canvas id="gl"></canvas>
+  <div class="hero-fallback" id="fallback">
+    The interactive world map could not load in this browser.<br>
+    The split it draws — plant pests in the USA, five livestock diseases in China — is stated in full below.
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-copy">
+    <div class="hero-series">Kaswari AgTech Confidence Report · AegisBlight™ · Piece 2</div>
+    <h1 class="hero-title">Two Names, One Blight</h1>
+    <p class="hero-promise"><b>One layer, one promise — “Pest &amp; disease biosecurity watch.”</b> Two Grade-A sources that watch entirely different living things.</p>
+    <p class="hero-thesis">In the United States it watches plant pests. In China — 无规定动物疫病区 — it watches five livestock and poultry diseases. This piece draws that split across the world.</p>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</div>
+
+<main>
+
+<!-- ================= THE CORE DISTINCTION ================= -->
+<section id="distinction">
+  <div class="sec-label">The core distinction</div>
+  <h2>“Grade A” does not mean the same thing twice</h2>
+  <p class="lede">AegisBlight has exactly two native Grade-A sources. On a confidence table they look identical — same grade, same customer promise, one layer ID. But they were built to watch different kingdoms of life. One surveys <strong>plants</strong>. The other certifies zones free of <strong>animal</strong> disease. The word on the tin — “blight” — belongs to neither cleanly.</p>
+  <div class="compare">
+    <div class="sys plant">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="taghead">
+        <div class="tag"><span class="dot" style="background:var(--c-confirmed)"></span>USA · CAPS</div>
+        <span class="grade">Grade A · native</span>
+      </div>
+      <h3>Cooperative Agricultural Pest Survey</h3>
+      <span class="domain">Plant biosecurity</span>
+      <ul>
+        <li>Run by <strong>USDA APHIS</strong> with state agriculture departments, universities and industry as cooperators.</li>
+        <li>Structured <strong>field surveys, traps and lures</strong>, with diagnostic protocols — active looking, not passive intake.</li>
+        <li>Targets <strong>exotic plant pests, plant diseases and weeds</strong> — a crop-protection system end to end.</li>
+        <li>Concrete subject: quarantine insects like the <strong>spotted lanternfly</strong> — real, named, trapped.</li>
+      </ul>
+      <div class="who"><b>What is being watched?</b> Things that eat crops and forests. Insects, pathogens, weeds — the plant kingdom's pests.</div>
+    </div>
+    <div class="sys animal">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="taghead">
+        <div class="tag"><span class="dot" style="background:var(--c-confirmed)"></span>China · <span class="zh">无规定动物疫病区</span></div>
+        <span class="grade">Grade A · native</span>
+      </div>
+      <h3>Animal Disease-Free Zone</h3>
+      <div class="zh-sub zh">无规定动物疫病区 · 农业农村部 (MARA)</div>
+      <span class="domain">Animal biosecurity</span>
+      <ul>
+        <li>A <strong>zonal disease-free certification</strong> framework — a zone is certified where designated diseases have not occurred for a set period.</li>
+        <li>Administered by the <strong>Ministry of Agriculture and Rural Affairs</strong> (<span class="zh">农业农村部</span>, MARA); assessment via a national expert committee.</li>
+        <li>Wired in the catalogue to <strong>five</strong> livestock and poultry diseases — not one (an earlier draft mischaracterised it as ASF-only).</li>
+        <li>Legal spine traced to real primary documents: 2007 Measures, 2017 Order No. 2, 2020 ASF-Free-Zone Standard.</li>
+      </ul>
+      <div class="who"><b>What is being watched?</b> Herds and flocks. Pigs, poultry, cattle — the animal kingdom's diseases, five of them named below.</div>
+    </div>
+  </div>
+  <p style="margin-top:22px">Plant and animal biosecurity are both real, adjacent concerns for a working farm — this is not a flaw. But it means the phrase “Grade A” carries a <strong>different meaning</strong> in the USA than it does in China, in a way it mostly does not elsewhere in this catalogue. The rest of this piece makes each half concrete, then names the tension the name itself creates.</p>
+</section>
+
+<!-- ================= THE PLANT HALF ================= -->
+<section id="plant">
+  <div class="sec-label">The plant half · United States</div>
+  <h2>A pest you can put a name and a face to</h2>
+  <p class="lede">CAPS is not an abstraction. It is traps on poles, lures, and technicians identifying specimens against diagnostic keys — an <strong>active field-survey network</strong> looking for exotic species before they establish. Its quarry has faces. This is one of them.</p>
+  <div class="plate">
+    <canvas id="slf" width="1024" height="1024" aria-label="Spotted lanternfly specimen illustration"></canvas>
+    <div class="cap">
+      <div class="who">USDA APHIS · CAPS quarantine target</div>
+      <h4>Spotted lanternfly</h4>
+      <div class="sci">Lycorma delicatula</div>
+      <p>Grey leopard-spotted forewings, scarlet hindwings, a yellow banded abdomen — a planthopper that swarms orchards, vineyards and hardwoods. Exactly the kind of exotic plant pest CAPS is built to catch early. Nothing about it concerns a pig or a chicken. That is the point: the USA half of this Grade-A layer lives entirely in the plant kingdom.</p>
+    </div>
+  </div>
+  <p style="margin-top:22px">Hold that image. When you read “AegisBlight, Grade A, United States,” <strong>this</strong> is the machinery underneath: a plant-pest survey, watching insects and weeds and crop pathogens. Now cross the Pacific, where the same grade means something with hooves and feathers.</p>
+</section>
+
+<!-- ================= THE ANIMAL HALF ================= -->
+<section id="animal">
+  <div class="sec-label">The animal half · <span class="zh">中国</span> China</div>
+  <h2>Five diseases, none of them a plant's</h2>
+  <p class="lede">China's Grade-A source is not a pest survey at all. It is a certification system — 无规定动物疫病区, the Animal Disease-Free Zone framework — that declares a geographic zone free of designated animal diseases. The catalogue wires it to <strong>five</strong> of them. Every one is a livestock or poultry disease. Labels here are shown in English and Simplified Chinese together, per this layer's house rule.</p>
+  <div class="diseases">
+    <div class="dz">
+      <div class="bar"></div>
+      <div class="en">African Swine Fever</div>
+      <div class="zh">非洲猪瘟</div>
+      <div class="note">Added explicitly by MARA's 2020 “ASF-Free Zone Standard” notice — a later extension of an older, broader framework.</div>
+    </div>
+    <div class="dz">
+      <div class="bar"></div>
+      <div class="en">Highly Pathogenic Avian Influenza</div>
+      <div class="zh">高致病性禽流感</div>
+      <div class="note">The poultry side of the zone system — flocks, not herds.</div>
+    </div>
+    <div class="dz">
+      <div class="bar"></div>
+      <div class="en">Foot-and-Mouth Disease</div>
+      <div class="zh">口蹄疫</div>
+      <div class="note">Cloven-hoofed livestock — cattle, pigs, sheep. A classic trade-defining animal disease.</div>
+    </div>
+    <div class="dz">
+      <div class="bar"></div>
+      <div class="en">Classical Swine Fever</div>
+      <div class="zh">猪瘟 <span style="color:var(--ink-faint);font-size:12px">/ 古典猪瘟</span></div>
+      <div class="note">A second swine disease, distinct from ASF — the zone framework predates ASF's inclusion.</div>
+    </div>
+    <div class="dz">
+      <div class="bar"></div>
+      <div class="en">Newcastle Disease</div>
+      <div class="zh">新城疫</div>
+      <div class="note">Poultry again — a viral disease of chickens and other birds.</div>
+    </div>
+  </div>
+  <p style="margin-top:22px">The confidence in this identification is stated plainly in the research: <strong>high</strong> that this is real, decades-old regulatory infrastructure — the 2007 Measures, 2017 ministerial order and 2020 ASF extension are independently verifiable primary documents. <strong>Medium-high</strong> on the exact system the catalogue's terse label “AnimalDiseaseZone” compresses, since it carries no citation. It very plausibly names 无规定动物疫病区, possibly blended operationally with the 分区防控 (<span class="zh">zonal transport-control</span>) policy, since both are real, both are zone-based, and both sit under MARA. Either way, this is not a thin or invented label — it names something substantial and traceable.</p>
+</section>
+
+<!-- ================= THE MAP ================= -->
+<section id="map">
+  <div class="sec-label">The map</div>
+  <h2>Where the two names sit — and everywhere they don't</h2>
+  <p class="lede">The world map in the hero above shades the layer by source type. Two green territories carry a native Grade-A source — the USA specimen plate on one, the bilingual zone panel on the other. The teal band is the eleven Grade-C territories, whose only backing is a global aggregator. And the rest of the world sits outside all of it.</p>
+  <div class="legend">
+    <div class="chip">
+      <div class="swatch" style="background:var(--c-confirmed)"></div>
+      <div class="name">Confirmed <span class="u">· measured</span></div>
+      <div class="def">A native Grade-A source. Two of them — USA (plant) and China (animal) — and they watch different kingdoms.</div>
+    </div>
+    <div class="chip">
+      <div class="swatch" style="background:var(--c-aggregated)"></div>
+      <div class="name">Aggregated <span class="u">· averaging</span></div>
+      <div class="def">Grade C. Eleven territories backed only by FAO EMPRES-i, a global feed built on uneven member reporting.</div>
+    </div>
+    <div class="chip">
+      <div class="swatch" style="background:var(--c-undetected)"></div>
+      <div class="name">Undetected <span class="u">· black box</span></div>
+      <div class="def">Outside every source in this layer. The largest category by land area — this layer's true namesake.</div>
+    </div>
+  </div>
+  <p style="margin-top:22px">Three things to notice. First, the <strong>Grade-A set is just two territories</strong>, and they are not the same instrument — the map's two green markers are a plant specimen and an animal-disease certificate, side by side. Second, the <strong>teal band is the whole rest of Kaswari's coverage</strong>: eleven Grade-C territories drawing on FAO EMPRES-i, an aggregator whose own site notes that “a lack of timely outbreak reporting… continues to delay effective management response.” Third, <strong>there is no B tier anywhere in this layer</strong> — a two-rung ladder, A or C, nothing between. Piece 5 puts real numbers on why C is C.</p>
+  <p style="font-size:13.5px;color:var(--ink-faint)">The other two ontology colours — <span style="color:var(--c-misdiagnosed)">misdiagnosed</span> and <span style="color:var(--c-suspected)">suspected</span> — play supporting roles here. They return at full strength in Piece 3, where a single cassava leaf is diagnosed right too rarely.</p>
+</section>
+
+<!-- ================= THE NAME ================= -->
+<section id="name">
+  <div class="sec-label">The name</div>
+  <h2>“Blight” is a plant word</h2>
+  <p class="lede">Say “blight” and most people picture the Irish potato famine — <em>Phytophthora infestans</em>, a plant disease. It is, historically and overwhelmingly, a <strong>plant</strong>-disease term. Yet this layer's most detailed, best-sourced native data is about <strong>livestock and poultry</strong> — five diseases in China, not a plant among them.</p>
+  <div class="budget">
+    <div class="stat">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="num">2</div>
+      <div class="desc">native Grade-A sources — and they watch <strong style="color:var(--ink)">different kingdoms of life</strong>. One plant survey, one animal-zone certification, under one layer named for a plant disease.</div>
+      <span class="scope">Plant vs. animal · same grade</span>
+    </div>
+    <div class="stat">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="num">5</div>
+      <div class="desc">livestock and poultry diseases in the richer of the two sources — <strong style="color:var(--ink)">none of them a plant disease</strong>, in a layer whose name is a plant-disease word.</div>
+      <span class="scope">China · <span class="zh">无规定动物疫病区</span></span>
+    </div>
+  </div>
+  <p style="margin-top:22px">The name doesn't quite fit either of its own two domains. It over-fits the plant half (a “blight” is at least a plant thing) and mis-fits the animal half entirely (African swine fever is not a blight in any ordinary sense). This is not a problem being fixed here — it is an honest, slightly wry observation held for a future audit. The <strong>coda, Piece 9</strong>, closes the collection on exactly this note. This piece's job was only to establish that the two names really are two different things.</p>
+</section>
+
+<!-- ================= CALLOUTS ================= -->
+<section id="callouts">
+  <div class="sec-label">Three threads out of this piece</div>
+  <h2>Where the split leads</h2>
+  <p class="lede">Two of these are teasers for pieces that treat the material in full; one restates the finding this piece is built to set up.</p>
+  <div class="callouts">
+    <a class="card" href="aegisblight-three-ways.html">
+      <div class="idx"><span>Three mechanisms</span><span class="tag">→ Piece 4</span></div>
+      <h4>Three Ways of Watching</h4>
+      <p>The duality here becomes an operational trio: a field-survey network (CAPS), a multi-disease zonal certification system (China), and a global aggregator (EMPRES-i). Same question — is there an outbreak? — three structurally different answers.</p>
+    </a>
+    <a class="card" href="aegisblight-six-leaf-correction.html">
+      <div class="idx"><span>The plant side, on the ground</span><span class="tag">→ Piece 3</span></div>
+      <h4>The Six-Leaf Correction</h4>
+      <p>Follow the plant thread down to a single cassava leaf and an AI diagnosis that starts convincingly high and is wrong far too often — until the protocol, not the model, is corrected.</p>
+    </a>
+    <a class="card" href="aegisblight-watch-list.html">
+      <div class="idx"><span>The name, revisited</span><span class="tag">→ Piece 9</span></div>
+      <h4>Watch List</h4>
+      <p>The coda holds this piece's closing observation for the very end: a layer called “Blight,” a plant word, whose best native data is five animal diseases. Framed for a future audit, not fixed here.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ================= CONFIDENCE STATEMENT ================= -->
+<section id="confidence">
+  <div class="sec-label">Confidence Statement</div>
+  <h2>What this piece can and cannot carry</h2>
+  <p class="lede">Every AegisBlight piece closes with a plain-language disclosure of what its data can support. This is Piece 2's.</p>
+  <div class="conf-box">
+    <h3>Confidence Statement · Two Names, One Blight</h3>
+    <div class="cols">
+      <div>
+        <h4>This piece supports</h4>
+        <ul class="can">
+          <li>That AegisBlight's two native Grade-A sources watch <strong style="color:var(--ink)">different domains</strong> — plant pests (USA) and animal diseases (China).</li>
+          <li>Naming China's source as a <strong style="color:var(--ink)">five-disease zonal system</strong>, most plausibly 无规定动物疫病区, with high confidence it is real, traceable infrastructure.</li>
+          <li>The structural point that “Grade A” is not a single meaning across this layer, and that no B tier exists in it at all.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>It does not support</h4>
+        <ul class="cannot">
+          <li>Certainty about the <strong style="color:var(--ink)">exact</strong> Chinese system behind the catalogue's terse “AnimalDiseaseZone” label — confidence there is medium-high, not absolute.</li>
+          <li>Reading either Grade-A source as covering the other's kingdom — CAPS does not watch pigs; the zone system does not watch weeds.</li>
+          <li>Any claim about an individual farm or outbreak — this piece classifies sources, not events.</li>
+          <li>Cartographic precision. The hero map is a schematic of source types, not a boundary dataset.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Source characterisations trace to the AegisBlight research brief (§1, §1c, §7) and the primary Chinese-language documents cited there — the 2007 Measures, 2017 Order No. 2, and 2020 ASF-Free-Zone notice — alongside USDA APHIS's CAPS description. The full bibliography is restated in Piece 9, “Watch List.”</p>
+  </div>
+  <p style="margin-top:22px">The next piece leaves the world scale behind and kneels down to a single cassava leaf in East Africa — the plant thread made painfully concrete, and this layer's signature story about a confidence meter that starts too high.</p>
+</section>
+
+</main>
+
+<!-- ================= PREV / HUB / NEXT ================= -->
+<nav class="pager">
+  <a href="index.html">
+    <div class="dir">← Previous · Piece 1</div>
+    <div class="dest">AegisBlight</div>
+  </a>
+  <a class="hub" href="index.html">
+    <div class="dir">↑ Hub</div>
+    <div class="dest">AegisBlight</div>
+  </a>
+  <a class="next" href="aegisblight-six-leaf-correction.html">
+    <div class="dir">Next · Piece 3 →</div>
+    <div class="dest">The Six-Leaf Correction</div>
+  </a>
+</nav>
+
+<footer class="page-end">
+  Kaswari AgTech Confidence Report — AegisBlight™ · Piece 2 of 9 · Source classifications are cited in full in Piece 9, “Watch List”. China-facing labels are shown in English and Simplified Chinese together, per this layer's house rule. The map is schematic and carries no cartographic authority.
+</footer>
+
+<!-- ================= SPOTTED LANTERNFLY SPECIMEN (plate) ================= -->
+<script>
+/* AegisBlight — Spotted Lanternfly (Lycorma delicatula), inlined per build note.
+ * USA CAPS / APHIS quarantine-pest thread. drawSpottedLanternfly(ctx, w, h) */
+function drawSpottedLanternfly(ctx, w, h) {
+  "use strict";
+  var s = 0x7c3fa1 >>> 0;
+  function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+  function rr(a, b) { return a + (b - a) * rnd(); }
+
+  var bg = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.05, w * 0.5, h * 0.5, w * 0.78);
+  bg.addColorStop(0, "#181713");
+  bg.addColorStop(0.55, "#0f0e0c");
+  bg.addColorStop(1, "#070706");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  ctx.save();
+  ctx.filter = "blur(" + (w * 0.006) + "px)";
+  ctx.strokeStyle = "rgba(90,80,66,0.06)";
+  ctx.lineWidth = 3;
+  for (var bk = 0; bk < 40; bk++) {
+    var bx = rr(0, w);
+    ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx + rr(-40, 40), h); ctx.stroke();
+  }
+  ctx.restore();
+
+  function drawWing(ax, ay, angDeg, len, baseW, tipW, kind) {
+    ctx.save();
+    ctx.translate(ax, ay);
+    ctx.rotate(angDeg * Math.PI / 180);
+    var path = new Path2D();
+    path.moveTo(0, -baseW * 0.5);
+    path.bezierCurveTo(len * 0.35, -baseW * 0.62, len * 0.75, -tipW * 0.75, len, -tipW * 0.35);
+    path.bezierCurveTo(len * 1.03, -tipW * 0.05, len * 1.03, tipW * 0.05, len, tipW * 0.35);
+    path.bezierCurveTo(len * 0.75, tipW * 0.85, len * 0.35, baseW * 0.66, 0, baseW * 0.5);
+    path.closePath();
+    ctx.save();
+    ctx.filter = "blur(8px)";
+    ctx.fillStyle = "rgba(0,0,0,0.35)";
+    ctx.translate(6, 8);
+    ctx.fill(path);
+    ctx.restore();
+    ctx.save();
+    ctx.clip(path);
+    if (kind === "fore") {
+      var fg = ctx.createLinearGradient(0, 0, len, 0);
+      fg.addColorStop(0, "#c9c1a8");
+      fg.addColorStop(0.6, "#a89f86");
+      fg.addColorStop(0.62, "#8f8770");
+      fg.addColorStop(1, "#6f6a58");
+      ctx.fillStyle = fg;
+      ctx.fillRect(-20, -baseW, len + 40, baseW * 2);
+      var sg = ctx.createLinearGradient(0, -baseW * 0.5, 0, baseW * 0.5);
+      sg.addColorStop(0, "rgba(255,255,240,0.16)");
+      sg.addColorStop(0.5, "rgba(0,0,0,0)");
+      sg.addColorStop(1, "rgba(0,0,0,0.22)");
+      ctx.fillStyle = sg;
+      ctx.fillRect(-20, -baseW, len + 40, baseW * 2);
+      for (var sp = 0; sp < 20; sp++) {
+        var t = Math.pow(rnd(), 0.85);
+        var sx = t * len * 0.6 + 6;
+        var maxw = baseW * 0.5 * (1 - t * 0.5) * 0.86;
+        var sy = rr(-maxw, maxw);
+        var sr = rr(len * 0.012, len * 0.032);
+        var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+        g.addColorStop(0, "rgba(20,18,16,0.95)");
+        g.addColorStop(0.7, "rgba(22,20,17,0.9)");
+        g.addColorStop(1, "rgba(30,26,22,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.ellipse(sx, sy, sr, sr * rr(0.8, 1.1), rr(0, 3.14), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = "rgba(28,24,20,0.85)";
+      ctx.lineWidth = Math.max(1.2, len * 0.006);
+      var x0 = len * 0.63;
+      for (var gx = x0; gx < len + 10; gx += len * 0.055) {
+        ctx.beginPath();
+        ctx.moveTo(gx, -tipW * 0.85);
+        ctx.lineTo(gx + rr(-4, 4), tipW * 0.85);
+        ctx.stroke();
+      }
+      for (var gy = -tipW * 0.7; gy <= tipW * 0.7; gy += tipW * 0.32) {
+        ctx.beginPath();
+        ctx.moveTo(x0, gy);
+        for (var xx = x0; xx <= len + 8; xx += len * 0.02) {
+          ctx.lineTo(xx, gy + Math.sin(xx * 0.12) * 3 + rr(-1.5, 1.5));
+        }
+        ctx.stroke();
+      }
+    } else {
+      var rlen = len;
+      var rg = ctx.createLinearGradient(0, 0, rlen * 0.5, 0);
+      rg.addColorStop(0, "#e2412a");
+      rg.addColorStop(1, "#c31d13");
+      ctx.fillStyle = rg;
+      ctx.fillRect(-20, -baseW, rlen * 0.5 + 20, baseW * 2);
+      for (var hs = 0; hs < 8; hs++) {
+        var hx2 = rr(rlen * 0.05, rlen * 0.4);
+        var hmw = baseW * 0.5 * (1 - hx2 / rlen) * 0.9;
+        var hy = rr(-hmw, hmw);
+        var hr = rr(rlen * 0.02, rlen * 0.045);
+        var hg = ctx.createRadialGradient(hx2, hy, 0, hx2, hy, hr);
+        hg.addColorStop(0, "rgba(18,12,12,0.96)");
+        hg.addColorStop(0.75, "rgba(18,12,12,0.9)");
+        hg.addColorStop(1, "rgba(18,12,12,0)");
+        ctx.fillStyle = hg;
+        ctx.beginPath(); ctx.ellipse(hx2, hy, hr, hr * rr(0.85, 1.1), 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#161010";
+      ctx.fillRect(rlen * 0.46, -baseW, rlen * 0.03, baseW * 2);
+      var wgd = ctx.createLinearGradient(rlen * 0.49, 0, rlen * 0.63, 0);
+      wgd.addColorStop(0, "#f3efe6");
+      wgd.addColorStop(1, "#d9d3c4");
+      ctx.fillStyle = wgd;
+      ctx.fillRect(rlen * 0.49, -baseW, rlen * 0.15, baseW * 2);
+      var bgd = ctx.createLinearGradient(rlen * 0.63, 0, rlen, 0);
+      bgd.addColorStop(0, "#20181a");
+      bgd.addColorStop(1, "#0e0a0b");
+      ctx.fillStyle = bgd;
+      ctx.fillRect(rlen * 0.63, -baseW, rlen * 0.5, baseW * 2);
+      ctx.strokeStyle = "rgba(150,150,150,0.22)";
+      ctx.lineWidth = 1.2;
+      for (var vn = 0; vn < 6; vn++) {
+        var vy = -baseW * 0.5 + vn * baseW / 5;
+        ctx.beginPath(); ctx.moveTo(rlen * 0.64, vy * 0.7); ctx.lineTo(rlen, vy); ctx.stroke();
+      }
+      var hsg = ctx.createLinearGradient(0, -baseW * 0.5, 0, baseW * 0.5);
+      hsg.addColorStop(0, "rgba(255,255,255,0.12)");
+      hsg.addColorStop(0.5, "rgba(0,0,0,0)");
+      hsg.addColorStop(1, "rgba(0,0,0,0.25)");
+      ctx.fillStyle = hsg;
+      ctx.fillRect(-20, -baseW, rlen + 40, baseW * 2);
+    }
+    var sheen = ctx.createRadialGradient(len * 0.32, -baseW * 0.34, 4, len * 0.42, -baseW * 0.1, len * 0.9);
+    sheen.addColorStop(0, "rgba(255,252,240,0.20)");
+    sheen.addColorStop(0.45, "rgba(255,252,240,0.06)");
+    sheen.addColorStop(1, "rgba(255,252,240,0)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(-20, -baseW, len + 40, baseW * 2);
+    var ao = ctx.createLinearGradient(0, 0, len * 0.4, 0);
+    ao.addColorStop(0, "rgba(0,0,0,0.28)");
+    ao.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = ao;
+    ctx.fillRect(-20, -baseW, len * 0.4 + 20, baseW * 2);
+    ctx.restore();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = (kind === "fore") ? "rgba(70,64,52,0.6)" : "rgba(40,20,20,0.6)";
+    ctx.stroke(path);
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.translate(w * 0.5, h * 0.5);
+  var S = Math.min(w, h) / 1024 * 1.0;
+  ctx.scale(S, S);
+
+  drawWing(-8, 30, 150, 300, 150, 74, "hind");
+  drawWing(8, 30, 30, 300, 150, 74, "hind");
+  drawWing(-10, -20, 212, 350, 150, 66, "fore");
+  drawWing(10, -20, -32, 350, 150, 66, "fore");
+
+  function slfLeg(hipX, hipY, a1, a2, a3, femur, tibia, tarsus, wdt) {
+    var kx = hipX + Math.cos(a1) * femur, ky = hipY + Math.sin(a1) * femur;
+    var axx = kx + Math.cos(a2) * tibia, ayy = ky + Math.sin(a2) * tibia;
+    var tx = axx + Math.cos(a3) * tarsus, ty = ayy + Math.sin(a3) * tarsus;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(18,14,14,0.96)";
+    ctx.lineWidth = wdt;
+    ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kx, ky); ctx.stroke();
+    ctx.lineWidth = wdt * 0.8;
+    ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(axx, ayy); ctx.stroke();
+    ctx.lineWidth = wdt * 0.5;
+    ctx.beginPath(); ctx.moveTo(axx, ayy); ctx.lineTo(tx, ty); ctx.stroke();
+    ctx.strokeStyle = "rgba(120,110,100,0.5)";
+    ctx.lineWidth = wdt * 0.22;
+    ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kx, ky); ctx.lineTo(axx, ayy); ctx.stroke();
+    ctx.fillStyle = "rgba(28,22,20,0.95)";
+    ctx.beginPath(); ctx.arc(kx, ky, wdt * 0.4, 0, 6.3); ctx.fill();
+    ctx.beginPath(); ctx.arc(axx, ayy, wdt * 0.3, 0, 6.3); ctx.fill();
+    ctx.strokeStyle = "rgba(14,10,10,0.95)"; ctx.lineWidth = wdt * 0.22;
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + Math.cos(a3 - 0.5) * 7, ty + Math.sin(a3 - 0.5) * 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + Math.cos(a3 + 0.5) * 7, ty + Math.sin(a3 + 0.5) * 7); ctx.stroke();
+  }
+  var Dg = Math.PI / 180;
+  slfLeg(-14, -52, 232 * Dg, 205 * Dg, 250 * Dg, 34, 60, 26, 7);
+  slfLeg(-16, -30, 205 * Dg, 178 * Dg, 205 * Dg, 34, 74, 30, 8);
+  slfLeg(-16, -2, 172 * Dg, 150 * Dg, 168 * Dg, 34, 70, 28, 7);
+  slfLeg(14, -52, -52 * Dg, -25 * Dg, -70 * Dg, 34, 60, 26, 7);
+  slfLeg(16, -30, -25 * Dg, 2 * Dg, -25 * Dg, 34, 74, 30, 8);
+  slfLeg(16, -2, 8 * Dg, 30 * Dg, 12 * Dg, 34, 70, 28, 7);
+
+  var ab = ctx.createLinearGradient(0, -30, 0, 210);
+  ab.addColorStop(0, "#c9a83e");
+  ab.addColorStop(1, "#8a6f22");
+  ctx.fillStyle = ab;
+  ctx.beginPath();
+  ctx.moveTo(0, -34);
+  ctx.bezierCurveTo(34, -28, 30, 120, 12, 196);
+  ctx.bezierCurveTo(6, 214, -6, 214, -12, 196);
+  ctx.bezierCurveTo(-30, 120, -34, -28, 0, -34);
+  ctx.closePath();
+  ctx.save(); ctx.clip();
+  ctx.fill();
+  ctx.fillStyle = "rgba(20,16,10,0.9)";
+  for (var bd = 0; bd < 6; bd++) {
+    var by = -8 + bd * 34;
+    ctx.fillRect(-40, by, 80, 12);
+  }
+  var abh = ctx.createLinearGradient(-8, 0, 8, 0);
+  abh.addColorStop(0, "rgba(255,240,180,0)");
+  abh.addColorStop(0.5, "rgba(255,244,190,0.5)");
+  abh.addColorStop(1, "rgba(255,240,180,0)");
+  ctx.fillStyle = abh; ctx.fillRect(-8, -30, 16, 230);
+  ctx.restore();
+
+  var th = ctx.createRadialGradient(-4, -46, 2, 0, -44, 30);
+  th.addColorStop(0, "#8f866f");
+  th.addColorStop(1, "#5c5545");
+  ctx.fillStyle = th;
+  ctx.beginPath(); ctx.ellipse(0, -46, 26, 22, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(30,26,20,0.5)"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = "rgba(30,24,18,0.7)";
+  ctx.beginPath(); ctx.arc(-8, -50, 2.4, 0, 6.3); ctx.fill();
+  ctx.beginPath(); ctx.arc(9, -44, 2.2, 0, 6.3); ctx.fill();
+
+  var hd = ctx.createLinearGradient(0, -84, 0, -58);
+  hd.addColorStop(0, "#7a7160");
+  hd.addColorStop(1, "#443d30");
+  ctx.fillStyle = hd;
+  ctx.beginPath();
+  ctx.moveTo(0, -86);
+  ctx.lineTo(-11, -76);
+  ctx.quadraticCurveTo(-17, -68, -14, -60);
+  ctx.lineTo(14, -60);
+  ctx.quadraticCurveTo(17, -68, 11, -76);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = "rgba(190,182,160,0.5)"; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(0, -85); ctx.lineTo(0, -62); ctx.stroke();
+  ctx.strokeStyle = "rgba(20,16,12,0.4)"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(-3, -84); ctx.lineTo(-3, -62); ctx.stroke();
+
+  for (var e2 = 0; e2 < 2; e2++) {
+    var side = e2 ? 1 : -1;
+    var ex2 = side * 16, ey2 = -70;
+    var eg = ctx.createRadialGradient(ex2 - side * 3, ey2 - 3, 1, ex2, ey2, 9);
+    eg.addColorStop(0, "#5a4838");
+    eg.addColorStop(0.55, "#2a1f16");
+    eg.addColorStop(1, "#0c0806");
+    ctx.fillStyle = eg;
+    ctx.beginPath(); ctx.ellipse(ex2, ey2, 8, 9, side * 0.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    for (var fc = 0; fc < 10; fc++) {
+      ctx.beginPath(); ctx.arc(ex2 + rr(-5, 5), ey2 + rr(-6, 6), rr(0.6, 1.3), 0, 6.3); ctx.fill();
+    }
+    ctx.fillStyle = "rgba(210,220,225,0.85)";
+    ctx.beginPath(); ctx.ellipse(ex2 - side * 2.5, ey2 - 3.5, 2, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(210,220,225,0.4)";
+    ctx.beginPath(); ctx.arc(ex2 + side * 2, ey2 + 3, 1, 0, 6.3); ctx.fill();
+    ctx.fillStyle = "rgba(200,170,70,0.8)";
+    ctx.beginPath(); ctx.arc(ex2 - side * 1, ey2 + 9, 1.8, 0, 6.3); ctx.fill();
+  }
+
+  for (var an = 0; an < 2; an++) {
+    var sd = an ? 1 : -1;
+    var bx2 = sd * 12, by2 = -80;
+    ctx.fillStyle = "#3a3226";
+    ctx.beginPath(); ctx.arc(bx2 + sd * 4, by2 - 2, 3.2, 0, 6.3); ctx.fill();
+    var fx1 = bx2 + sd * 14, fy1 = by2 - 8;
+    var fx2 = bx2 + sd * 26, fy2 = by2 - 18;
+    ctx.strokeStyle = "#2a251c"; ctx.lineCap = "round";
+    ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(bx2 + sd * 4, by2 - 2); ctx.lineTo(fx1, fy1); ctx.stroke();
+    ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(fx1, fy1); ctx.lineTo(fx2, fy2); ctx.stroke();
+    ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(fx2, fy2); ctx.lineTo(fx2 + sd * 8, fy2 - 7); ctx.stroke();
+    ctx.fillStyle = "#c0392b"; ctx.beginPath(); ctx.arc(fx2 + sd * 8, fy2 - 7, 1.6, 0, 6.3); ctx.fill();
+  }
+  ctx.restore();
+
+  var kl = ctx.createRadialGradient(w * 0.36, h * 0.30, 0, w * 0.36, h * 0.30, w * 0.72);
+  kl.addColorStop(0, "rgba(255,248,225,0.14)");
+  kl.addColorStop(0.5, "rgba(255,248,225,0.03)");
+  kl.addColorStop(1, "rgba(255,248,225,0)");
+  ctx.fillStyle = kl; ctx.fillRect(0, 0, w, h);
+
+  var vg = ctx.createRadialGradient(w / 2, h / 2, w * 0.30, w / 2, h / 2, w * 0.72);
+  vg.addColorStop(0, "rgba(5,5,4,0)");
+  vg.addColorStop(1, "rgba(5,5,4,0.9)");
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+}
+
+// paint the specimen plate immediately (independent of the 3D engine)
+(function(){
+  var plate = document.getElementById("slf");
+  if (plate && plate.getContext){
+    try { drawSpottedLanternfly(plate.getContext("2d"), plate.width, plate.height); } catch(e){}
+  }
+})();
+</script>
+
+<!-- ================= 3D HERO ENGINE ================= -->
+<script src="https://code.playcanvas.com/playcanvas-stable.min.js" onerror="window.__noPC=true"></script>
+<script>
+(function(){
+  "use strict";
+
+  // ---------- palette (five-category ontology, AegisBlight meanings) ----------
+  var PAL = {
+    confirmed:   "#46c78a",  // measured
+    aggregated:  "#39d0c8",  // averaging
+    misdiagnosed:"#ef6a5a",  // contamination
+    suspected:   "#f2b24a",  // inference
+    undetected:  "#e368b8"   // black box
+  };
+
+  function showFallback(){
+    var f = document.getElementById("fallback");
+    if (f) f.classList.add("show");
+    var c = document.getElementById("gl");
+    if (c) c.style.display = "none";
+  }
+
+  if (window.__noPC || typeof pc === "undefined"){ showFallback(); return; }
+
+  try {
+
+  // ---------- deterministic PRNG so the map is stable ----------
+  var seed = 2007; // the year of China's Animal Disease-Free Zone Measures
+  function rnd(){
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  }
+
+  // ---------- schematic landmasses ----------
+  // cat: which ontology colour shades the landmass.
+  //   confirmed  = a native Grade-A source (USA plant, China animal)
+  //   aggregated = Grade-C, EMPRES-i floor (the 11 territories)
+  //   undetected = outside every source in this layer
+  // mark: 'plant' raises the lanternfly specimen; 'animal' raises the
+  //       bilingual zone panel; true raises a slim confirmed marker.
+  var LAND = [
+    // --- Americas ---
+    { u:0.170, v:0.220, ru:0.100, rv:0.095, cat:"undetected", wob:0.55 },              // Canada
+    { u:0.175, v:0.385, ru:0.086, rv:0.058, cat:"confirmed",  wob:0.42, mark:"plant" },// USA (CAPS, plant)
+    { u:0.214, v:0.470, ru:0.024, rv:0.026, cat:"aggregated", wob:0.55 },              // Costa Rica / C.America (C)
+    { u:0.280, v:0.640, ru:0.062, rv:0.115, cat:"undetected", wob:0.45 },              // South America
+    { u:0.268, v:0.580, ru:0.045, rv:0.052, cat:"undetected", wob:0.55 },              // Amazon interior
+    { u:0.320, v:0.135, ru:0.034, rv:0.046, cat:"undetected", wob:0.55 },              // Greenland
+    // --- Europe / Africa ---
+    { u:0.478, v:0.268, ru:0.020, rv:0.020, cat:"aggregated", wob:0.5,  mark:true },   // Switzerland (C)
+    { u:0.500, v:0.270, ru:0.050, rv:0.046, cat:"undetected", wob:0.50 },              // rest of Europe
+    { u:0.480, v:0.420, ru:0.052, rv:0.026, cat:"undetected", wob:0.50 },              // North African coast
+    { u:0.492, v:0.480, ru:0.026, rv:0.030, cat:"aggregated", wob:0.5,  mark:true },   // Nigeria (C)
+    { u:0.512, v:0.640, ru:0.030, rv:0.052, cat:"aggregated", wob:0.45, mark:true },   // South Africa (C)
+    { u:0.520, v:0.560, ru:0.060, rv:0.078, cat:"undetected", wob:0.42 },              // rest of Africa
+    { u:0.565, v:0.420, ru:0.040, rv:0.034, cat:"undetected", wob:0.50 },              // Middle East
+    // --- Asia ---
+    { u:0.680, v:0.200, ru:0.140, rv:0.072, cat:"undetected", wob:0.42 },              // Russia / northern Asia
+    { u:0.628, v:0.320, ru:0.050, rv:0.034, cat:"undetected", wob:0.55 },              // Central Asia
+    { u:0.652, v:0.478, ru:0.034, rv:0.052, cat:"aggregated", wob:0.42, mark:true },   // India (C)
+    { u:0.726, v:0.372, ru:0.074, rv:0.058, cat:"confirmed",  wob:0.40, mark:"animal" },// China (zonal cert, animal)
+    { u:0.745, v:0.500, ru:0.030, rv:0.036, cat:"undetected", wob:0.50 },              // SE Asian mainland
+    { u:0.804, v:0.470, ru:0.013, rv:0.020, cat:"aggregated", wob:0.5,  mark:true },   // Taiwan (C)
+    { u:0.788, v:0.452, ru:0.010, rv:0.010, cat:"aggregated", wob:0.6,  mark:true },   // Hong Kong / Macau (C)
+    { u:0.845, v:0.360, ru:0.013, rv:0.036, cat:"aggregated", wob:0.5,  mark:true },   // Japan (C)
+    { u:0.790, v:0.615, ru:0.026, rv:0.014, cat:"undetected", wob:0.60 },              // Indonesian arc (west)
+    { u:0.836, v:0.632, ru:0.022, rv:0.013, cat:"undetected", wob:0.60 },              // Indonesian arc (east)
+    // --- Oceania ---
+    { u:0.822, v:0.730, ru:0.060, rv:0.050, cat:"aggregated", wob:0.40, mark:true },   // Australia (C)
+    { u:0.893, v:0.810, ru:0.013, rv:0.030, cat:"undetected", wob:0.50 }               // New Zealand
+  ];
+
+  // ---------- canvas-texture helper ----------
+  function ctex(app, w, h, drawFn){
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    drawFn(cv.getContext("2d"), w, h);
+    var fmt = (pc.PIXELFORMAT_RGBA8 !== undefined) ? pc.PIXELFORMAT_RGBA8
+                                                   : pc.PIXELFORMAT_R8_G8_B8_A8;
+    var tex = new pc.Texture(app.graphicsDevice, {
+      width: w, height: h, format: fmt, mipmaps: true
+    });
+    tex.setSource(cv);
+    tex.minFilter = pc.FILTER_LINEAR_MIPMAP_LINEAR;
+    tex.magFilter = pc.FILTER_LINEAR;
+    tex.addressU = pc.ADDRESS_CLAMP_TO_EDGE;
+    tex.addressV = pc.ADDRESS_CLAMP_TO_EDGE;
+    return tex;
+  }
+
+  function hexRGBA(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + a + ")";
+  }
+
+  function blobPath(ctx, cx, cy, rx, ry, wob){
+    var n = 26, pts = [], i;
+    for (i = 0; i < n; i++){
+      var a = (i / n) * Math.PI * 2;
+      var rr = 1 + (rnd() - 0.5) * wob;
+      pts.push([cx + Math.cos(a) * rx * rr, cy + Math.sin(a) * ry * rr]);
+    }
+    ctx.beginPath();
+    var m0x = (pts[n-1][0] + pts[0][0]) / 2, m0y = (pts[n-1][1] + pts[0][1]) / 2;
+    ctx.moveTo(m0x, m0y);
+    for (i = 0; i < n; i++){
+      var p = pts[i], q = pts[(i+1) % n];
+      ctx.quadraticCurveTo(p[0], p[1], (p[0]+q[0])/2, (p[1]+q[1])/2);
+    }
+    ctx.closePath();
+  }
+
+  // ---------- boot PlayCanvas ----------
+  var canvas = document.getElementById("gl");
+  var app = new pc.Application(canvas, {
+    graphicsDeviceOptions: { antialias: true, alpha: false }
+  });
+  app.setCanvasFillMode(pc.FILLMODE_NONE);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+
+  function sizeCanvas(){
+    var hero = document.getElementById("hero");
+    app.resizeCanvas(hero.clientWidth, hero.clientHeight);
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+
+  app.start();
+
+  var BG = new pc.Color(0.043, 0.059, 0.078);
+  app.scene.ambientLight = new pc.Color(0.30, 0.32, 0.36);
+  if (app.scene.fog && typeof app.scene.fog === "object"){
+    app.scene.fog.type = pc.FOG_LINEAR;
+    app.scene.fog.color = BG;
+    app.scene.fog.start = 36;
+    app.scene.fog.end = 104;
+  } else {
+    app.scene.fog = pc.FOG_LINEAR;
+    app.scene.fogColor = BG;
+    app.scene.fogStart = 36;
+    app.scene.fogEnd = 104;
+  }
+
+  // ---------- camera ----------
+  var camera = new pc.Entity("camera");
+  camera.addComponent("camera", {
+    clearColor: BG,
+    fov: 40,
+    nearClip: 0.1,
+    farClip: 240
+  });
+  app.root.addChild(camera);
+
+  // ---------- light ----------
+  var sun = new pc.Entity("sun");
+  sun.addComponent("light", {
+    type: "directional",
+    color: new pc.Color(1.0, 0.96, 0.9),
+    intensity: 0.9,
+    castShadows: false
+  });
+  sun.setEulerAngles(54, -26, 0);
+  app.root.addChild(sun);
+
+  // ---------- the world map, drawn into a canvas texture ----------
+  var MAPW = 48, MAPD = 24;
+  var TW = 2048, TH = 1024;
+  var mapTex = ctex(app, TW, TH, function(ctx, w, h){
+    ctx.fillStyle = "#0c1118";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(157,176,194,0.06)";
+    ctx.lineWidth = 1;
+    var gx, step = w / 24;
+    for (gx = 0; gx <= 24; gx++){
+      ctx.beginPath(); ctx.moveTo(gx * step, 0); ctx.lineTo(gx * step, h); ctx.stroke();
+    }
+    for (gx = 0; gx <= 12; gx++){
+      ctx.beginPath(); ctx.moveTo(0, gx * step); ctx.lineTo(w, gx * step); ctx.stroke();
+    }
+    ctx.strokeStyle = "rgba(157,176,194,0.10)";
+    ctx.beginPath(); ctx.moveTo(0, h * 0.52); ctx.lineTo(w, h * 0.52); ctx.stroke();
+
+    var i, L;
+    for (i = 0; i < LAND.length; i++){
+      L = LAND[i];
+      var col = PAL[L.cat];
+      var cx = L.u * w, cy = L.v * h;
+      var rx = L.ru * w, ry = L.rv * w;
+      var baseA = (L.cat === "confirmed") ? 0.52 :
+                  (L.cat === "aggregated") ? 0.34 : 0.22;
+
+      blobPath(ctx, cx, cy, rx, ry, L.wob);
+      ctx.fillStyle = hexRGBA(col, baseA);
+      ctx.fill();
+      ctx.strokeStyle = hexRGBA(col, 0.55);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      blobPath(ctx, cx, cy, rx * 0.55, ry * 0.55, L.wob * 0.8);
+      ctx.fillStyle = hexRGBA(col, baseA * 0.6);
+      ctx.fill();
+
+      // undetected land reads as granular unknown: scattered specks
+      if (L.cat === "undetected"){
+        ctx.fillStyle = hexRGBA(col, 0.5);
+        var d, tries = Math.round(90 * (rx * ry) / (0.05 * w * 0.05 * w) + 30);
+        if (tries > 220) tries = 220;
+        for (d = 0; d < tries; d++){
+          var axk = (rnd() * 2 - 1), ayk = (rnd() * 2 - 1);
+          if (axk*axk + ayk*ayk > 0.72) continue;
+          ctx.fillRect(cx + axk * rx, cy + ayk * ry, 2.5, 2.5);
+        }
+      }
+
+      // the two Grade-A sources: a dashed halo marks them as special
+      if (L.cat === "confirmed"){
+        ctx.setLineDash([9, 8]);
+        blobPath(ctx, cx, cy, rx * 1.35 + 8, ry * 1.35 + 8, L.wob * 0.5);
+        ctx.strokeStyle = hexRGBA(col, 0.32);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    ctx.save();
+    ctx.translate(w/2, h/2);
+    ctx.scale(1, h / w);
+    var grad = ctx.createRadialGradient(0, 0, w * 0.28, 0, 0, w * 0.56);
+    grad.addColorStop(0, "rgba(11,15,20,0)");
+    grad.addColorStop(1, "rgba(11,15,20,0.96)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(-w/2, -w/2, w, w);
+    ctx.restore();
+  });
+
+  var mapMat = new pc.StandardMaterial();
+  mapMat.diffuse = new pc.Color(0.02, 0.025, 0.03);
+  mapMat.emissiveMap = mapTex;
+  mapMat.emissive = new pc.Color(1, 1, 1);
+  mapMat.useLighting = true;
+  mapMat.update();
+
+  var mapPlane = new pc.Entity("map");
+  mapPlane.addComponent("render", { type: "plane" });
+  mapPlane.render.material = mapMat;
+  mapPlane.setLocalScale(MAPW, 1, MAPD);
+  app.root.addChild(mapPlane);
+
+  function uvToWorld(u, v){
+    return { x: (u - 0.5) * MAPW, z: (v - 0.5) * MAPD };
+  }
+
+  // ---------- slim confirmed/aggregated markers ----------
+  function markerMat(hex, emissiveAmt){
+    var m = new pc.StandardMaterial();
+    var n = parseInt(hex.slice(1), 16);
+    var col = new pc.Color(((n>>16)&255)/255, ((n>>8)&255)/255, (n&255)/255);
+    m.diffuse = new pc.Color(col.r * 0.35, col.g * 0.35, col.b * 0.35);
+    m.emissive = new pc.Color(col.r * emissiveAmt, col.g * emissiveAmt, col.b * emissiveAmt);
+    m.update();
+    return m;
+  }
+  var matAgg = markerMat(PAL.aggregated, 0.55);
+  var matConf = markerMat(PAL.confirmed, 0.6);
+
+  var mi;
+  for (mi = 0; mi < LAND.length; mi++){
+    var M = LAND[mi];
+    if (M.mark !== true) continue; // 'plant' / 'animal' handled by specimens below
+    var wp = uvToWorld(M.u, M.v);
+    var hgt = 0.45 + rnd() * 0.30;
+    var girth = Math.max(0.30, Math.min(M.ru, M.rv) * MAPW * 0.5);
+    var pill = new pc.Entity("mark-" + mi);
+    pill.addComponent("render", { type: "box" });
+    pill.render.material = (M.cat === "confirmed") ? matConf : matAgg;
+    pill.setLocalScale(girth, hgt, girth);
+    pill.setLocalPosition(wp.x, hgt / 2 + 0.01, wp.z);
+    app.root.addChild(pill);
+  }
+
+  // ---------- the bilingual zone panel texture (China / animal side) ----------
+  function zonePanelTex(){
+    return ctex(app, 1024, 640, function(ctx, w, h){
+      // parchment-dark certificate ground
+      var g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, "#0f1a17");
+      g.addColorStop(1, "#0a120f");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      // green frame
+      ctx.strokeStyle = "rgba(70,199,138,0.85)";
+      ctx.lineWidth = 8; ctx.strokeRect(16, 16, w-32, h-32);
+      ctx.strokeStyle = "rgba(70,199,138,0.35)";
+      ctx.lineWidth = 2; ctx.strokeRect(30, 30, w-60, h-60);
+      // header
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#e8eef4";
+      ctx.font = "700 62px 'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif";
+      ctx.fillText("无规定动物疫病区", w/2, 108);
+      ctx.fillStyle = "#9db0c2";
+      ctx.font = "600 30px 'Avenir Next','Segoe UI',sans-serif";
+      ctx.fillText("Animal Disease-Free Zone", w/2, 150);
+      ctx.fillStyle = "rgba(70,199,138,0.9)";
+      ctx.font = "600 22px 'Avenir Next','Segoe UI',sans-serif";
+      ctx.fillText("农业农村部 · MARA · Grade A", w/2, 190);
+      // divider
+      ctx.strokeStyle = "rgba(70,199,138,0.4)";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(90, 214); ctx.lineTo(w-90, 214); ctx.stroke();
+      // five diseases, bilingual
+      var rows = [
+        ["非洲猪瘟", "African Swine Fever"],
+        ["高致病性禽流感", "Highly Pathogenic Avian Influenza"],
+        ["口蹄疫", "Foot-and-Mouth Disease"],
+        ["猪瘟", "Classical Swine Fever"],
+        ["新城疫", "Newcastle Disease"]
+      ];
+      var y = 268, dy = 74;
+      for (var r = 0; r < rows.length; r++){
+        var yy = y + r * dy;
+        // bullet
+        ctx.fillStyle = "rgba(70,199,138,0.95)";
+        ctx.beginPath(); ctx.arc(120, yy - 12, 8, 0, 6.3); ctx.fill();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#cfe8dc";
+        ctx.font = "700 38px 'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif";
+        ctx.fillText(rows[r][0], 150, yy);
+        ctx.fillStyle = "#9db0c2";
+        ctx.font = "500 26px 'Avenir Next','Segoe UI',sans-serif";
+        ctx.fillText(rows[r][1], 150, yy + 30);
+      }
+      // faint vignette
+      var vg = ctx.createRadialGradient(w/2, h/2, w*0.2, w/2, h/2, w*0.7);
+      vg.addColorStop(0, "rgba(11,15,20,0)");
+      vg.addColorStop(1, "rgba(11,15,20,0.55)");
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+    });
+  }
+
+  // ---------- raised specimen planes (plant + animal) ----------
+  function specimenPlane(tex, wp, planeW, planeD, lift){
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(0.02, 0.02, 0.02);
+    m.emissiveMap = tex;
+    m.emissive = new pc.Color(1, 1, 1);
+    m.opacityMap = tex;   // alpha not used (opaque canvas), kept for parity
+    m.useLighting = true;
+    m.update();
+    var e = new pc.Entity("specimen");
+    e.addComponent("render", { type: "plane" });
+    e.render.material = m;
+    e.setLocalScale(planeW, 1, planeD);
+    e.setLocalPosition(wp.x, lift, wp.z);
+    app.root.addChild(e);
+
+    // grounding stem from map surface up to the specimen
+    var stemMat = markerMat(PAL.confirmed, 0.5);
+    var stem = new pc.Entity("stem");
+    stem.addComponent("render", { type: "box" });
+    stem.render.material = stemMat;
+    stem.setLocalScale(0.16, lift, 0.16);
+    stem.setLocalPosition(wp.x, lift / 2, wp.z + planeD * 0.32);
+    app.root.addChild(stem);
+    return e;
+  }
+
+  // find USA (plant) and China (animal)
+  var usa = null, chn = null, k;
+  for (k = 0; k < LAND.length; k++){
+    if (LAND[k].mark === "plant") usa = LAND[k];
+    if (LAND[k].mark === "animal") chn = LAND[k];
+  }
+  // spotted lanternfly specimen over the USA
+  var slfTex = ctex(app, 1024, 1024, function(ctx, w2, h2){
+    drawSpottedLanternfly(ctx, w2, h2);
+  });
+  if (usa) specimenPlane(slfTex, uvToWorld(usa.u, usa.v), 9.5, 9.5, 3.4);
+  // bilingual zone panel over China
+  if (chn) specimenPlane(zonePanelTex(), uvToWorld(chn.u, chn.v), 12.0, 7.5, 3.4);
+
+  // ---------- slow survey drift over the map ----------
+  var camHeight = 30;
+  var t = 0;
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function placeCamera(time){
+    var swayX = Math.sin(time * 0.036) * 4.0;
+    var lift  = camHeight + Math.sin(time * 0.026) * 1.5;
+    camera.setPosition(swayX, lift, 31);
+    var lookX = Math.sin(time * 0.018) * 3.0;
+    var lookZ = -2 + Math.cos(time * 0.014) * 1.4;
+    camera.lookAt(lookX, 0, lookZ);
+  }
+  placeCamera(0);
+
+  app.on("update", function(dt){
+    if (!reduceMotion) t += dt;
+    placeCamera(t);
+  });
+
+  } catch (e) {
+    showFallback();
+  }
+})();
+</script>
+</body>
+</html>

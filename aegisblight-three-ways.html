@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Ways of Watching — Kaswari AgTech Confidence Report — AegisBlight™</title>
+<style>
+  /* ============================================================
+     Kaswari AgTech Confidence Report — AegisBlight™
+     Piece 4 of 9 · Three Ways of Watching
+     The fork piece: one question — is there an outbreak? —
+     one shared 3D stage, three diorama clusters (CAPS · China ·
+     EMPRES-i), one camera, one persistent three-way tracker.
+     The engine's split-screen is natively two-way; this is a
+     THREE-way fork, so it forks in geometry, not in the viewport.
+     ============================================================ */
+  html{scroll-behavior:auto}
+  :root{
+    --c-confirmed:#46c78a;     /* confirmed — a lab-verified outbreak record exists */
+    --c-aggregated:#39d0c8;    /* aggregated — consolidated into a global feed from uneven reporting */
+    --c-misdiagnosed:#ef6a5a;  /* misdiagnosed — a wrong call, false positive or negative */
+    --c-suspected:#f2b24a;     /* suspected — flagged, pending confirmation; here, an inferential status */
+    --c-undetected:#e368b8;    /* undetected — never entered any system at all */
+    --bg:#0b0f14;
+    --bg-2:#10161e;
+    --panel:#141c26;
+    --panel-2:#182231;
+    --line:#243141;
+    --ink:#e8eef4;
+    --ink-dim:#9db0c2;
+    --ink-faint:#64788c;
+    --accent:#46c78a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(70,199,138,.32)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .zh{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:600}
+
+  /* ---------- scroll progress ---------- */
+  #bar{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(to right,var(--c-confirmed),var(--c-suspected) 40%,var(--c-aggregated) 72%,var(--c-undetected));
+    transition:width .1s linear;
+  }
+
+  /* ---------- fixed chrome ---------- */
+  .kicker{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-dim);
+    background:linear-gradient(to bottom,rgba(11,15,20,.85),rgba(11,15,20,0));
+    pointer-events:none;
+  }
+  .kicker b{color:var(--ink);font-weight:600}
+  .kicker a{pointer-events:auto}
+  .footer-mark{
+    position:fixed;bottom:14px;right:22px;z-index:50;
+    font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+    pointer-events:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;height:100vh;min-height:560px;overflow:hidden;
+    background:
+      radial-gradient(ellipse 55% 40% at 20% 32%,rgba(70,199,138,.10),transparent 70%),
+      radial-gradient(ellipse 55% 40% at 50% 70%,rgba(242,178,74,.09),transparent 70%),
+      radial-gradient(ellipse 50% 38% at 82% 36%,rgba(57,208,200,.09),transparent 70%),
+      radial-gradient(ellipse 40% 30% at 50% 20%,rgba(227,104,184,.06),transparent 70%),
+      linear-gradient(160deg,#0b0f14 0%,#101722 55%,#12142440 100%);
+    display:flex;align-items:flex-end;
+  }
+  .hero-veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(11,15,20,.25) 0%,rgba(11,15,20,0) 30%,rgba(11,15,20,0) 55%,rgba(11,15,20,.92) 92%,var(--bg) 100%);
+  }
+  .hero-copy{
+    position:relative;z-index:5;width:100%;
+    padding:0 22px;text-align:center;margin-bottom:9vh;
+  }
+  .hero-series{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-dim);margin-bottom:14px;
+  }
+  .hero-title{
+    font-size:clamp(34px,6.4vw,72px);
+    font-weight:700;letter-spacing:-.015em;line-height:1.05;
+    margin-bottom:16px;
+  }
+  .hero-promise{
+    font-size:clamp(15px,2vw,19px);color:var(--ink-dim);
+    max-width:700px;margin:0 auto 8px;
+  }
+  .hero-promise b{color:var(--ink);font-weight:600}
+  .hero-thesis{
+    font-size:clamp(13px,1.6vw,15px);color:var(--ink-faint);
+    max-width:620px;margin:0 auto;
+  }
+  .scroll-cue{
+    position:absolute;bottom:2.6vh;left:50%;transform:translateX(-50%);
+    z-index:5;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--ink-faint);animation:cue 2.6s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{opacity:.35}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+  /* ---------- the scrolly stage ---------- */
+  #scrolly{
+    position:relative;display:grid;
+    grid-template-columns:minmax(0,1.2fr) minmax(320px,440px);
+    max-width:1440px;margin:0 auto;
+  }
+  #graphic{
+    position:sticky;top:0;height:100vh;overflow:hidden;
+    background:linear-gradient(165deg,#0b0f14 0%,#0e141d 60%,#12142440 100%);
+  }
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .stage-veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to right,rgba(11,15,20,0) 82%,rgba(11,15,20,.55) 100%);
+  }
+  .stage-fallback{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    flex-direction:column;gap:10px;text-align:center;
+    color:var(--ink-faint);font-size:13px;letter-spacing:.06em;padding:0 30px;
+    background:
+      radial-gradient(ellipse 50% 38% at 24% 40%,rgba(70,199,138,.08),transparent 70%),
+      radial-gradient(ellipse 50% 38% at 50% 72%,rgba(242,178,74,.07),transparent 70%),
+      radial-gradient(ellipse 50% 38% at 78% 40%,rgba(57,208,200,.07),transparent 70%),
+      linear-gradient(165deg,#0b0f14,#10161e);
+  }
+  .stage-fallback.show{display:flex}
+  .stage-fallback .fb-scene{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);
+  }
+
+  /* labels overlay — positioned by view-projection each frame */
+  #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .lbl{
+    position:absolute;transform:translate(-50%,-130%);
+    display:none;align-items:center;gap:7px;white-space:nowrap;
+    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink);background:rgba(13,18,25,.80);
+    border:1px solid var(--line);border-radius:99px;padding:4px 11px;
+    opacity:0;transition:opacity .5s ease;
+  }
+  .lbl.on{display:inline-flex;opacity:1}
+  .lbl .dot{width:7px;height:7px;border-radius:50%;flex:none}
+  .lbl .l2{
+    color:var(--ink-dim);text-transform:none;letter-spacing:.02em;
+    font-weight:400;margin-left:1px;
+  }
+
+  /* HUD — the persistent three-way tracker */
+  #hud{
+    position:absolute;left:18px;top:58px;z-index:6;width:min(320px,76vw);
+    background:rgba(13,18,25,.82);border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px 11px;backdrop-filter:blur(4px);
+  }
+  .hud-title{
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-dim);font-weight:700;margin-bottom:8px;
+  }
+  .hud-road{
+    display:flex;align-items:center;gap:8px;
+    padding:7px 6px;border-top:1px solid var(--line);
+    border-radius:6px;transition:background-color .4s ease,opacity .4s ease;
+  }
+  .hud-road:first-of-type{border-top:none}
+  .hud-road .dot{width:8px;height:8px;border-radius:50%;flex:none;align-self:center}
+  .hud-road .rd-left{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+  .hud-road b{color:var(--ink);font-weight:700;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+  .hud-road .sys{
+    font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .hud-road .status{
+    flex:none;font-size:10.5px;color:var(--ink-dim);
+    text-align:right;line-height:1.3;max-width:112px;
+  }
+  .hud-road.on{background:rgba(36,49,65,.55)}
+  .hud-road.on .status{color:var(--ink)}
+  .hud-road.dim{opacity:.42}
+  .hud-stage{
+    border-top:1px solid var(--line);padding-top:9px;margin-top:6px;
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;color:var(--ink-dim);letter-spacing:.04em;
+  }
+  .hud-stage .cat-chip{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+    border:1px solid;border-radius:99px;padding:2px 8px;
+  }
+  .hud-stage .cat-chip .dot{width:6px;height:6px;border-radius:50%}
+
+  /* ---------- steps column ---------- */
+  #steps{padding:26vh 22px 34vh;position:relative;z-index:4}
+  .step{min-height:84vh;display:flex;align-items:center;padding:6vh 0}
+  .step-card{
+    width:100%;background:var(--panel);border:1px solid var(--line);
+    border-left:3px solid var(--line);
+    border-radius:12px;padding:22px 24px 18px;
+    transition:border-color .3s ease,box-shadow .3s ease,opacity .3s ease;
+    opacity:.55;
+  }
+  .step.active .step-card{opacity:1;box-shadow:0 8px 34px rgba(0,0,0,.35)}
+  .step-kicker{
+    display:flex;align-items:center;gap:10px;margin-bottom:10px;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .step-kicker .cat-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:9.5px;letter-spacing:.1em;font-weight:700;
+    border:1px solid;border-radius:99px;padding:2px 9px;
+  }
+  .step-kicker .cat-chip .dot{width:6px;height:6px;border-radius:50%}
+  .step-kicker .num{margin-left:auto}
+  .step-card h3{
+    font-size:19px;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em;margin-bottom:10px;line-height:1.3;
+  }
+  .step-card p{color:var(--ink-dim);font-size:14.5px;margin-bottom:10px}
+  .step-card p strong{color:var(--ink)}
+  .step-card p:last-of-type{margin-bottom:0}
+
+  /* "§ The mechanism" — per-step expandable detail */
+  .step-card details{
+    margin-top:14px;border-top:1px solid var(--line);padding-top:10px;
+  }
+  .step-card summary{
+    cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;user-select:none;
+  }
+  .step-card summary::-webkit-details-marker{display:none}
+  .step-card summary .sig{font-size:13px;font-weight:400}
+  .step-card summary::after{content:"+";font-size:13px;color:var(--ink-faint)}
+  .step-card details[open] summary::after{content:"−"}
+  .rec-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .rec-grid h5{
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:3px;font-weight:700;
+  }
+  .rec-grid p{font-size:13px;color:var(--ink-dim);margin:0;line-height:1.55}
+  .rec-cat{
+    margin-top:12px;font-size:12px;color:var(--ink-faint);line-height:1.5;
+    border-top:1px dashed var(--line);padding-top:10px;
+  }
+  .rec-cat b{font-weight:700}
+
+  /* ---------- outro sections ---------- */
+  main{position:relative;z-index:2;background:var(--bg)}
+  section.outro-sec{max-width:960px;margin:0 auto;padding:72px 22px}
+  .sec-label{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px;font-weight:600;
+  }
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em;margin-bottom:18px;line-height:1.2}
+  .lede{font-size:clamp(15px,1.9vw,18px);color:var(--ink-dim);max-width:760px;margin-bottom:18px}
+  section.outro-sec p{color:var(--ink-dim);max-width:760px;margin-bottom:14px;font-size:15px}
+  section.outro-sec p strong{color:var(--ink)}
+
+  /* the three-mechanism comparison */
+  .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+  .sys{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:24px 24px 20px;position:relative;overflow:hidden;
+  }
+  .sys .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .sys .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:700;margin-bottom:12px;
+  }
+  .sys .tag .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .sys h3{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:4px}
+  .sys .zh-sub{font-size:13px;color:var(--ink-dim);margin-bottom:12px;font-weight:600}
+  .sys ul{list-style:none;margin-bottom:14px}
+  .sys li{
+    padding:8px 0 8px 22px;position:relative;
+    color:var(--ink-dim);font-size:14px;line-height:1.55;
+    border-top:1px solid var(--line);
+  }
+  .sys li:first-child{border-top:none}
+  .sys li::before{
+    content:"";position:absolute;left:2px;top:15px;
+    width:7px;height:7px;border-radius:50%;
+    background:var(--sys-col);
+  }
+  .sys .tag{color:var(--sys-col)}
+  .sys li strong{color:var(--ink)}
+  .sys .who{
+    margin-top:4px;border-top:1px solid var(--line);padding-top:14px;
+    font-size:13px;color:var(--ink-faint);line-height:1.55;
+  }
+  .sys .who b{color:var(--ink);font-weight:600}
+
+  /* the stated throughline */
+  .statement{
+    border-left:3px solid var(--c-undetected);
+    padding:6px 0 6px 22px;margin-top:10px;max-width:760px;
+  }
+  .statement p{font-size:17px;color:var(--ink)}
+
+  /* ---------- confidence statement ---------- */
+  .conf-box{
+    border:1px solid rgba(70,199,138,.45);
+    border-left:4px solid var(--c-confirmed);
+    background:linear-gradient(135deg,rgba(70,199,138,.07),rgba(70,199,138,.015));
+    border-radius:10px;padding:26px 28px;margin-top:6px;
+  }
+  .conf-box h3{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--c-confirmed);margin-bottom:14px;font-weight:700;
+  }
+  .conf-box .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 26px}
+  .conf-box h4{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);margin:10px 0 6px;font-weight:700;
+  }
+  .conf-box ul{list-style:none}
+  .conf-box li{
+    padding:7px 0 7px 24px;position:relative;
+    color:var(--ink-dim);font-size:14px;line-height:1.55;
+  }
+  .conf-box .can li::before{
+    content:"✓";position:absolute;left:2px;top:7px;
+    color:var(--c-confirmed);font-weight:700;font-size:13px;
+  }
+  .conf-box .cannot li::before{
+    content:"✕";position:absolute;left:2px;top:7px;
+    color:var(--c-misdiagnosed);font-weight:700;font-size:13px;
+  }
+  .conf-box .fine{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+
+  /* ---------- prev / next pager ---------- */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    max-width:960px;margin:0 auto;padding:0 22px 12px;
+  }
+  .pager a{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .pager a:hover{border-color:#3a4d63;text-decoration:none;transform:translateY(-2px)}
+  .pager .dir{
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:6px;
+  }
+  .pager .dest{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .pager .next{text-align:right}
+  @media (max-width:560px){.pager{grid-template-columns:1fr}}
+  .hub-link{
+    max-width:960px;margin:0 auto;padding:0 22px 40px;text-align:center;
+    font-size:12.5px;letter-spacing:.05em;color:var(--ink-faint);
+  }
+
+  footer.page-end{
+    max-width:960px;margin:0 auto;padding:20px 22px 90px;
+    font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);
+  }
+
+  /* ---------- responsive: stack the scrolly ---------- */
+  @media (max-width:900px){
+    #scrolly{grid-template-columns:1fr}
+    #graphic{height:52vh;min-height:380px}
+    .stage-veil{background:linear-gradient(to bottom,rgba(11,15,20,0) 70%,rgba(11,15,20,.7) 100%)}
+    #hud{left:12px;top:52px;width:min(280px,74vw);padding:10px 12px 8px}
+    .hud-road{padding:5px 5px}
+    #steps{padding:8vh 16px 20vh}
+    .step{min-height:76vh}
+  }
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+<div class="kicker">
+  <span><b>Kaswari AgTech</b> · AegisBlight · Three Ways of Watching</span>
+  <span>Piece 4 of 9 · <a href="index.html">hub</a></span>
+</div>
+<div class="footer-mark">© Kaswari AgTech</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="hero">
+  <div class="hero-veil"></div>
+  <div class="hero-copy">
+    <div class="hero-series">Kaswari AgTech Confidence Report · AegisBlight™ · Piece 4 · The fork</div>
+    <h1 class="hero-title">Three Ways of Watching</h1>
+    <p class="hero-promise"><b>One question — is there an outbreak?</b> Ask it of three surveillance systems that were never built to answer it the same way, and watch three different kinds of answer come back.</p>
+    <p class="hero-thesis">A cooperative field survey in the United States. A national multi-disease zonal certification in China — <span class="zh">无规定动物疫病区</span>. A global aggregator standing on whatever its members choose to report. Same word — <em>outbreak</em>. Three different machines for seeing one.</p>
+  </div>
+  <div class="scroll-cue">Scroll to ask the question</div>
+</div>
+
+<main>
+
+<!-- ================= SCROLLY: STICKY STAGE + STEPS ================= -->
+<div id="scrolly">
+  <div id="graphic">
+    <canvas id="gl"></canvas>
+    <div class="stage-fallback" id="fallback">
+      <span>The 3D fork could not load in this browser.</span>
+      <span class="fb-scene" id="fbScene">Scene · a farm, a question, no system watching yet</span>
+      <span>All three systems and every claim still work — keep scrolling.</span>
+    </div>
+    <div id="labels"></div>
+    <div class="stage-veil"></div>
+    <div id="hud">
+      <div class="hud-title">One question · three ways of watching</div>
+      <div id="roads"><!-- system rows generated from SYSTEMS below --></div>
+      <div class="hud-stage">
+        <span class="cat-chip" id="stageChip"><span class="dot"></span><span id="stageCat">Undetected</span></span>
+        <span id="stageName">A farm, a question</span>
+      </div>
+    </div>
+  </div>
+  <div id="steps">
+    <noscript>
+      <p style="padding:24px;color:#9db0c2;font-size:14px">This journey is interactive and needs JavaScript. All three systems are restated in plain text further down the page.</p>
+    </noscript>
+    <!-- step cards are generated from the STAGES array below -->
+  </div>
+</div>
+
+<!-- ================= THE THREE ANSWERS, RESTATED ================= -->
+<section class="outro-sec" id="answers">
+  <div class="sec-label">The three mechanisms, restated</div>
+  <h2>One question, three machines for answering it</h2>
+  <p class="lede">Everything the journey showed, side by side in plain text. The question never changes — <strong>is there an outbreak?</strong> What changes is the surveillance system the question is asked of, and each one was built to answer a subtly different question in its place.</p>
+  <div class="compare">
+    <div class="sys" style="--sys-col:var(--c-confirmed)">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="tag"><span class="dot" style="background:var(--c-confirmed)"></span>USA · CAPS · Grade A</div>
+      <h3>Go and look</h3>
+      <div class="zh-sub">Cooperative field survey · plant pests</div>
+      <ul>
+        <li>The <strong>Cooperative Agricultural Pest Survey</strong> — APHIS with state departments, universities and industry as cooperators. Structured field surveys, traps and lures, diagnostic protocols.</li>
+        <li>It watches for exotic <strong>plant</strong> pests, diseases and weeds — the spotted lanternfly, the Asian longhorned beetle, and their kind. A crop-biosecurity system, not a livestock one.</li>
+        <li>Its characteristic output is a <strong>lab-confirmed detection</strong>: a physical specimen, a diagnostic protocol, a verified record. The most literally <em>measured</em> of the three.</li>
+      </ul>
+      <div class="who"><b>What "outbreak?" means here:</b> did a trained surveyor, working a survey plan, physically find and confirm the pest? Absence of a find is not proof of absence — but a find is real.</div>
+    </div>
+    <div class="sys" style="--sys-col:var(--c-suspected)">
+      <div class="bar" style="background:var(--c-suspected)"></div>
+      <div class="tag"><span class="dot" style="background:var(--c-suspected)"></span>China · Grade A · <span class="zh">无规定动物疫病区</span></div>
+      <h3>Certify a zone</h3>
+      <div class="zh-sub"><span class="zh">无规定动物疫病区</span> · Animal Disease-Free Zone · five diseases</div>
+      <ul>
+        <li>A national <strong>zonal certification system</strong> — the 2007 assessment measures, superseded by <span class="zh">农业农村部</span> (MARA) Order No. 2 of 2017, with an ASF-free-zone standard added in 2020.</li>
+        <li>It certifies whole <strong>zones</strong> free of <em>designated</em> diseases: African Swine Fever <span class="zh">非洲猪瘟</span>, HPAI <span class="zh">高致病性禽流感</span>, Foot-and-Mouth <span class="zh">口蹄疫</span>, Classical Swine Fever <span class="zh">猪瘟</span>, Newcastle <span class="zh">新城疫</span>.</li>
+        <li>Grade A, like CAPS — but reached differently. A certified zone is an <strong>inference over an area</strong>, held up by surveillance and control, not a per-animal find. Same grade; a different epistemic shape.</li>
+      </ul>
+      <div class="who"><b>What "outbreak?" means here:</b> has anything breached the certified-free status of this zone? An animal-biosecurity system spanning five diseases — a genuinely different domain from the US source.</div>
+    </div>
+    <div class="sys" style="--sys-col:var(--c-aggregated)">
+      <div class="bar" style="background:var(--c-aggregated)"></div>
+      <div class="tag"><span class="dot" style="background:var(--c-aggregated)"></span>Everyone else · EMPRES-i · Grade C</div>
+      <h3>Aggregate the reports</h3>
+      <div class="zh-sub">FAO EMPRES-i · global feed · 11 territories</div>
+      <ul>
+        <li>FAO's <strong>EMPRES Global Animal Disease Information System</strong> — hundreds of thousands of records across ~190 countries, built from field tools, media monitoring and FAO veterinary verification.</li>
+        <li>It runs no field survey of its own. Its answer is <strong>only as good as what members report</strong> — and as of 2019, only <strong>48.4%</strong> of required WAHIS reports had been submitted.</li>
+        <li>Its characteristic output is an <strong>aggregated record</strong>: consolidated from uneven national reporting, verified but not independently field-surveyed for every event. Grade C — the global floor, eleven Kaswari territories.</li>
+      </ul>
+      <div class="who"><b>What "outbreak?" means here:</b> has someone, somewhere, reported one into a channel FAO watches? FAO itself notes that "a lack of timely outbreak reporting… continues to delay effective management response."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE THROUGHLINE ================= -->
+<section class="outro-sec" id="thesis">
+  <div class="sec-label">The throughline</div>
+  <h2>Three ways of watching, one thing none of them measures</h2>
+  <p>Strip the three systems back to the move each one makes. CAPS <strong>goes and looks</strong> — a surveyor, a trap, a lab, a confirmed find. China <strong>certifies a zone</strong> — a whole area declared free of five designated diseases, an inference maintained by surveillance and control. EMPRES-i <strong>aggregates reports</strong> — it consolidates what members send, and cannot see what they never send. Three machines, three different definitions of the word "outbreak," all sold under one promise: <em>pest &amp; disease biosecurity watch</em>.</p>
+  <p>And notice what the layer's own name quietly assumes. <strong>"Blight" is a plant word</strong> — the Irish potato blight is the association most people reach for. Yet two of these three machines watch <em>animals</em>: China's zonal system covers five livestock and poultry diseases, and EMPRES-i is an animal-disease feed. Only CAPS, the plant survey, matches the name. Grade A in the United States and Grade A in China are both Grade A — and they are not watching the same kingdom of life.</p>
+  <div class="statement">
+    <p><strong>The same word — outbreak — is answered by three systems that define it differently, in two different biological domains. What none of the three can show you is the outbreak that entered no system at all</strong> — the undetected case that is this layer's namesake.</p>
+  </div>
+  <p style="margin-top:18px">Each system also has its own way of being <span style="color:var(--c-misdiagnosed)">wrong</span> — a false find, a lapsed certification, a mis-keyed report. But the category the whole report is named for is the one <em>outside</em> all three: <span style="color:var(--c-undetected)">undetected</span>. A Confidence Grade of A or C describes which machine saw the outbreak. It cannot describe the outbreak no machine saw. That gap is where the next three pieces live.</p>
+</section>
+
+<!-- ================= CONFIDENCE STATEMENT ================= -->
+<section class="outro-sec" id="confidence">
+  <div class="sec-label">Confidence Statement</div>
+  <h2>What this piece can and cannot carry</h2>
+  <p class="lede">The standing discipline of this collection: every piece closes by disclosing, in plain language, what its material supports.</p>
+  <div class="conf-box">
+    <h3>Confidence Statement · Three Ways of Watching</h3>
+    <div class="cols">
+      <div>
+        <h4>This piece supports</h4>
+        <ul class="can">
+          <li>The <strong style="color:var(--ink)">structural comparison</strong>: CAPS as a cooperative field survey for plant pests, China's <span class="zh">无规定动物疫病区</span> as a national multi-disease zonal certification system, and FAO EMPRES-i as a global aggregator of uneven member reporting — three genuinely different mechanisms answering one question.</li>
+          <li>The China source as a <strong style="color:var(--ink)">five-disease</strong> zonal system (ASF, HPAI, FMD, classical swine fever, Newcastle) — traced to the 2007 assessment measures, MARA Order No. 2 of 2017, and the 2020 ASF-free-zone standard — not the ASF-only system earlier drafts described.</li>
+          <li>The <strong style="color:var(--ink)">48.4%</strong> WAHIS submission figure (as of 2019) and FAO's own stated caveat on delayed reporting, as the honest reasons the C grade is a C.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>It does not support</h4>
+        <ul class="cannot">
+          <li>Reading Grade A as <strong style="color:var(--ink)">"the same thing"</strong> in the USA and China. Both are Grade A; one is a plant-pest field survey and the other an animal-disease zonal certification — different domains, different epistemic shapes.</li>
+          <li>Treating China's system as <strong style="color:var(--ink)">low-confidence</strong> because it appears here in the inference/certification colour. The confidence grade is A; the amber marks the <em>mechanism</em> — an inference over a zone — not a weak record.</li>
+          <li>Any claim about a <strong style="color:var(--ink)">specific real outbreak's</strong> handling in any of the three systems. The comparison is of system design, not of cases.</li>
+          <li>The exact internal data feed behind the catalogue's "AnimalDiseaseZone" label, which the catalogue does not cite. The mapping to <span class="zh">无规定动物疫病区</span> is the closest verified real-world match, held at medium-high confidence.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">All figures trace to published sources — CAPS/APHIS and FAO EMPRES-i programme documentation; the 2007/2017/2020 Chinese primary instruments; Laine et al. 2022 (WAHIS completeness) and Lin et al. 2023 (notification delays). Worked framings are illustrative of structure, not operational internals. Full citations in Piece 9, "Watch List".</p>
+  </div>
+  <p style="margin-top:22px">Two of the three machines answered by watching animals across whole zones and whole feeds — which means the moment an outbreak <em>isn't</em> reported, the machine goes quiet, not red. The next piece goes into that silence: how long it takes a real outbreak to travel from the ground into a global feed, and who is standing in the gap.</p>
+</section>
+
+</main>
+
+<!-- ================= PREV / NEXT ================= -->
+<nav class="pager">
+  <a href="aegisblight-six-leaf-correction.html">
+    <div class="dir">← Previous · Piece 3</div>
+    <div class="dest">The Six-Leaf Correction</div>
+  </a>
+  <a class="next" href="aegisblight-notification-gap.html">
+    <div class="dir">Next · Piece 5 →</div>
+    <div class="dest">The Notification Gap</div>
+  </a>
+</nav>
+<div class="hub-link">Kaswari AgTech Confidence Report — AegisBlight™ · <a href="index.html">Return to the AegisBlight hub</a></div>
+
+<footer class="page-end">
+  Kaswari AgTech Confidence Report — AegisBlight™ · Piece 4 of 9 · The three-system scenario is a structural comparison of surveillance mechanisms, not an account of any specific outbreak. China's source is characterised as the <span class="zh">无规定动物疫病区</span> zonal certification framework, the closest verified match to the catalogue's terse "AnimalDiseaseZone" label. Sources cited in full in Piece 9, "Watch List".
+</footer>
+
+<!-- ================= FORK ENGINE ================= -->
+<script src="https://code.playcanvas.com/playcanvas-stable.min.js" onerror="window.__noPC=true"></script>
+<script>
+(function(){
+  "use strict";
+
+  // ---------- palette (the five-category ontology, AegisBlight meanings) ----------
+  var PAL = {
+    confirmed:    "#46c78a",
+    aggregated:   "#39d0c8",
+    misdiagnosed: "#ef6a5a",
+    suspected:    "#f2b24a",
+    undetected:   "#e368b8"
+  };
+  var CAT_NAME = {
+    confirmed:    "Confirmed",
+    aggregated:   "Aggregated",
+    misdiagnosed: "Misdiagnosed",
+    suspected:    "Suspected",
+    undetected:   "Undetected"
+  };
+  var CAT_DEF = {
+    confirmed:    "a lab-verified outbreak record exists.",
+    aggregated:   "consolidated into a global feed from uneven national reporting — unchanged in underlying reliability.",
+    misdiagnosed: "a wrong call — a false positive or a false negative.",
+    suspected:    "flagged, pending confirmation — here, the inferential leap of certifying a whole zone.",
+    undetected:   "never entered any system at all — this layer's namesake."
+  };
+
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- the three systems (drives the persistent HUD tracker) ----------
+  var SYSTEMS = [
+    { key:"caps",   name:"CAPS · USA",   sys:"field survey · plant",   col:PAL.confirmed },
+    { key:"cn",     name:"China · 无疫区", sys:"zonal certification · 5", col:PAL.suspected },
+    { key:"empres", name:"EMPRES-i",     sys:"global aggregator · C",  col:PAL.aggregated }
+  ];
+
+  // ============================================================
+  // STAGES — the single data array that drives everything:
+  // cards, camera keyframes, labels, HUD system statuses.
+  // The three-way fork is geometry (three clusters on one shared
+  // stage), not a literal 3-camera viewport split (the engine's
+  // split is natively 2-way). One camera flies between clusters;
+  // the HUD holds all three answers at once.
+  // ============================================================
+  var STAGES = [
+    {
+      id:"question", cat:"undetected", tag:"The common question",
+      title:"A farm, and a question",
+      body:"One farm. A crop block on one side, a livestock pen on the other — this layer promises to watch both. Something is wrong on it: a leaf that shouldn't look like that, an animal that shouldn't be down. Right now that possible outbreak sits in <strong>no system at all</strong>. It hasn't been surveyed, certified, or reported. Hold this scene exactly as it is — <strong>one question, is there an outbreak?</strong> — before any surveillance machine has been pointed at it. It is a deliberately generic composite, not a specific event.",
+      what:"Nothing yet. A possible outbreak exists on the ground; no survey, certificate or feed has recorded it. This is the undetected state — the category the whole layer is named for.",
+      who:"No system. The question is standing in the paddock, waiting for a machine built to answer it — and there are three, each built differently.",
+      hud:{ caps:"—", cn:"—", empres:"—", on:"none" },
+      kf:{ pos:[0,5.5,21], look:[0,0.9,10] },
+      labels:[
+        { p:[-1.6,1.5,10.4], t:"Crop block", cat:"undetected" },
+        { p:[2.0,1.4,10.4], t:"Livestock pen", cat:"undetected" },
+        { p:[0.3,2.2,8.6], t:"A possible outbreak — unseen", cat:"undetected" }
+      ]
+    },
+    {
+      id:"fork", cat:"suspected", tag:"Structural fork · three ways",
+      title:"Three ways of watching open",
+      body:"Pull back, and the same question sits at the head of three roads. Down the green road, the <strong>United States</strong> — CAPS, a cooperative field survey that goes and looks for plant pests. Down the amber road, <strong>China</strong> — <span class='zh'>无规定动物疫病区</span>, a national system that certifies whole zones free of five livestock and poultry diseases. Down the teal road, <strong>everyone else</strong> — FAO EMPRES-i, a global feed that aggregates whatever its members report. The tracker on the left holds all three for the rest of the journey; watch what each one writes in its answer column.",
+      what:"The identical question is put to three surveillance systems at once. The question is the controlled variable; the machine that answers it is the experiment.",
+      who:"Still no system has answered — but each road has already decided, in its design, what kind of answer it can give. That is what a surveillance system is.",
+      hud:{ caps:"watching", cn:"监测 · watching", empres:"watching", on:"all" },
+      kf:{ pos:[0,30,42], look:[0,0,-2] },
+      labels:[
+        { p:[-20,3.0,-8], t:"CAPS — go and look", cat:"confirmed" },
+        { p:[0,3.4,-14],  t:"无规定动物疫病区", t2:"Certify a zone", cat:"suspected" },
+        { p:[20,3.0,-8],  t:"EMPRES-i — aggregate reports", cat:"aggregated" }
+      ]
+    },
+    {
+      id:"caps-survey", cat:"suspected", tag:"Road one · USA · CAPS",
+      title:"CAPS: a surveyor is sent to look",
+      body:"The first machine does the most physical thing: it sends someone. The <strong>Cooperative Agricultural Pest Survey</strong> runs structured surveys — APHIS working with state agriculture departments, universities and industry as cooperators — with <strong>traps, lures and diagnostic protocols</strong> aimed at named exotic plant pests. The pest on the board here is a real target: the <strong>spotted lanternfly</strong>, <em>Lycorma delicatula</em>, a quarantine pest CAPS surveys track directly. At this step the find is <em>suspected</em> — a surveyor has flagged something in a trap, but the specimen hasn't been verified yet.",
+      what:"A survey plan puts traps and trained eyes in the field. A suspect specimen is collected — flagged, not yet confirmed. Detection here is an act, not an inference.",
+      who:"The cooperative network — federal, state, university and industry — carries the cost of looking, whether or not anything is found. Absence of a find is not proof of absence.",
+      hud:{ caps:"traps set · surveying", cn:"—", empres:"—", on:"caps" },
+      kf:{ pos:[-20,5.5,3.5], look:[-20,1.7,-8] },
+      labels:[
+        { p:[-22.4,2.4,-6.4], t:"Delta traps &amp; lures", cat:"suspected" },
+        { p:[-17.2,3.4,-8.4], t:"Spotted lanternfly — the quarantine target", cat:"suspected" }
+      ]
+    },
+    {
+      id:"caps-confirm", cat:"confirmed", tag:"Road one · the confirmation",
+      title:"The specimen is confirmed",
+      body:"The suspect specimen goes to a diagnostician, runs a protocol, and comes back <strong>confirmed</strong>. Now there is a lab-verified record: a physical insect, a named identification, a survey point on a map. This is the most literally <em>measured</em> answer of the three — you can hold the evidence in your hand. But note its boundary. CAPS answers <strong>&ldquo;did we find this plant pest, here, by looking?&rdquo;</strong> It does not answer whether a livestock disease is loose, and it cannot confirm what its survey plan never went looking for.",
+      what:"A diagnostic protocol converts a suspect find into a confirmed detection. The record is measured — a specimen, an identification, a location — the strongest evidentiary form in this layer.",
+      who:"The state and its cooperators own the confirmed record. CAPS's answer, entered in the tracker: a plant pest, confirmed by field survey.",
+      hud:{ caps:"confirmed in lab", cn:"—", empres:"—", on:"caps" },
+      kf:{ pos:[-14.5,3.6,-3], look:[-19.5,1.2,-8] },
+      labels:[
+        { p:[-19.6,3.9,-9.6], t:"Lab-confirmed detection", cat:"confirmed" }
+      ]
+    },
+    {
+      id:"china-zone", cat:"suspected", tag:"Road two · China · 无规定动物疫病区",
+      title:"China: a zone is defined and watched",
+      body:"The second machine does not send a surveyor to a single farm. It draws a <strong>zone</strong> and asks a different question of the whole area: is this zone free of the <em>designated</em> diseases? China's <span class='zh'>无规定动物疫病区</span> — Animal Disease-Free Zone system — was established by the 2007 assessment measures, formalised by <span class='zh'>农业农村部</span> (MARA) Order No. 2 of 2017, and extended with an ASF-free-zone standard in 2020. It spans <strong>five</strong> diseases: African Swine Fever <span class='zh'>非洲猪瘟</span>, HPAI <span class='zh'>高致病性禽流感</span>, Foot-and-Mouth <span class='zh'>口蹄疫</span>, Classical Swine Fever <span class='zh'>猪瘟</span>, and Newcastle <span class='zh'>新城疫</span>.",
+      what:"A whole zone is placed under a designated-disease surveillance and control regime. The question shifts from 'is the pest here?' to 'has anything breached this zone's free status?' — an area-scale question.",
+      who:"MARA and provincial authorities, with technical assessment by the national risk-assessment committee, carry the zone. An animal-biosecurity system — a different domain entirely from the US plant survey.",
+      hud:{ caps:"confirmed in lab", cn:"5-disease zone · 五病疫区", empres:"—", on:"cn" },
+      kf:{ pos:[0,5,0], look:[0,1.8,-14] },
+      labels:[
+        { p:[0,3.9,-14],   t:"无规定动物疫病区", t2:"Animal Disease-Free Zone", cat:"suspected" },
+        { p:[0,2.2,-16.6], t:"五种疫病", t2:"Five designated diseases", cat:"suspected" }
+      ]
+    },
+    {
+      id:"china-status", cat:"confirmed", tag:"Road two · the certification",
+      title:"The zone is certified free",
+      body:"When surveillance and control hold, the zone earns its <strong>certificate</strong>: <span class='zh'>无规定动物疫病区</span> status, Grade A in the catalogue. This is real, decades-old regulatory infrastructure — not a thin label. But look closely at what the certificate asserts. It says a <em>whole zone</em> is free of designated diseases, held up by a surveillance programme, four-level reporting, and control measures. That is an <strong>inference over an area</strong> — a calibrated status, not a per-animal measurement. Same grade as CAPS's confirmed find; a genuinely different epistemic shape. That is why this road runs amber even at its strongest.",
+      what:"The zone is certified free of its designated diseases. The record is Grade A — but its form is a maintained inference over an area, backed by a surveillance platform and MARA control, rather than a single confirmed specimen.",
+      who:"MARA certifies; the National Animal Health Surveillance platform and CAHEC supply the data. China's answer, entered in the tracker: zone certified free — a Grade-A inference.",
+      hud:{ caps:"confirmed in lab", cn:"zone certified · 无疫区认证", empres:"—", on:"cn" },
+      kf:{ pos:[5,3.6,-7], look:[0.6,1.2,-14] },
+      labels:[
+        { p:[2.6,2.3,-12.6], t:"无疫区认证", t2:"Certified disease-free", cat:"confirmed" }
+      ]
+    },
+    {
+      id:"empres-report", cat:"aggregated", tag:"Road three · EMPRES-i",
+      title:"EMPRES-i: it waits to be told",
+      body:"The third machine never goes to the field and never draws a zone. FAO's <strong>EMPRES Global Animal Disease Information System</strong> maps hundreds of thousands of animal-disease records across roughly 190 countries — and it does it by <strong>aggregating what others send in</strong>: national reports, field tools, media monitoring, verified by FAO veterinary officers coordinating with WOAH and WHO. For eleven Kaswari territories, this global floor <em>is</em> the source — Grade C. Its great weakness is structural: it can only see an outbreak once someone reports it into a channel FAO is watching.",
+      what:"National reports and monitored signals flow into a single global feed. FAO verifies and consolidates; it does not independently field-survey every event. The record is aggregated — reliable only as far as its inputs are.",
+      who:"FAO consolidates; member countries supply. And the supply is uneven — the reason a global aggregator sits at Grade C rather than Grade A.",
+      hud:{ caps:"confirmed in lab", cn:"zone certified · 无疫区认证", empres:"members report", on:"empres" },
+      kf:{ pos:[20,6,4], look:[20,1.1,-8] },
+      labels:[
+        { p:[20,3.4,-8], t:"FAO EMPRES-i — global feed", cat:"aggregated" }
+      ]
+    },
+    {
+      id:"empres-gaps", cat:"aggregated", tag:"Road three · the gap in the feed",
+      title:"48.4% of the reports arrived",
+      body:"So how complete is the feed? As of 2019, only <strong>48.4%</strong> of required WAHIS reports had actually been submitted — covering under half the world's population, with Africa and Asia posting both the lowest completeness <em>and</em> the highest real case counts. Global median confirmation-to-notification runs about 5 days; notification-to-WOAH about 4 more. FAO says it plainly: <strong>&ldquo;a lack of timely outbreak reporting… continues to delay effective management response.&rdquo;</strong> The aggregator is honest about its own floor. Half the grid here is lit; half stays dark — not because those outbreaks didn't happen, but because no one reported them.",
+      what:"The aggregated feed is roughly half-complete by its own required-reporting measure, and lagged by days even when it works. The dark cells are not verified-clear — they are unreported.",
+      who:"Everyone downstream of the gap. EMPRES-i's answer, entered in the tracker exactly as the sourcing supports it: aggregated, and roughly half-reported.",
+      hud:{ caps:"confirmed in lab", cn:"zone certified · 无疫区认证", empres:"aggregated · 48.4% reported", on:"empres" },
+      kf:{ pos:[14.5,4,-2.5], look:[19.5,0.8,-7] },
+      labels:[
+        { p:[22.6,1.7,-5.2], t:"~48.4% of required reports submitted", cat:"aggregated" }
+      ]
+    },
+    {
+      id:"three-answers", cat:"undetected", tag:"The throughline",
+      title:"Three answers — and the one outside all three",
+      body:"Pull back one last time. Same question, three completed columns. <strong>CAPS</strong>: a plant pest, confirmed by going and looking. <strong>China</strong>: a zone certified free of five animal diseases — Grade A, by inference over an area. <strong>EMPRES-i</strong>: an aggregated feed, roughly half-reported. Three machines, two biological domains, three different meanings of the word <em>outbreak</em>. And underneath all three, glowing where no road reaches, the case that entered <strong>no system at all</strong> — <span style='color:#e368b8'>undetected</span>, the category this whole layer is named for. A Confidence Grade tells you which machine saw the outbreak. It cannot tell you about the one that none of them did.",
+      what:"The comparison completes: one question in, three structurally different answers out — a confirmed find, a certified zone, an aggregated feed — plus the undetected case outside every system.",
+      who:"That is the finding. Not which system is best — which question each one is actually answering, and what all three leave in the dark.",
+      hud:{ caps:"confirmed · plant", cn:"certified · 无疫区", empres:"aggregated · ~48%", on:"all" },
+      kf:{ pos:[0,26,26], look:[0,0.4,-6] },
+      labels:[
+        { p:[-20,3.0,-8], t:"CAPS — confirmed find", cat:"confirmed" },
+        { p:[0,3.4,-14],  t:"无规定动物疫病区", t2:"certified zone", cat:"suspected" },
+        { p:[20,3.0,-8],  t:"EMPRES-i — aggregated", cat:"aggregated" },
+        { p:[0,1.3,8.4],  t:"Undetected — outside all three", cat:"undetected" }
+      ]
+    }
+  ];
+
+  // ---------- small helpers ----------
+  function hexRGBA(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + a + ")";
+  }
+  var CJK = "'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif";
+  var SANS = "'Avenir Next','Segoe UI'," + CJK;
+
+  // ============================================================
+  // BUILD THE STEP CARDS from STAGES
+  // ============================================================
+  var stepsEl = document.getElementById("steps");
+  STAGES.forEach(function(st, i){
+    var col = PAL[st.cat];
+    var sec = document.createElement("section");
+    sec.className = "step";
+    sec.setAttribute("data-i", i);
+    sec.innerHTML =
+      '<div class="step-card">' +
+        '<div class="step-kicker">' +
+          '<span class="cat-chip" style="color:' + col + ';border-color:' + hexRGBA(col,0.5) + '">' +
+            '<span class="dot" style="background:' + col + '"></span>' + CAT_NAME[st.cat] +
+          '</span>' +
+          '<span>' + st.tag + '</span>' +
+          '<span class="num">Step ' + (i+1) + ' of ' + STAGES.length + '</span>' +
+        '</div>' +
+        '<h3>' + st.title + '</h3>' +
+        '<p>' + st.body + '</p>' +
+        '<details>' +
+          '<summary><span class="sig">§</span> The mechanism</summary>' +
+          '<div class="rec-grid">' +
+            '<div><h5>What the system does here</h5><p>' + st.what + '</p></div>' +
+            '<div><h5>Who carries it</h5><p>' + st.who + '</p></div>' +
+          '</div>' +
+          '<div class="rec-cat">Ontology: <b style="color:' + col + '">' +
+            CAT_NAME[st.cat].toLowerCase() + '</b> — ' + CAT_DEF[st.cat] + '</div>' +
+        '</details>' +
+      '</div>';
+    stepsEl.appendChild(sec);
+  });
+  var stepEls = Array.prototype.slice.call(document.querySelectorAll(".step"));
+
+  // ============================================================
+  // HUD SYSTEM TRACKER + ACTIVE-STEP STATE (independent of the 3D
+  // engine, so the journey's content survives if rendering fails)
+  // ============================================================
+  var roadsRoot = document.getElementById("roads");
+  var roadEls = {};
+  SYSTEMS.forEach(function(r){
+    var d = document.createElement("div");
+    d.className = "hud-road";
+    d.innerHTML =
+      '<span class="dot" style="background:' + r.col + '"></span>' +
+      '<span class="rd-left"><b>' + r.name + '</b>' +
+      '<span class="sys">' + r.sys + '</span></span>' +
+      '<span class="status">—</span>';
+    roadsRoot.appendChild(d);
+    roadEls[r.key] = d;
+  });
+
+  var stageChip = document.getElementById("stageChip");
+  var stageCat  = document.getElementById("stageCat");
+  var stageName = document.getElementById("stageName");
+  var fbScene   = document.getElementById("fbScene");
+
+  var activeIdx = 0;
+  var camTargetIdx = 0; // read by the 3D loop
+
+  function setActive(i){
+    if (i === activeIdx && stepEls[i].classList.contains("active")) return;
+    activeIdx = i;
+    camTargetIdx = i;
+    var st = STAGES[i];
+    var col = PAL[st.cat];
+
+    // card highlight
+    stepEls.forEach(function(el, j){
+      el.classList.toggle("active", j === i);
+      el.querySelector(".step-card").style.borderLeftColor =
+        (j === i) ? PAL[STAGES[j].cat] : "var(--line)";
+    });
+
+    // system tracker: statuses accumulate; active system highlighted
+    SYSTEMS.forEach(function(r){
+      var el = roadEls[r.key];
+      el.querySelector(".status").textContent = st.hud[r.key];
+      var on  = (st.hud.on === r.key || st.hud.on === "all");
+      var dim = (st.hud.on !== "none" && st.hud.on !== "all" && st.hud.on !== r.key);
+      el.classList.toggle("on", on);
+      el.classList.toggle("dim", dim);
+    });
+
+    // stage line
+    stageChip.style.color = col;
+    stageChip.style.borderColor = hexRGBA(col, 0.5);
+    stageChip.querySelector(".dot").style.background = col;
+    stageCat.textContent = CAT_NAME[st.cat];
+    stageName.textContent = st.title;
+    if (fbScene) fbScene.textContent = "Scene · " + st.title.toLowerCase();
+
+    // labels: show only the active stage's
+    allLabelEls.forEach(function(l){ l.el.classList.toggle("on", l.stage === i); });
+  }
+
+  // labels DOM (positions updated by the 3D loop; hidden entirely in fallback)
+  var labelsRoot = document.getElementById("labels");
+  var allLabelEls = [];
+  STAGES.forEach(function(st, i){
+    (st.labels || []).forEach(function(L){
+      var d = document.createElement("div");
+      d.className = "lbl";
+      var inner = '<span class="dot" style="background:' + PAL[L.cat || st.cat] + '"></span>' +
+                  '<span class="zh">' + L.t + '</span>';
+      if (L.t2) inner += '<span class="l2">' + L.t2 + '</span>';
+      d.innerHTML = inner;
+      labelsRoot.appendChild(d);
+      allLabelEls.push({ el:d, stage:i, p:L.p });
+    });
+  });
+
+  // IntersectionObserver drives the whole journey
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          setActive(parseInt(en.target.getAttribute("data-i"), 10));
+        }
+      });
+    }, { rootMargin:"-45% 0px -45%", threshold:0 });
+    stepEls.forEach(function(el){ io.observe(el); });
+  } else {
+    var onScrollFallback = function(){
+      var mid = window.innerHeight / 2, best = 0, bestD = Infinity;
+      stepEls.forEach(function(el, j){
+        var r = el.getBoundingClientRect();
+        var d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bestD){ bestD = d; best = j; }
+      });
+      setActive(best);
+    };
+    window.addEventListener("scroll", onScrollFallback, { passive:true });
+    onScrollFallback();
+  }
+  setActive(0);
+
+  // ---------- scroll progress bar ----------
+  var barEl = document.getElementById("bar");
+  var barTick = false;
+  window.addEventListener("scroll", function(){
+    if (barTick) return;
+    barTick = true;
+    requestAnimationFrame(function(){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      barEl.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+      barTick = false;
+    });
+  }, { passive:true });
+
+  // ============================================================
+  // THE INLINED FABLE PEST ASSET — spotted lanternfly
+  // (Lycorma delicatula). Drawn into a canvas texture and stood
+  // on a specimen board in the CAPS cluster, per the build brief.
+  // ============================================================
+  function drawSpottedLanternfly(ctx, w, h) {
+    var s = 0x7c3fa1 >>> 0;
+    function rnd() { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }
+    function rr(a, b) { return a + (b - a) * rnd(); }
+    var bg = ctx.createRadialGradient(w * 0.5, h * 0.42, w * 0.05, w * 0.5, h * 0.5, w * 0.78);
+    bg.addColorStop(0, "#181713"); bg.addColorStop(0.55, "#0f0e0c"); bg.addColorStop(1, "#070706");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.filter = "blur(" + (w * 0.006) + "px)";
+    ctx.strokeStyle = "rgba(90,80,66,0.06)"; ctx.lineWidth = 3;
+    for (var bk = 0; bk < 40; bk++) { var bx = rr(0, w); ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx + rr(-40, 40), h); ctx.stroke(); }
+    ctx.restore();
+    function drawWing(ax, ay, angDeg, len, baseW, tipW, kind) {
+      ctx.save(); ctx.translate(ax, ay); ctx.rotate(angDeg * Math.PI / 180);
+      var path = new Path2D();
+      path.moveTo(0, -baseW * 0.5);
+      path.bezierCurveTo(len * 0.35, -baseW * 0.62, len * 0.75, -tipW * 0.75, len, -tipW * 0.35);
+      path.bezierCurveTo(len * 1.03, -tipW * 0.05, len * 1.03, tipW * 0.05, len, tipW * 0.35);
+      path.bezierCurveTo(len * 0.75, tipW * 0.85, len * 0.35, baseW * 0.66, 0, baseW * 0.5);
+      path.closePath();
+      ctx.save(); ctx.filter = "blur(8px)"; ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.translate(6, 8); ctx.fill(path); ctx.restore();
+      ctx.save(); ctx.clip(path);
+      if (kind === "fore") {
+        var fg = ctx.createLinearGradient(0, 0, len, 0);
+        fg.addColorStop(0, "#c9c1a8"); fg.addColorStop(0.6, "#a89f86"); fg.addColorStop(0.62, "#8f8770"); fg.addColorStop(1, "#6f6a58");
+        ctx.fillStyle = fg; ctx.fillRect(-20, -baseW, len + 40, baseW * 2);
+        var sg = ctx.createLinearGradient(0, -baseW * 0.5, 0, baseW * 0.5);
+        sg.addColorStop(0, "rgba(255,255,240,0.16)"); sg.addColorStop(0.5, "rgba(0,0,0,0)"); sg.addColorStop(1, "rgba(0,0,0,0.22)");
+        ctx.fillStyle = sg; ctx.fillRect(-20, -baseW, len + 40, baseW * 2);
+        for (var sp = 0; sp < 20; sp++) {
+          var t = Math.pow(rnd(), 0.85); var sx = t * len * 0.6 + 6;
+          var maxw = baseW * 0.5 * (1 - t * 0.5) * 0.86; var sy = rr(-maxw, maxw); var sr = rr(len * 0.012, len * 0.032);
+          var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+          g.addColorStop(0, "rgba(20,18,16,0.95)"); g.addColorStop(0.7, "rgba(22,20,17,0.9)"); g.addColorStop(1, "rgba(30,26,22,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(sx, sy, sr, sr * rr(0.8, 1.1), rr(0, 3.14), 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = "rgba(28,24,20,0.85)"; ctx.lineWidth = Math.max(1.2, len * 0.006);
+        var x0 = len * 0.63;
+        for (var gx = x0; gx < len + 10; gx += len * 0.055) { ctx.beginPath(); ctx.moveTo(gx, -tipW * 0.85); ctx.lineTo(gx + rr(-4, 4), tipW * 0.85); ctx.stroke(); }
+        for (var gy = -tipW * 0.7; gy <= tipW * 0.7; gy += tipW * 0.32) {
+          ctx.beginPath(); ctx.moveTo(x0, gy);
+          for (var xx = x0; xx <= len + 8; xx += len * 0.02) { ctx.lineTo(xx, gy + Math.sin(xx * 0.12) * 3 + rr(-1.5, 1.5)); }
+          ctx.stroke();
+        }
+      } else {
+        var rlen = len;
+        var rg = ctx.createLinearGradient(0, 0, rlen * 0.5, 0);
+        rg.addColorStop(0, "#e2412a"); rg.addColorStop(1, "#c31d13");
+        ctx.fillStyle = rg; ctx.fillRect(-20, -baseW, rlen * 0.5 + 20, baseW * 2);
+        for (var hs = 0; hs < 8; hs++) {
+          var hx2 = rr(rlen * 0.05, rlen * 0.4); var hmw = baseW * 0.5 * (1 - hx2 / rlen) * 0.9; var hy = rr(-hmw, hmw); var hr = rr(rlen * 0.02, rlen * 0.045);
+          var hg = ctx.createRadialGradient(hx2, hy, 0, hx2, hy, hr);
+          hg.addColorStop(0, "rgba(18,12,12,0.96)"); hg.addColorStop(0.75, "rgba(18,12,12,0.9)"); hg.addColorStop(1, "rgba(18,12,12,0)");
+          ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(hx2, hy, hr, hr * rr(0.85, 1.1), 0, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = "#161010"; ctx.fillRect(rlen * 0.46, -baseW, rlen * 0.03, baseW * 2);
+        var wgd = ctx.createLinearGradient(rlen * 0.49, 0, rlen * 0.63, 0);
+        wgd.addColorStop(0, "#f3efe6"); wgd.addColorStop(1, "#d9d3c4");
+        ctx.fillStyle = wgd; ctx.fillRect(rlen * 0.49, -baseW, rlen * 0.15, baseW * 2);
+        var bgd = ctx.createLinearGradient(rlen * 0.63, 0, rlen, 0);
+        bgd.addColorStop(0, "#20181a"); bgd.addColorStop(1, "#0e0a0b");
+        ctx.fillStyle = bgd; ctx.fillRect(rlen * 0.63, -baseW, rlen * 0.5, baseW * 2);
+        ctx.strokeStyle = "rgba(150,150,150,0.22)"; ctx.lineWidth = 1.2;
+        for (var vn = 0; vn < 6; vn++) { var vy = -baseW * 0.5 + vn * baseW / 5; ctx.beginPath(); ctx.moveTo(rlen * 0.64, vy * 0.7); ctx.lineTo(rlen, vy); ctx.stroke(); }
+        var hsg = ctx.createLinearGradient(0, -baseW * 0.5, 0, baseW * 0.5);
+        hsg.addColorStop(0, "rgba(255,255,255,0.12)"); hsg.addColorStop(0.5, "rgba(0,0,0,0)"); hsg.addColorStop(1, "rgba(0,0,0,0.25)");
+        ctx.fillStyle = hsg; ctx.fillRect(-20, -baseW, rlen + 40, baseW * 2);
+      }
+      var sheen = ctx.createRadialGradient(len * 0.32, -baseW * 0.34, 4, len * 0.42, -baseW * 0.1, len * 0.9);
+      sheen.addColorStop(0, "rgba(255,252,240,0.20)"); sheen.addColorStop(0.45, "rgba(255,252,240,0.06)"); sheen.addColorStop(1, "rgba(255,252,240,0)");
+      ctx.fillStyle = sheen; ctx.fillRect(-20, -baseW, len + 40, baseW * 2);
+      var ao = ctx.createLinearGradient(0, 0, len * 0.4, 0);
+      ao.addColorStop(0, "rgba(0,0,0,0.28)"); ao.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = ao; ctx.fillRect(-20, -baseW, len * 0.4 + 20, baseW * 2);
+      ctx.restore();
+      ctx.lineWidth = 1.4; ctx.strokeStyle = (kind === "fore") ? "rgba(70,64,52,0.6)" : "rgba(40,20,20,0.6)"; ctx.stroke(path);
+      ctx.restore();
+    }
+    ctx.save(); ctx.translate(w * 0.5, h * 0.5);
+    var SC = Math.min(w, h) / 1024 * 1.0; ctx.scale(SC, SC);
+    drawWing(-8, 30, 150, 300, 150, 74, "hind");
+    drawWing(8, 30, 30, 300, 150, 74, "hind");
+    drawWing(-10, -20, 212, 350, 150, 66, "fore");
+    drawWing(10, -20, -32, 350, 150, 66, "fore");
+    function slfLeg(hipX, hipY, a1, a2, a3, femur, tibia, tarsus, wdt) {
+      var kx = hipX + Math.cos(a1) * femur, ky = hipY + Math.sin(a1) * femur;
+      var axx = kx + Math.cos(a2) * tibia, ayy = ky + Math.sin(a2) * tibia;
+      var tx = axx + Math.cos(a3) * tarsus, ty = ayy + Math.sin(a3) * tarsus;
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.strokeStyle = "rgba(18,14,14,0.96)"; ctx.lineWidth = wdt;
+      ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kx, ky); ctx.stroke();
+      ctx.lineWidth = wdt * 0.8; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(axx, ayy); ctx.stroke();
+      ctx.lineWidth = wdt * 0.5; ctx.beginPath(); ctx.moveTo(axx, ayy); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.strokeStyle = "rgba(120,110,100,0.5)"; ctx.lineWidth = wdt * 0.22;
+      ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(kx, ky); ctx.lineTo(axx, ayy); ctx.stroke();
+      ctx.fillStyle = "rgba(28,22,20,0.95)";
+      ctx.beginPath(); ctx.arc(kx, ky, wdt * 0.4, 0, 6.3); ctx.fill();
+      ctx.beginPath(); ctx.arc(axx, ayy, wdt * 0.3, 0, 6.3); ctx.fill();
+      ctx.strokeStyle = "rgba(14,10,10,0.95)"; ctx.lineWidth = wdt * 0.22;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + Math.cos(a3 - 0.5) * 7, ty + Math.sin(a3 - 0.5) * 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + Math.cos(a3 + 0.5) * 7, ty + Math.sin(a3 + 0.5) * 7); ctx.stroke();
+    }
+    var Dg = Math.PI / 180;
+    slfLeg(-14, -52, 232 * Dg, 205 * Dg, 250 * Dg, 34, 60, 26, 7);
+    slfLeg(-16, -30, 205 * Dg, 178 * Dg, 205 * Dg, 34, 74, 30, 8);
+    slfLeg(-16, -2, 172 * Dg, 150 * Dg, 168 * Dg, 34, 70, 28, 7);
+    slfLeg(14, -52, -52 * Dg, -25 * Dg, -70 * Dg, 34, 60, 26, 7);
+    slfLeg(16, -30, -25 * Dg, 2 * Dg, -25 * Dg, 34, 74, 30, 8);
+    slfLeg(16, -2, 8 * Dg, 30 * Dg, 12 * Dg, 34, 70, 28, 7);
+    var ab = ctx.createLinearGradient(0, -30, 0, 210);
+    ab.addColorStop(0, "#c9a83e"); ab.addColorStop(1, "#8a6f22");
+    ctx.fillStyle = ab;
+    ctx.beginPath(); ctx.moveTo(0, -34);
+    ctx.bezierCurveTo(34, -28, 30, 120, 12, 196);
+    ctx.bezierCurveTo(6, 214, -6, 214, -12, 196);
+    ctx.bezierCurveTo(-30, 120, -34, -28, 0, -34); ctx.closePath();
+    ctx.save(); ctx.clip(); ctx.fill();
+    ctx.fillStyle = "rgba(20,16,10,0.9)";
+    for (var bd = 0; bd < 6; bd++) { var by = -8 + bd * 34; ctx.fillRect(-40, by, 80, 12); }
+    var abh = ctx.createLinearGradient(-8, 0, 8, 0);
+    abh.addColorStop(0, "rgba(255,240,180,0)"); abh.addColorStop(0.5, "rgba(255,244,190,0.5)"); abh.addColorStop(1, "rgba(255,240,180,0)");
+    ctx.fillStyle = abh; ctx.fillRect(-8, -30, 16, 230); ctx.restore();
+    var th = ctx.createRadialGradient(-4, -46, 2, 0, -44, 30);
+    th.addColorStop(0, "#8f866f"); th.addColorStop(1, "#5c5545");
+    ctx.fillStyle = th; ctx.beginPath(); ctx.ellipse(0, -46, 26, 22, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(30,26,20,0.5)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = "rgba(30,24,18,0.7)";
+    ctx.beginPath(); ctx.arc(-8, -50, 2.4, 0, 6.3); ctx.fill();
+    ctx.beginPath(); ctx.arc(9, -44, 2.2, 0, 6.3); ctx.fill();
+    var hd = ctx.createLinearGradient(0, -84, 0, -58);
+    hd.addColorStop(0, "#7a7160"); hd.addColorStop(1, "#443d30");
+    ctx.fillStyle = hd;
+    ctx.beginPath(); ctx.moveTo(0, -86); ctx.lineTo(-11, -76);
+    ctx.quadraticCurveTo(-17, -68, -14, -60); ctx.lineTo(14, -60);
+    ctx.quadraticCurveTo(17, -68, 11, -76); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(190,182,160,0.5)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(0, -85); ctx.lineTo(0, -62); ctx.stroke();
+    ctx.strokeStyle = "rgba(20,16,12,0.4)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-3, -84); ctx.lineTo(-3, -62); ctx.stroke();
+    for (var e2 = 0; e2 < 2; e2++) {
+      var side = e2 ? 1 : -1; var ex2 = side * 16, ey2 = -70;
+      var eg = ctx.createRadialGradient(ex2 - side * 3, ey2 - 3, 1, ex2, ey2, 9);
+      eg.addColorStop(0, "#5a4838"); eg.addColorStop(0.55, "#2a1f16"); eg.addColorStop(1, "#0c0806");
+      ctx.fillStyle = eg; ctx.beginPath(); ctx.ellipse(ex2, ey2, 8, 9, side * 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      for (var fc = 0; fc < 10; fc++) { ctx.beginPath(); ctx.arc(ex2 + rr(-5, 5), ey2 + rr(-6, 6), rr(0.6, 1.3), 0, 6.3); ctx.fill(); }
+      ctx.fillStyle = "rgba(210,220,225,0.85)";
+      ctx.beginPath(); ctx.ellipse(ex2 - side * 2.5, ey2 - 3.5, 2, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(210,220,225,0.4)"; ctx.beginPath(); ctx.arc(ex2 + side * 2, ey2 + 3, 1, 0, 6.3); ctx.fill();
+      ctx.fillStyle = "rgba(200,170,70,0.8)"; ctx.beginPath(); ctx.arc(ex2 - side * 1, ey2 + 9, 1.8, 0, 6.3); ctx.fill();
+    }
+    for (var an = 0; an < 2; an++) {
+      var sd = an ? 1 : -1; var bx3 = sd * 12, by3 = -80;
+      ctx.fillStyle = "#3a3226"; ctx.beginPath(); ctx.arc(bx3 + sd * 4, by3 - 2, 3.2, 0, 6.3); ctx.fill();
+      var fx1 = bx3 + sd * 14, fy1 = by3 - 8; var fx2 = bx3 + sd * 26, fy2 = by3 - 18;
+      ctx.strokeStyle = "#2a251c"; ctx.lineCap = "round";
+      ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(bx3 + sd * 4, by3 - 2); ctx.lineTo(fx1, fy1); ctx.stroke();
+      ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(fx1, fy1); ctx.lineTo(fx2, fy2); ctx.stroke();
+      ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(fx2, fy2); ctx.lineTo(fx2 + sd * 8, fy2 - 7); ctx.stroke();
+      ctx.fillStyle = "#c0392b"; ctx.beginPath(); ctx.arc(fx2 + sd * 8, fy2 - 7, 1.6, 0, 6.3); ctx.fill();
+    }
+    ctx.restore();
+    var kl = ctx.createRadialGradient(w * 0.36, h * 0.30, 0, w * 0.36, h * 0.30, w * 0.72);
+    kl.addColorStop(0, "rgba(255,248,225,0.14)"); kl.addColorStop(0.5, "rgba(255,248,225,0.03)"); kl.addColorStop(1, "rgba(255,248,225,0)");
+    ctx.fillStyle = kl; ctx.fillRect(0, 0, w, h);
+    var vg = ctx.createRadialGradient(w / 2, h / 2, w * 0.30, w / 2, h / 2, w * 0.72);
+    vg.addColorStop(0, "rgba(5,5,4,0)"); vg.addColorStop(1, "rgba(5,5,4,0.9)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+  }
+
+  // ============================================================
+  // 3D STAGE — one shared diorama, three clusters, one camera:
+  //   question at (0,0,10) · CAPS (−20,0,−8) ·
+  //   China (0,0,−14) · EMPRES-i (20,0,−8)
+  // Prop-registry / stage-driven pattern; the three-way fork is
+  // layout, not a second engine or a literal viewport split.
+  // ============================================================
+  function showFallback(){
+    var f = document.getElementById("fallback");
+    if (f) f.classList.add("show");
+    var c = document.getElementById("gl");
+    if (c) c.style.display = "none";
+    if (labelsRoot) labelsRoot.style.display = "none";
+  }
+
+  if (window.__noPC || typeof pc === "undefined"){ showFallback(); return; }
+
+  try {
+
+  // deterministic PRNG so the diorama is stable
+  var seed = 2007; // the year China's disease-free-zone assessment measures took effect
+  function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  // canvas-texture helper
+  function ctex(app, w, h, drawFn){
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    drawFn(cv.getContext("2d"), w, h);
+    var fmt = (pc.PIXELFORMAT_RGBA8 !== undefined) ? pc.PIXELFORMAT_RGBA8
+                                                   : pc.PIXELFORMAT_R8_G8_B8_A8;
+    var tex = new pc.Texture(app.graphicsDevice, {
+      width: w, height: h, format: fmt, mipmaps: true
+    });
+    tex.setSource(cv);
+    tex.minFilter = pc.FILTER_LINEAR_MIPMAP_LINEAR;
+    tex.magFilter = pc.FILTER_LINEAR;
+    tex.addressU = pc.ADDRESS_CLAMP_TO_EDGE;
+    tex.addressV = pc.ADDRESS_CLAMP_TO_EDGE;
+    return tex;
+  }
+
+  var canvas = document.getElementById("gl");
+  var app = new pc.Application(canvas, {
+    graphicsDeviceOptions: { antialias: true, alpha: false }
+  });
+  app.setCanvasFillMode(pc.FILLMODE_NONE);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+
+  var graphicEl = document.getElementById("graphic");
+  function sizeCanvas(){ app.resizeCanvas(graphicEl.clientWidth, graphicEl.clientHeight); }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+  app.start();
+
+  var BG = new pc.Color(0.043, 0.059, 0.078);
+  app.scene.ambientLight = new pc.Color(0.28, 0.30, 0.34);
+  if (app.scene.fog && typeof app.scene.fog === "object"){
+    app.scene.fog.type = pc.FOG_LINEAR;
+    app.scene.fog.color = BG;
+    app.scene.fog.start = 30;
+    app.scene.fog.end = 108;
+  } else {
+    app.scene.fog = pc.FOG_LINEAR;
+    app.scene.fogColor = BG;
+    app.scene.fogStart = 30;
+    app.scene.fogEnd = 108;
+  }
+
+  var camera = new pc.Entity("camera");
+  camera.addComponent("camera", { clearColor: BG, fov: 38, nearClip: 0.1, farClip: 220 });
+  app.root.addChild(camera);
+
+  var sun = new pc.Entity("sun");
+  sun.addComponent("light", {
+    type: "directional", color: new pc.Color(1.0, 0.96, 0.9), intensity: 0.85, castShadows: false
+  });
+  sun.setEulerAngles(52, -28, 0);
+  app.root.addChild(sun);
+
+  // ---------- material helpers (StandardMaterial only — no GLSL) ----------
+  function solidMat(hex, emissiveAmt, diffuseAmt){
+    var m = new pc.StandardMaterial();
+    var n = parseInt(hex.slice(1), 16);
+    var col = new pc.Color(((n>>16)&255)/255, ((n>>8)&255)/255, (n&255)/255);
+    var d = (diffuseAmt === undefined) ? 0.35 : diffuseAmt;
+    m.diffuse = new pc.Color(col.r*d, col.g*d, col.b*d);
+    m.emissive = new pc.Color(col.r*emissiveAmt, col.g*emissiveAmt, col.b*emissiveAmt);
+    m.update();
+    return m;
+  }
+  function texMat(tex, additive){
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(0.02, 0.025, 0.03);
+    m.emissiveMap = tex;
+    m.emissive = new pc.Color(1, 1, 1);
+    if (additive){ m.blendType = pc.BLEND_ADDITIVE; m.depthWrite = false; }
+    m.update();
+    return m;
+  }
+  function prim(name, type, mat, sx, sy, sz, x, y, z){
+    var e = new pc.Entity(name);
+    e.addComponent("render", { type: type });
+    e.render.material = mat;
+    e.setLocalScale(sx, sy, sz);
+    e.setLocalPosition(x, y, z);
+    app.root.addChild(e);
+    return e;
+  }
+  function box(name, mat, sx, sy, sz, x, y, z){ return prim(name, "box", mat, sx, sy, sz, x, y, z); }
+  function plane(name, mat, sx, sz, x, y, z){
+    var e = new pc.Entity(name);
+    e.addComponent("render", { type:"plane" });
+    e.render.material = mat;
+    e.setLocalScale(sx, 1, sz);
+    e.setLocalPosition(x, y, z);
+    app.root.addChild(e);
+    return e;
+  }
+
+  // ---------- shared textures ----------
+  function glowTexFor(hex){
+    return ctex(app, 256, 256, function(ctx, w, h){
+      var g = ctx.createRadialGradient(w/2, h/2, 4, w/2, h/2, w/2);
+      g.addColorStop(0, hexRGBA(hex, 0.55));
+      g.addColorStop(0.55, hexRGBA(hex, 0.16));
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    });
+  }
+
+  // the lanternfly specimen board — dark card + drawn insect + caption
+  var slfTex = ctex(app, 512, 640, function(ctx, w, h){
+    ctx.fillStyle = "#0c0b0a"; ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(0, -30);
+    drawSpottedLanternfly(ctx, w, w); // square insect in the upper region
+    ctx.restore();
+    // specimen caption plate
+    ctx.fillStyle = "rgba(70,199,138,0.10)";
+    ctx.fillRect(0, h-118, w, 118);
+    ctx.strokeStyle = hexRGBA(PAL.confirmed, 0.7); ctx.lineWidth = 3;
+    ctx.strokeRect(8, 8, w-16, h-16);
+    ctx.fillStyle = hexRGBA(PAL.confirmed, 0.95);
+    ctx.font = "700 34px " + SANS;
+    ctx.fillText("Spotted lanternfly", 26, h-72);
+    ctx.font = "italic 500 24px " + SANS;
+    ctx.fillStyle = "rgba(232,238,244,0.8)";
+    ctx.fillText("Lycorma delicatula", 26, h-42);
+    ctx.font = "600 18px " + SANS;
+    ctx.fillStyle = hexRGBA(PAL.confirmed, 0.8);
+    ctx.fillText("CAPS quarantine target", 26, h-16);
+  });
+
+  // survey grid — CAPS field, orderly, green
+  var surveyGridTex = ctex(app, 1024, 1024, function(ctx, w, h){
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = hexRGBA(PAL.confirmed, 0.42); ctx.lineWidth = 2;
+    var n = 10;
+    for (var i = 0; i <= n; i++){
+      var v = (i/n)*w;
+      ctx.beginPath(); ctx.moveTo(v, 0); ctx.lineTo(v, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, v); ctx.lineTo(w, v); ctx.stroke();
+    }
+    // survey points — small crosses at grid nodes
+    ctx.strokeStyle = hexRGBA(PAL.confirmed, 0.7); ctx.lineWidth = 3;
+    for (var gy = 1; gy < n; gy += 2){
+      for (var gx = 1; gx < n; gx += 2){
+        var cx = gx*(w/n), cy = gy*(h/n);
+        ctx.beginPath(); ctx.moveTo(cx-9, cy); ctx.lineTo(cx+9, cy);
+        ctx.moveTo(cx, cy-9); ctx.lineTo(cx, cy+9); ctx.stroke();
+      }
+    }
+  });
+
+  // the green CONFIRMED seal — CAPS lab record
+  var confirmTex = ctex(app, 512, 512, function(ctx, w, h){
+    ctx.fillStyle = "#0e1a14"; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = hexRGBA(PAL.confirmed, 0.9); ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(w/2, h*0.42, 130, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(w/2, h*0.42, 108, 0, Math.PI*2); ctx.stroke();
+    // tick
+    ctx.strokeStyle = hexRGBA(PAL.confirmed, 0.95); ctx.lineWidth = 20; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(w*0.40, h*0.42); ctx.lineTo(w*0.47, h*0.50); ctx.lineTo(w*0.60, h*0.33); ctx.stroke();
+    ctx.fillStyle = hexRGBA(PAL.confirmed, 0.95);
+    ctx.font = "700 46px " + SANS; ctx.textAlign = "center";
+    ctx.fillText("CONFIRMED", w/2, h*0.74);
+    ctx.font = "500 24px " + SANS; ctx.fillStyle = "rgba(232,238,244,0.75)";
+    ctx.fillText("Diagnostic protocol · lab-verified", w/2, h*0.83);
+    ctx.textAlign = "left";
+  });
+
+  // China certification monolith — bilingual disease-free zone card
+  var cnZoneTex = ctex(app, 512, 640, function(ctx, w, h){
+    ctx.fillStyle = "#1a160c"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = hexRGBA(PAL.suspected, 0.14); ctx.fillRect(0, 0, w, h*0.30);
+    ctx.strokeStyle = hexRGBA(PAL.suspected, 0.9); ctx.lineWidth = 5;
+    ctx.strokeRect(10, 10, w-20, h-20);
+    ctx.fillStyle = hexRGBA(PAL.suspected, 0.96);
+    ctx.font = "700 58px " + CJK;
+    ctx.fillText("无规定动物疫病区", 28, 92);
+    ctx.font = "600 27px " + SANS; ctx.fillStyle = "rgba(232,238,244,0.9)";
+    ctx.fillText("Animal Disease-Free Zone", 28, 132);
+    ctx.font = "500 22px " + SANS; ctx.fillStyle = hexRGBA(PAL.suspected, 0.85);
+    ctx.fillText("农业农村部 · MARA — Order No. 2, 2017", 28, 176);
+    // five diseases, bilingual, as ruled entries
+    var rows = [
+      ["非洲猪瘟","African Swine Fever"],
+      ["高致病性禽流感","Highly Pathogenic Avian Influenza"],
+      ["口蹄疫","Foot-and-Mouth Disease"],
+      ["猪瘟","Classical Swine Fever"],
+      ["新城疫","Newcastle Disease"]
+    ];
+    for (var r = 0; r < rows.length; r++){
+      var ry = 236 + r*72;
+      ctx.strokeStyle = hexRGBA(PAL.suspected, 0.3); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(28, ry-40); ctx.lineTo(w-28, ry-40); ctx.stroke();
+      ctx.fillStyle = hexRGBA(PAL.suspected, 0.85);
+      ctx.beginPath(); ctx.arc(40, ry-16, 6, 0, 6.3); ctx.fill();
+      ctx.font = "700 30px " + CJK; ctx.fillStyle = "rgba(232,238,244,0.95)";
+      ctx.fillText(rows[r][0], 60, ry-6);
+      ctx.font = "500 18px " + SANS; ctx.fillStyle = "rgba(157,176,194,0.85)";
+      ctx.fillText(rows[r][1], 60, ry+18);
+    }
+  });
+
+  // small bilingual disease chip
+  function diseaseChipTex(zh, en){
+    return ctex(app, 384, 160, function(ctx, w, h){
+      ctx.fillStyle = "#16130b"; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = hexRGBA(PAL.suspected, 0.8); ctx.lineWidth = 4;
+      ctx.strokeRect(6, 6, w-12, h-12);
+      ctx.fillStyle = hexRGBA(PAL.suspected, 0.95);
+      ctx.font = "700 44px " + CJK;
+      ctx.fillText(zh, 20, 74);
+      ctx.font = "500 20px " + SANS; ctx.fillStyle = "rgba(232,238,244,0.8)";
+      ctx.fillText(en, 20, 116);
+    });
+  }
+
+  // EMPRES-i feed monolith
+  var empresTex = ctex(app, 512, 512, function(ctx, w, h){
+    ctx.fillStyle = "#0a1a1a"; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = hexRGBA(PAL.aggregated, 0.9); ctx.lineWidth = 5;
+    ctx.strokeRect(10, 10, w-20, h-20);
+    ctx.fillStyle = hexRGBA(PAL.aggregated, 0.96);
+    ctx.font = "700 60px " + SANS;
+    ctx.fillText("EMPRES-i", 28, 96);
+    ctx.font = "500 24px " + SANS; ctx.fillStyle = "rgba(232,238,244,0.85)";
+    ctx.fillText("FAO Global Animal Disease", 28, 140);
+    ctx.fillText("Information System", 28, 172);
+    ctx.font = "600 22px " + SANS; ctx.fillStyle = hexRGBA(PAL.aggregated, 0.8);
+    ctx.fillText("~190 countries · Grade C floor", 28, 216);
+    // a large 48.4% readout
+    ctx.font = "700 110px " + SANS; ctx.fillStyle = hexRGBA(PAL.aggregated, 0.92);
+    ctx.fillText("48.4%", 28, 360);
+    ctx.font = "500 24px " + SANS; ctx.fillStyle = "rgba(232,238,244,0.7)";
+    ctx.fillText("of required reports submitted (2019)", 28, 400);
+    ctx.fillStyle = "rgba(157,176,194,0.75)";
+    ctx.fillText("built on member reporting", 28, 434);
+  });
+
+  // EMPRES-i sparse world grid — half lit, half dark (the reporting gap)
+  var empresGridTex = ctex(app, 1024, 1024, function(ctx, w, h){
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = hexRGBA(PAL.aggregated, 0.4); ctx.lineWidth = 2;
+    var n = 12;
+    for (var i = 0; i <= n; i++){
+      var v = (i/n)*w;
+      ctx.beginPath(); ctx.moveTo(v, 0); ctx.lineTo(v, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, v); ctx.lineTo(w, v); ctx.stroke();
+    }
+    for (var gy = 0; gy < n; gy++){
+      for (var gx = 0; gx < n; gx++){
+        // ~48% fill, deterministic
+        if (rnd() < 0.484){
+          ctx.fillStyle = hexRGBA(PAL.aggregated, 0.12 + rnd()*0.26);
+          ctx.fillRect(gx*(w/n)+3, gy*(h/n)+3, w/n-6, h/n-6);
+        }
+      }
+    }
+  });
+
+  // undetected marker — pink pulse texture (the unseen outbreak)
+  var undetTex = ctex(app, 256, 256, function(ctx, w, h){
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = hexRGBA(PAL.undetected, 0.7); ctx.lineWidth = 8;
+    ctx.setLineDash([16, 12]);
+    ctx.beginPath(); ctx.arc(w/2, h/2, w*0.32, 0, Math.PI*2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font = "700 120px " + SANS; ctx.fillStyle = hexRGBA(PAL.undetected, 0.75);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("?", w/2, h/2+6);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  });
+
+  // ---------- ground + the three roads ----------
+  var groundMat = solidMat("#141c26", 0.05, 0.6);
+  box("ground", groundMat, 66, 0.3, 46, 0, -0.15, -3);
+  function roadStrip(name, hex, x0, z0, x1, z1){
+    var dx = x1 - x0, dz = z1 - z0;
+    var len = Math.sqrt(dx*dx + dz*dz);
+    var e = box(name, solidMat(hex, 0.20, 0.2), len, 0.05, 0.5, (x0+x1)/2, 0.04, (z0+z1)/2);
+    e.setEulerAngles(0, -Math.atan2(dz, dx) * 180 / Math.PI, 0);
+    return e;
+  }
+  roadStrip("road-caps",   PAL.confirmed,  -0.8, 7.2, -19.4, -6.6);
+  roadStrip("road-china",  PAL.suspected,   0,   7.2,   0,   -11.8);
+  roadStrip("road-empres", PAL.aggregated,  0.8, 7.2,  19.4, -6.6);
+
+  // ---------- the question scene (0,0,10): a farm, crop + livestock ----------
+  // crop block (left) — rows of small green plants
+  var cropSoil = solidMat("#20301f", 0.06, 0.8);
+  box("crop-bed", cropSoil, 4.4, 0.14, 5.4, -2.7, 0.08, 10);
+  var cropMat = solidMat(PAL.confirmed, 0.16, 0.4);
+  for (var cr = 0; cr < 5; cr++){
+    for (var cc = 0; cc < 4; cc++){
+      prim("crop-"+cr+"-"+cc, "capsule", cropMat, 0.14, 0.34, 0.14,
+           -4.3 + cc*0.75, 0.34, 8.0 + cr*1.05);
+    }
+  }
+  // livestock pen (right) — a low fenced yard with two abstract animals
+  box("pen-floor", solidMat("#2b2f1c", 0.06, 0.8), 4.4, 0.14, 5.4, 2.9, 0.08, 10);
+  var penRailMat = solidMat("#6e6148", 0.08, 0.7);
+  box("pen-rail-n", penRailMat, 4.4, 0.4, 0.08, 2.9, 0.34, 7.4);
+  box("pen-rail-s", penRailMat, 4.4, 0.4, 0.08, 2.9, 0.34, 12.6);
+  box("pen-rail-e", penRailMat, 0.08, 0.4, 5.4, 5.05, 0.34, 10);
+  var animMat = solidMat("#9db0c2", 0.10, 0.6);
+  prim("animal-a-body", "capsule", animMat, 0.34, 0.42, 0.7, 2.0, 0.5, 9.4);
+  prim("animal-a-head", "sphere",  animMat, 0.4, 0.4, 0.4, 2.0, 0.62, 8.7);
+  prim("animal-b-body", "capsule", animMat, 0.34, 0.42, 0.7, 3.6, 0.5, 10.8);
+  prim("animal-b-head", "sphere",  animMat, 0.4, 0.4, 0.4, 3.6, 0.62, 10.1);
+  // the undetected outbreak marker — pink, hovering between the two
+  var undetMark = plane("undet-mark", texMat(undetTex, true), 2.6, 2.6, 0.1, 2.2, 8.6);
+  undetMark.setEulerAngles(90, 0, 0);
+  plane("undet-glow", texMat(glowTexFor(PAL.undetected), true), 6.5, 6.5, 0.2, 0.05, 9.6);
+
+  // ---------- CAPS cluster (−20,0,−8): the field survey ----------
+  var UX = -20, UZ = -8;
+  plane("caps-grid", texMat(surveyGridTex, true), 8.5, 7.5, UX, 0.03, UZ);
+  // delta traps — small tent prisms on posts
+  var trapPostMat = solidMat("#8a7a5c", 0.08, 0.7);
+  var trapMat = solidMat(PAL.confirmed, 0.28, 0.4);
+  var trapSpots = [[-2.6,-2.4],[0.4,-3.0],[-1.4,0.6],[1.8,-0.4],[-3.0,1.6]];
+  for (var tp = 0; tp < trapSpots.length; tp++){
+    var txp = UX + trapSpots[tp][0], tzp = UZ + trapSpots[tp][1];
+    prim("caps-post-"+tp, "cylinder", trapPostMat, 0.06, 0.55, 0.06, txp, 0.55, tzp);
+    var trap = prim("caps-trap-"+tp, "cone", trapMat, 0.55, 0.5, 0.55, txp, 1.28, tzp);
+    trap.setEulerAngles(0, 0, 180); // point down — a delta trap silhouette
+  }
+  // the lanternfly specimen board — standing billboard in the cluster
+  box("caps-board", texMat(slfTex, false), 2.6, 3.25, 0.16, UX + 1.3, 1.9, UZ - 1.2);
+  box("caps-board-plinth", solidMat("#1d2530", 0.05, 0.8), 3.0, 0.3, 1.1, UX + 1.3, 0.16, UZ - 1.2);
+  // the confirmation seal — beside the board, closer to camera on confirm step
+  box("caps-seal", texMat(confirmTex, false), 2.0, 2.0, 0.14, UX - 2.4, 1.35, UZ - 0.4);
+  plane("caps-glow", texMat(glowTexFor(PAL.confirmed), true), 11, 9, UX, 0.02, UZ);
+
+  // ---------- China cluster (0,0,−14): the certified zone ----------
+  var CZ = -14;
+  // the zone plane — a bounded region, amber-edged
+  plane("cn-zone", solidMat(PAL.suspected, 0.08, 0.35), 8.2, 6.4, 0, 0.025, CZ);
+  // zone border — a raised amber frame
+  box("cn-border-n", solidMat(PAL.suspected, 0.4, 0.3), 8.2, 0.14, 0.14, 0, 0.1, CZ - 3.2);
+  box("cn-border-s", solidMat(PAL.suspected, 0.4, 0.3), 8.2, 0.14, 0.14, 0, 0.1, CZ + 3.2);
+  box("cn-border-e", solidMat(PAL.suspected, 0.4, 0.3), 0.14, 0.14, 6.4, 4.1, 0.1, CZ);
+  box("cn-border-w", solidMat(PAL.suspected, 0.4, 0.3), 0.14, 0.14, 6.4, -4.1, 0.1, CZ);
+  // the certification monolith — bilingual disease-free-zone card
+  box("cn-monolith", texMat(cnZoneTex, false), 3.0, 3.6, 0.18, 0, 2.0, CZ);
+  box("cn-plinth", solidMat("#1d2530", 0.05, 0.8), 3.5, 0.35, 1.3, 0, 0.18, CZ);
+  // five disease chips standing across the zone
+  var chipDefs = [
+    ["非洲猪瘟","ASF"], ["高致病性禽流感","HPAI"], ["口蹄疫","FMD"],
+    ["猪瘟","CSF"], ["新城疫","ND"]
+  ];
+  for (var dc = 0; dc < chipDefs.length; dc++){
+    var chx = -3.2 + dc*1.6;
+    box("cn-chip-"+dc, texMat(diseaseChipTex(chipDefs[dc][0], chipDefs[dc][1]), false),
+        1.35, 0.56, 0.08, chx, 0.9, CZ + 2.4);
+  }
+  plane("cn-glow", texMat(glowTexFor(PAL.suspected), true), 11, 9.5, 0, 0.015, CZ);
+
+  // ---------- EMPRES-i cluster (20,0,−8): the global aggregator ----------
+  var EX = 20, EZ = -8;
+  plane("em-grid", texMat(empresGridTex, true), 9.0, 7.5, EX, 0.03, EZ);
+  // the feed monolith
+  box("em-monolith", texMat(empresTex, false), 3.0, 3.0, 0.18, EX, 1.9, EZ - 0.6);
+  box("em-plinth", solidMat("#1d2530", 0.05, 0.8), 3.5, 0.32, 1.3, EX, 0.16, EZ - 0.6);
+  // report bars flowing in — 11 territories, uneven heights (uneven reporting)
+  var barMat = solidMat(PAL.aggregated, 0.32, 0.35);
+  var barDim = solidMat(PAL.aggregated, 0.10, 0.3);
+  for (var rb = 0; rb < 11; rb++){
+    var rbx = EX - 3.6 + (rb % 6) * 1.25;
+    var rbz = EZ + 1.4 + Math.floor(rb / 6) * 1.3;
+    var reported = (rnd() < 0.484);
+    var bh = reported ? (0.5 + rnd()*1.3) : 0.12;
+    box("em-bar-"+rb, reported ? barMat : barDim, 0.4, bh, 0.4, rbx, bh/2 + 0.03, rbz);
+  }
+  plane("em-glow", texMat(glowTexFor(PAL.aggregated), true), 11, 9, EX, 0.02, EZ);
+
+  // ============================================================
+  // CAMERA — eased interpolation between STAGES[i].kf plus idle
+  // drift. Keyframes framed ~2× further out than felt natural.
+  // ============================================================
+  var curPos  = new pc.Vec3(STAGES[0].kf.pos[0],  STAGES[0].kf.pos[1],  STAGES[0].kf.pos[2]);
+  var curLook = new pc.Vec3(STAGES[0].kf.look[0], STAGES[0].kf.look[1], STAGES[0].kf.look[2]);
+  var tgtPos = new pc.Vec3(), tgtLook = new pc.Vec3();
+  var driftT = 0;
+  var tmpPos = new pc.Vec3(), tmpLook = new pc.Vec3();
+
+  // manual view-projection label placement (no worldToScreen)
+  var vpMat = new pc.Mat4(), viewInv = new pc.Mat4();
+  var v4 = new pc.Vec4();
+  function projectLabels(){
+    viewInv.copy(camera.getWorldTransform()).invert();
+    vpMat.mul2(camera.camera.projectionMatrix, viewInv);
+    for (var li = 0; li < allLabelEls.length; li++){
+      var L = allLabelEls[li];
+      if (L.stage !== activeIdx) continue;
+      v4.set(L.p[0], L.p[1], L.p[2], 1);
+      vpMat.transformVec4(v4, v4);
+      if (v4.w <= 0.001){ L.el.style.opacity = 0; continue; }
+      var nx = v4.x / v4.w, ny = v4.y / v4.w;
+      if (nx < -1.15 || nx > 1.15 || ny < -1.15 || ny > 1.15){ L.el.style.opacity = 0; continue; }
+      L.el.style.opacity = "";
+      L.el.style.left = ((nx * 0.5 + 0.5) * 100) + "%";
+      L.el.style.top  = ((1 - (ny * 0.5 + 0.5)) * 100) + "%";
+    }
+  }
+
+  var pulseT = 0;
+  app.on("update", function(dt){
+    var kf = STAGES[camTargetIdx].kf;
+    tgtPos.set(kf.pos[0], kf.pos[1], kf.pos[2]);
+    tgtLook.set(kf.look[0], kf.look[1], kf.look[2]);
+
+    var k = reduceMotion ? 1 : Math.min(1, dt * 2.1);
+    curPos.lerp(curPos, tgtPos, k);
+    curLook.lerp(curLook, tgtLook, k);
+
+    if (!reduceMotion) driftT += dt;
+    tmpPos.set(
+      curPos.x + Math.sin(driftT * 0.31) * 0.28,
+      curPos.y + Math.sin(driftT * 0.23) * 0.18,
+      curPos.z + Math.cos(driftT * 0.27) * 0.22
+    );
+    tmpLook.set(
+      curLook.x + Math.sin(driftT * 0.17) * 0.12,
+      curLook.y + Math.cos(driftT * 0.19) * 0.07,
+      curLook.z
+    );
+    camera.setPosition(tmpPos);
+    camera.lookAt(tmpLook);
+
+    // the undetected marker pulses — the unseen outbreak, breathing
+    if (!reduceMotion){
+      pulseT += dt;
+      var sc = 2.6 + Math.sin(pulseT * 1.6) * 0.35;
+      undetMark.setLocalScale(sc, 1, sc);
+    }
+
+    projectLabels();
+  });
+
+  } catch (e) {
+    showFallback();
+  }
+})();
+</script>
+</body>
+</html>

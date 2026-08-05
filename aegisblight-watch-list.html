@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch List — Kaswari AgTech Confidence Report — AegisBlight™</title>
+<style>
+  /* ============================================================
+     Kaswari AgTech Confidence Report — AegisBlight™
+     Piece 9 of 9 · Watch List — the coda.
+     No new argument. The list, closed properly: the Operating
+     Envelope restated as final, the five-category detection
+     ontology recapped, every source cited in full — English
+     literature and the Chinese-language primary documents side
+     by side — the collection-level Confidence Statement, and the
+     one finding held back for the very last page: the layer is
+     named "Blight," and its name does not quite fit either of its
+     own two domains.
+     ============================================================ */
+  html{scroll-behavior:auto}
+  :root{
+    /* the five-category colour ontology, AegisBlight meanings */
+    --c-confirmed:#46c78a;     /* confirmed — a lab-verified outbreak record exists */
+    --c-aggregated:#39d0c8;    /* aggregated — consolidated into a global feed, reliability unchanged */
+    --c-misdiagnosed:#ef6a5a;  /* misdiagnosed — a wrong call, false positive or negative */
+    --c-suspected:#f2b24a;     /* suspected — flagged, pending confirmation, not yet verified */
+    --c-undetected:#e368b8;    /* undetected — never entered any system; the true namesake category */
+    --bg:#0b0f14;
+    --bg-2:#10161e;
+    --panel:#141c26;
+    --panel-2:#182231;
+    --line:#243141;
+    --ink:#e8eef4;
+    --ink-dim:#9db0c2;
+    --ink-faint:#64788c;
+    --accent:#f2b24a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(242,178,74,.35)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .zh{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+
+  /* ---------- fixed chrome ---------- */
+  .kicker{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 22px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-dim);
+    background:linear-gradient(to bottom,rgba(11,15,20,.85),rgba(11,15,20,0));
+    pointer-events:none;
+  }
+  .kicker b{color:var(--ink);font-weight:600}
+  .footer-mark{
+    position:fixed;bottom:14px;right:22px;z-index:50;
+    font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+    pointer-events:none;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;height:100vh;min-height:560px;overflow:hidden;
+    background:linear-gradient(160deg,#0b0f14 0%,#101722 55%,#150f22 100%);
+  }
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero-veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(11,15,20,.25) 0%,rgba(11,15,20,0) 30%,rgba(11,15,20,0) 55%,rgba(11,15,20,.92) 92%,var(--bg) 100%);
+  }
+  .hero-copy{
+    position:absolute;left:0;right:0;bottom:9vh;z-index:5;
+    padding:0 22px;text-align:center;
+  }
+  .hero-series{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink-dim);margin-bottom:14px;
+  }
+  .hero-title{
+    font-size:clamp(34px,6.4vw,72px);
+    font-weight:700;letter-spacing:-.015em;line-height:1.05;
+    margin-bottom:16px;
+  }
+  .hero-promise{
+    font-size:clamp(15px,2vw,19px);color:var(--ink-dim);
+    max-width:680px;margin:0 auto 8px;
+  }
+  .hero-promise b{color:var(--ink);font-weight:600}
+  .hero-thesis{
+    font-size:clamp(13px,1.6vw,15px);color:var(--ink-faint);
+    max-width:600px;margin:0 auto;
+  }
+  .hero-fallback{
+    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    text-align:center;color:var(--ink-faint);font-size:13px;letter-spacing:.06em;padding:0 24px;
+  }
+  .hero-fallback.show{display:flex}
+  .scroll-cue{
+    position:absolute;bottom:2.6vh;left:50%;transform:translateX(-50%);
+    z-index:5;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--ink-faint);animation:cue 2.6s ease-in-out infinite;
+  }
+  @keyframes cue{0%,100%{opacity:.35}50%{opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+  /* ---------- page body ---------- */
+  main{position:relative;z-index:2;background:var(--bg)}
+  section{max-width:960px;margin:0 auto;padding:72px 22px}
+  .sec-label{
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px;font-weight:600;
+  }
+  h2{font-size:clamp(24px,3.4vw,34px);font-weight:700;letter-spacing:-.01em;margin-bottom:18px;line-height:1.2}
+  .lede{font-size:clamp(15px,1.9vw,18px);color:var(--ink-dim);max-width:760px;margin-bottom:18px}
+  p{color:var(--ink-dim);max-width:760px;margin-bottom:14px;font-size:15px}
+  p strong{color:var(--ink)}
+
+  /* ---------- Operating Envelope (final restatement) ---------- */
+  .envelope{
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    margin-top:10px;background:var(--panel);
+  }
+  .envelope table{width:100%;border-collapse:collapse;font-size:14px}
+  .envelope th{
+    text-align:left;padding:13px 18px;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-faint);background:var(--panel-2);
+    border-bottom:1px solid var(--line);font-weight:600;
+  }
+  .envelope td{
+    padding:16px 18px;border-bottom:1px solid var(--line);
+    vertical-align:top;color:var(--ink-dim);
+  }
+  .envelope tr:last-child td{border-bottom:none}
+  .grade{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;color:var(--ink);white-space:nowrap;
+  }
+  .grade .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .env-terr{color:var(--ink);font-weight:600}
+  .env-terr small{display:block;font-weight:400;color:var(--ink-faint);font-size:12px;margin-top:2px}
+  .envelope caption{
+    caption-side:bottom;text-align:left;padding:12px 18px 14px;
+    font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);
+  }
+  @media (max-width:640px){
+    .envelope th:nth-child(4),.envelope td:nth-child(4){display:none}
+  }
+
+  /* ---------- detection ontology recap ---------- */
+  .ont{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-top:14px}
+  .ont .cell{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:16px 16px 14px;position:relative;overflow:hidden;
+  }
+  .ont .cell .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .ont .cell .name{
+    display:flex;align-items:center;gap:8px;margin-bottom:8px;
+    font-size:12.5px;letter-spacing:.02em;font-weight:700;color:var(--ink);
+  }
+  .ont .cell .name .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .ont .cell .univ{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px}
+  .ont .cell p{font-size:12.5px;color:var(--ink-dim);margin:0;line-height:1.5;max-width:none}
+
+  /* ---------- two error-budget figures, kept separate ---------- */
+  .budgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px;max-width:820px}
+  .budgets .b{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:20px 20px 16px;position:relative;overflow:hidden;
+  }
+  .budgets .b .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .budgets .b .tag{
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+    color:var(--ink-faint);margin-bottom:8px;
+  }
+  .budgets .b h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em}
+  .budgets .b p{font-size:13px;color:var(--ink-dim);margin:0;line-height:1.55;max-width:none}
+  .budgets .b .fig{color:var(--ink);font-weight:700}
+
+  /* ---------- source list ---------- */
+  .src-group{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:700;margin:26px 0 4px}
+  .src-group.first{margin-top:8px}
+  .src-group small{display:block;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--ink-faint);font-size:12.5px;margin-top:4px}
+  .refs{list-style:none;margin-top:14px;max-width:820px}
+  .refs>li{
+    position:relative;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:20px 22px 18px 62px;margin-bottom:12px;
+  }
+  .refs>li::before{
+    content:"[" attr(data-n) "]";
+    position:absolute;left:18px;top:21px;
+    font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.02em;
+  }
+  .refs>li.zh-src::before{color:var(--c-undetected)}
+  .refs .ref-title{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
+  .refs .ref-title .zh{color:var(--ink);font-weight:700}
+  .refs .ref-meta{font-size:13px;color:var(--ink-dim);margin-top:4px;line-height:1.5}
+  .refs .ref-meta a{word-break:break-all;font-size:12.5px}
+  .refs .ref-use{
+    margin-top:10px;border-top:1px dashed var(--line);padding-top:9px;
+    font-size:12.5px;color:var(--ink-faint);line-height:1.55;
+  }
+  .refs .ref-use b{color:var(--ink-dim);font-weight:700;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-right:6px}
+  .refs .ref-use .pieces{color:var(--ink-dim)}
+
+  /* ---------- the last entry (audit note) ---------- */
+  .audit-note{
+    border:1px solid rgba(242,178,74,.45);
+    border-left:4px solid var(--c-suspected);
+    background:linear-gradient(135deg,rgba(242,178,74,.08),rgba(242,178,74,.015));
+    border-radius:10px;padding:26px 28px;margin-top:16px;max-width:820px;
+  }
+  .audit-note h3{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-suspected);margin-bottom:14px;font-weight:700}
+  .audit-note p{color:var(--ink-dim);font-size:15px}
+  .audit-note p strong{color:var(--ink)}
+  .audit-note .fine{margin-top:12px;font-size:13px;color:var(--ink-faint)}
+  .domain-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0 6px;max-width:820px}
+  .domain-pair .half{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:20px 20px 16px;position:relative;overflow:hidden;
+  }
+  .domain-pair .half .bar{position:absolute;top:0;left:0;right:0;height:3px}
+  .domain-pair .half .tag{
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  }
+  .domain-pair .half .tag .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .domain-pair .half h4{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+  .domain-pair .half h4 .zh{font-weight:700}
+  .domain-pair .half p{font-size:13.5px;color:var(--ink-dim);margin:0;line-height:1.55;max-width:none}
+
+  /* ---------- collection-level confidence statement ---------- */
+  .conf-box{
+    border:1px solid rgba(70,199,138,.45);
+    border-left:4px solid var(--c-confirmed);
+    background:linear-gradient(135deg,rgba(70,199,138,.07),rgba(70,199,138,.015));
+    border-radius:10px;padding:26px 28px;margin-top:6px;
+  }
+  .conf-box h3{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--c-confirmed);margin-bottom:14px;font-weight:700;
+  }
+  .conf-box .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 26px}
+  .conf-box h4{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);margin:10px 0 6px;font-weight:700;
+  }
+  .conf-box ul{list-style:none}
+  .conf-box li{
+    padding:7px 0 7px 24px;position:relative;
+    color:var(--ink-dim);font-size:14px;line-height:1.55;
+  }
+  .conf-box .can li::before{
+    content:"\2713";position:absolute;left:2px;top:7px;
+    color:var(--c-confirmed);font-weight:700;font-size:13px;
+  }
+  .conf-box .cannot li::before{
+    content:"\2715";position:absolute;left:2px;top:7px;
+    color:var(--c-misdiagnosed);font-weight:700;font-size:13px;
+  }
+  .conf-box .fine{margin-top:14px;font-size:13px;color:var(--ink-faint)}
+
+  /* ---------- the ending ---------- */
+  .coda-end{max-width:760px;margin:0 auto;text-align:center;padding:30px 22px 20px}
+  .coda-end .rule{width:64px;height:1px;background:var(--line);margin:0 auto 30px}
+  .coda-end p{margin:0 auto 16px;max-width:640px}
+  .coda-end .last{
+    font-size:clamp(17px,2.4vw,22px);color:var(--ink);font-weight:600;
+    letter-spacing:-.01em;line-height:1.5;max-width:680px;
+  }
+  .coda-end .sign{margin-top:26px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+
+  /* ---------- prev / next pager ---------- */
+  .pager{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    max-width:960px;margin:0 auto;padding:56px 22px 40px;
+  }
+  .pager a{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .pager a:hover{border-color:#3a4d63;text-decoration:none;transform:translateY(-2px)}
+  .pager .dir{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
+  .pager .dest{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .pager .next{text-align:right}
+  @media (max-width:560px){.pager{grid-template-columns:1fr}}
+
+  footer.page-end{
+    max-width:960px;margin:0 auto;padding:20px 22px 90px;
+    font-size:12px;color:var(--ink-faint);border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div class="kicker">
+  <span><b>Kaswari AgTech</b> · AegisBlight · Watch List</span>
+  <span>Piece 9 of 9</span>
+</div>
+<div class="footer-mark">© Kaswari AgTech</div>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="hero">
+  <canvas id="gl"></canvas>
+  <div class="hero-fallback" id="fallback">
+    The closing scene could not load in this browser.<br>
+    Nothing below depends on it — the whole watch list is in the text.
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-copy">
+    <div class="hero-series">Kaswari AgTech Confidence Report · Piece 9 · The coda</div>
+    <h1 class="hero-title">Watch List</h1>
+    <p class="hero-promise"><b>The list, closed properly.</b> Every source behind the layer, the Operating Envelope restated as final — and the one finding held back, deliberately, for the last page.</p>
+    <p class="hero-thesis">The field below is the surveillance grid the whole collection has been describing: a few cells confirmed, a few flagged, most of it dark. That balance is the finding, not a rendering choice — most of an outbreak's life happens before anyone official sees it.</p>
+  </div>
+  <div class="scroll-cue">Scroll — one last time</div>
+</div>
+
+<main>
+
+<!-- ================= CLOSING THE LIST ================= -->
+<section id="closing">
+  <div class="sec-label">Closing the list</div>
+  <h2>Nothing new is argued here</h2>
+  <p class="lede">Eight pieces made the argument. This one is the accounting: the full envelope, the five detection categories recapped, the full sources — English literature and the Chinese-language primary documents side by side — the full statement of what the layer supports, and one honest entry that belongs at the end of a watch list, not the middle of a story.</p>
+  <p>A watch list is closed in a particular order. First the balances are restated, so no one has to trust their memory of an earlier page. Then the supporting documents are listed, so every figure can be traced to where it came from — and for a layer whose best native data is Chinese-language regulation, that means citing the Chinese documents as documents, not as a gloss in someone else's prose. Then — before the list is ruled off — any item the keeper knows about but has not resolved is <strong>entered plainly, where the auditor will find it</strong>. This piece does those three things, in that order, and then stops.</p>
+  <p>Notice the field in the scene above is mostly dark. That is not a flourish. This layer's true namesake category is <strong>undetected</strong> — the outbreaks that never entered any system at all — and an honest coda has to end on a map that is mostly that colour, because the world is mostly that colour.</p>
+</section>
+
+<!-- ================= OPERATING ENVELOPE, FINAL ================= -->
+<section id="envelope">
+  <div class="sec-label">Operating Envelope · final restatement</div>
+  <h2>The conditions under which AegisBlight's figures hold</h2>
+  <p class="lede">The same table that opened the collection in Piece 1 — reprinted, unchanged, as its authoritative final version. The difference is what now stands behind it: eight pieces of evidence instead of a promise that evidence would follow. Note what it does <em>not</em> contain: there is no Grade B anywhere in this layer. That gap is real, confirmed against the catalogue, and Piece 5 spent its length explaining it rather than papering over it.</p>
+  <div class="envelope">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:132px">Confidence Grade</th>
+          <th style="width:210px">Territories</th>
+          <th style="width:150px">Domain</th>
+          <th>What the source actually is</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="grade"><span class="dot" style="background:var(--c-confirmed)"></span>Grade A</span></td>
+          <td class="env-terr">USA<small>AphisPest — native</small></td>
+          <td><strong style="color:var(--ink)">Plant</strong> biosecurity</td>
+          <td>The <strong style="color:var(--ink)">Cooperative Agricultural Pest Survey (CAPS)</strong> — APHIS with state departments, universities and industry as cooperators. Structured field surveys, traps and lures, diagnostic protocols, targeting exotic <strong style="color:var(--ink)">plant</strong> pests, diseases and weeds. A crop biosecurity system.</td>
+        </tr>
+        <tr>
+          <td><span class="grade"><span class="dot" style="background:var(--c-confirmed)"></span>Grade A</span></td>
+          <td class="env-terr">China<small>AnimalDiseaseZone — native</small></td>
+          <td><strong style="color:var(--ink)">Animal</strong> biosecurity</td>
+          <td>A zonal disease-free-certification system spanning <strong style="color:var(--ink)">five livestock and poultry diseases</strong> — most plausibly China's <span class="zh">无规定动物疫病区</span> (Animal Disease-Free Zone) framework, MARA-administered. A genuinely different domain from the US source. See the last entry below.</td>
+        </tr>
+        <tr>
+          <td><span class="grade"><span class="dot" style="background:var(--c-undetected)"></span>Grade C</span></td>
+          <td class="env-terr">11 territories<small>Australia, Switzerland, Japan, India, Costa Rica, Hong&nbsp;Kong, South&nbsp;Africa, Nigeria, Taiwan, Macau, Global</small></td>
+          <td>Aggregated global floor</td>
+          <td>FAO <strong style="color:var(--ink)">EMPRES-i</strong> — a global aggregator built on inconsistent member-country reporting, verified by FAO veterinary officers but not independently field-surveyed by FAO for every event. Coverage without independent field provenance.</td>
+        </tr>
+      </tbody>
+      <caption>Operating Envelope, AegisBlight v1 — final restatement, Piece 9. Two Grade-A sources in two different domains (crop vs livestock); one Grade-C global floor; no Grade B tier anywhere. Grades describe the backing source at territory level; individual records within a territory can and do differ. Sources for every row are cited in full below. China labels are shown in English and Simplified Chinese throughout, per house rule.</caption>
+    </table>
+  </div>
+  <p style="margin-top:20px">One reading note the collection has earned the right to repeat: a grade here describes <strong>what the catalogue is wired into, not what is on the ground</strong>. Grade C shades eleven territories identically, yet Switzerland runs an EPPO diagnostic network, Taiwan runs a unified animal-and-plant agency (<span class="zh">动植物防疫检疫署</span> / APHIA), and Australia runs a federal-plus-state biosecurity system — none of which the flat C grade can see. And Grade A does not mean the same thing in the USA as it does in China: one watches plants, the other watches animals. That is the thread the last entry finally pulls.</p>
+</section>
+
+<!-- ================= DETECTION ONTOLOGY RECAP ================= -->
+<section id="ontology">
+  <div class="sec-label">The five categories · recap</div>
+  <h2>What each colour on the watch list means</h2>
+  <p class="lede">The collection's five-category colour ontology, reinterpreted for a surveillance-and-detection-bias layer. Every claim in every piece was tagged with one of these. The field in the hero above is shaded by exactly this scale — and it is mostly the last colour, on purpose.</p>
+  <div class="ont">
+    <div class="cell">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="name"><span class="dot" style="background:var(--c-confirmed)"></span>Confirmed</div>
+      <div class="univ">measured</div>
+      <p>A lab-verified outbreak record exists. The strongest thing this layer can say — and the rarest colour on the map.</p>
+    </div>
+    <div class="cell">
+      <div class="bar" style="background:var(--c-aggregated)"></div>
+      <div class="name"><span class="dot" style="background:var(--c-aggregated)"></span>Aggregated</div>
+      <div class="univ">averaging</div>
+      <p>Consolidated into a global feed (EMPRES-i) from uneven national reporting — reliability of the underlying record unchanged by the consolidation.</p>
+    </div>
+    <div class="cell">
+      <div class="bar" style="background:var(--c-misdiagnosed)"></div>
+      <div class="name"><span class="dot" style="background:var(--c-misdiagnosed)"></span>Misdiagnosed</div>
+      <div class="univ">contamination</div>
+      <p>A wrong call — false positive or negative. The signature case: an unreliable single-leaf app reading, 21–59% accurate.</p>
+    </div>
+    <div class="cell">
+      <div class="bar" style="background:var(--c-suspected)"></div>
+      <div class="name"><span class="dot" style="background:var(--c-suspected)"></span>Suspected</div>
+      <div class="univ">inference</div>
+      <p>Flagged, pending confirmation, not yet verified. A signal worth acting on that has not yet earned the word "confirmed."</p>
+    </div>
+    <div class="cell">
+      <div class="bar" style="background:var(--c-undetected)"></div>
+      <div class="name"><span class="dot" style="background:var(--c-undetected)"></span>Undetected</div>
+      <div class="univ">black box</div>
+      <p>Never entered any system at all. This layer's true namesake category — and the reason a biosecurity feed can never prove an outbreak <em>isn't</em> happening.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:26px">The layer carries <strong>two error figures, and keeps them apart on purpose</strong> — one about countries, one about a single app. Conflating them would be its own kind of misdiagnosis.</p>
+  <div class="budgets">
+    <div class="b">
+      <div class="bar" style="background:var(--c-suspected)"></div>
+      <div class="tag">Institutional · about countries</div>
+      <h4>Detection competence varies country to country</h4>
+      <p>Kim et al. (2025) found <span class="fig">significant, unexplained heterogeneity</span> in WOAH members' outbreak-notification performance for ASF and avian influenza, even after controlling for premise size, season and clustering. Detection capacity, not disease presence, is the variable the map is really shading.</p>
+    </div>
+    <div class="b">
+      <div class="bar" style="background:var(--c-misdiagnosed)"></div>
+      <div class="tag">Tool-level · about one app</div>
+      <h4>One leaf is not enough; six leaves is</h4>
+      <p>PlantVillage Nuru's own measured field accuracy: <span class="fig">21–59% from a single leaf</span>, rising to <span class="fig">65–93% from a six-leaf protocol</span> (three upper, three lower). The AI did not get smarter — researchers learnt how many photos it takes to trust it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources">
+  <div class="sec-label">Sources</div>
+  <h2>Every figure, traced</h2>
+  <p class="lede">The complete source list for the nine-piece collection. Each entry states what it was used for and where. Nothing in the collection rests on a source that is not on this list. The Chinese-language primary documents are cited as their own group below — as documents in their own right, not as a footnote to the English literature, because for this layer they <em>are</em> the primary record.</p>
+
+  <div class="src-group first">A · English-language literature and institutional sources</div>
+  <ol class="refs">
+    <li data-n="1">
+      <div class="ref-title">Kim, S., et&nbsp;al. (2025). Assessment of global outbreak-notification performance for African Swine Fever and high-pathogenicity avian influenza. <em>Nature Communications</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/6c4d90106c8657ad9928109b2fe126e2/" rel="noopener">consensus.app/papers/details/6c4d90106c8657ad9928109b2fe126e2</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The layer's institutional Error Budget — significant, unexplained country-to-country heterogeneity in WOAH notification performance (ASF 2016–2023, HPAI 2020–2023), even after controlling for premise size, season and clustering. The globe shading of Piece 5 (The Notification Gap) and the institutional figure recapped here.</span></div>
+    </li>
+    <li data-n="2">
+      <div class="ref-title">Mrisho, L.&nbsp;M., et&nbsp;al. (2020). Accuracy of a smartphone-based object-detection model, PlantVillage Nuru, in identifying the foliar symptoms of cassava diseases. <em>Frontiers in Plant Science</em>, 11:590889.</div>
+      <div class="ref-meta">Peer-reviewed field study. <a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.590889/full" rel="noopener">frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.590889/full</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The layer's tool-level Error Budget and the documented correction of Piece 3 (The Six-Leaf Correction): single-leaf accuracy 59% (CMD) and 21% (CBSD) — "single-leaf diagnoses… are unreliable" — rising to 93% and 73% with a six-leaf protocol. The finding that the fix was the protocol, not the model.</span></div>
+    </li>
+    <li data-n="3">
+      <div class="ref-title">Laine, A., et&nbsp;al. (2022). Reporting completeness of the World Animal Health Information System (WAHIS). <em>PLoS Neglected Tropical Diseases</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/cfad75ca4771503589226b5a08e4991d/" rel="noopener">consensus.app/papers/details/cfad75ca4771503589226b5a08e4991d</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The "why C is C" numbers in Piece 5: only 48.4% of required WAHIS reports submitted as of 2019, covering ~47.3% of world population, with Africa and Asia posting both the lowest completeness and the highest actual case counts.</span></div>
+    </li>
+    <li data-n="4">
+      <div class="ref-title">Lin, Y., et&nbsp;al. (2023). Timeliness of global animal-disease outbreak notification. <em>Transboundary and Emerging Diseases</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/2d09fd06442053a5931c4d4b2811b7ce/" rel="noopener">consensus.app/papers/details/2d09fd06442053a5931c4d4b2811b7ce</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Piece 5's delay figures: global median confirmation-to-notification time of 5 days and notification-to-WOAH time of 4 days, with divergences across world regions and country income categories underneath that median.</span></div>
+    </li>
+    <li data-n="5">
+      <div class="ref-title">Cáceres, P. (2016). Official reporting versus media/rumour tracking in animal-disease intelligence.</div>
+      <div class="ref-meta">Study. Via Consensus: <a href="https://consensus.app/papers/details/4b58b9341742540bbb4d9ce9732d4442/" rel="noopener">consensus.app/papers/details/4b58b9341742540bbb4d9ce9732d4442</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Piece 5's "a system checking itself" beat: WOAH's own media/rumour-tracking independently catches 8–23% of events official member reporting alone would have missed — i.e. WOAH does not fully trust its own primary channel.</span></div>
+    </li>
+    <li data-n="6">
+      <div class="ref-title">Ito, S., et&nbsp;al. (2024). Terrain-driven surveillance bias in wild-boar ASF detection, South Korea. <em>PLOS ONE</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/263b1b48f7ef5f69a7330cd488757801/" rel="noopener">consensus.app/papers/details/263b1b48f7ef5f69a7330cd488757801</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Piece 6 (Terrain That Hides a Boar): elevation and distance-from-roads both strongly predict where ASF-positive wild-boar carcasses go undetected (rho = −0.908 and −0.979, both p&nbsp;&lt;&nbsp;0.001) — a geographic, not institutional, flavour of detection bias.</span></div>
+    </li>
+    <li data-n="7">
+      <div class="ref-title">Stoffel, C., et&nbsp;al. (2022). Drivers of ASF introduction into South Africa's protected pig compartments. <em>Porcine Health Management</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/62ed46cdc0b6521b8ced8fc6c83a3e38/" rel="noopener">consensus.app/papers/details/62ed46cdc0b6521b8ced8fc6c83a3e38</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Piece 7 (South Africa: When the Compartment Breaks): underreporting of suspect ASF cases identified as a concrete driver of the 2020 compartment breakdowns, alongside biosecurity-practice gaps among personnel — the institutional-capacity thread grounded in a real Kaswari territory.</span></div>
+    </li>
+    <li data-n="8">
+      <div class="ref-title">Al-Mustapha, A.&nbsp;I., et&nbsp;al. (2025). WAHIS-sourced animal-disease outbreak record for Nigeria, 2006–2023. <em>Transboundary and Emerging Diseases</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/dac85623a13f592f8e1c6a1496353708/" rel="noopener">consensus.app/papers/details/dac85623a13f592f8e1c6a1496353708</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Piece 7's secondary data point: 3,362 reports and 9,331 outbreaks (2006–2023) built straight from WAHIS for Nigeria — a real, granular, territory-matched record sitting inside the "generic" Grade-C global floor.</span></div>
+    </li>
+    <li data-n="9">
+      <div class="ref-title">Penrith, M.-L., et&nbsp;al. (2024). Constraints on ASF diagnosis in Africa. <em>Pathogens</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/44398c97cdc3522eb950c319d5f7d98f/" rel="noopener">consensus.app/papers/details/44398c97cdc3522eb950c319d5f7d98f</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The capacity-not-effort framing: lack of animal-health personnel, affordable sample transport and diagnostic laboratories drives severe ASF under-reporting in endemic areas — an institution stating plainly that the gap is capacity.</span></div>
+    </li>
+    <li data-n="10">
+      <div class="ref-title">Schambow, R., et&nbsp;al. (2025). Disease monitoring and surveillance among US small-scale swine farms. <em>Animals</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/dfcd341aaad75fc089cc8261d294ad42/" rel="noopener">consensus.app/papers/details/dfcd341aaad75fc089cc8261d294ad42</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The tempering signal on "Grade A, USA": regular disease monitoring and surveillance were not commonly reported among US small-scale swine farms — a top grade describes source type, not guaranteed uniform practice underneath it.</span></div>
+    </li>
+    <li data-n="11">
+      <div class="ref-title">Xu, Z., et&nbsp;al. (2025). Effect of China's regional prevention-and-control policy on swine-disease transmission. <em>Transboundary and Emerging Diseases</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. Via Consensus: <a href="https://consensus.app/papers/details/e2fad241d3275beb98a9c46ca9a3cd51/" rel="noopener">consensus.app/papers/details/e2fad241d3275beb98a9c46ca9a3cd51</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Piece 5's optional strengthening beat: China's 2019-piloted <span class="zh">分区防控</span> (zonal transport-control) policy cut swine-disease transmission by roughly 69.4% in adopting provinces (difference-in-differences, 2017–2021 provincial panel) — a quantified example of a zone-based intervention working, in tension with the broader "detection is uneven" thesis. Administratively distinct from the disease-free-zone certification system [13–15].</span></div>
+    </li>
+    <li data-n="12">
+      <div class="ref-title">"Economic impact of African Swine Fever on China's pig sector." (2021). <em>Nature Food</em>.</div>
+      <div class="ref-meta">Peer-reviewed study. <a href="https://www.nature.com/articles/s43016-021-00362-1" rel="noopener">nature.com/articles/s43016-021-00362-1</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The layer's stakes figure, carried at full size through Pieces 5 and 8 (0.78%): the total loss from the Aug 2018–Jul 2019 ASF outbreak accounted for 0.78% of China's 2019 GDP, with worst-case modelled pathways reaching 1.4% and 2.07%. A single late-detected outbreak, at national scale, is a GDP-fraction event.</span></div>
+    </li>
+    <li data-n="13">
+      <div class="ref-title">USDA APHIS. Cooperative Agricultural Pest Survey (CAPS).</div>
+      <div class="ref-meta">Official programme documentation. <a href="https://www.aphis.usda.gov/plant-pests-diseases/caps" rel="noopener">aphis.usda.gov/plant-pests-diseases/caps</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Establishing that AegisBlight's US Grade-A backing source (AphisPest) is a cooperative field-survey network for exotic <em>plant</em> pests, diseases and weeds — the crop-biosecurity half of the layer's two-domain finding (Pieces 2, 4; envelope rows in Pieces 1 and 9).</span></div>
+    </li>
+    <li data-n="14">
+      <div class="ref-title">FAO. EMPRES Global Animal Disease Information System (EMPRES-i).</div>
+      <div class="ref-meta">Official system description. <a href="https://www.fao.org/animal-health/areas-of-work/early-warning-and-disease-intelligence/en" rel="noopener">fao.org/animal-health/areas-of-work/early-warning-and-disease-intelligence</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Establishing that the Grade-C global floor (11 territories) rests on FAO's EMPRES-i — hundreds of thousands of records across ~190 countries, built from field tools, media monitoring and FAO veterinary verification, with FAO's own site naming timely-reporting gaps in member countries as the limiting factor (Piece 4; envelope rows in Pieces 1 and 9).</span></div>
+    </li>
+    <li data-n="15">
+      <div class="ref-title">EPPO diagnostic network (Switzerland). Aoutil, N., et&nbsp;al. (2025); Petter, F., et&nbsp;al. (2008); Roy, A.&nbsp;S., et&nbsp;al. (2010).</div>
+      <div class="ref-meta">Peer-reviewed studies. Via Consensus: <a href="https://consensus.app/papers/details/1e3881d8f28351a4842cfde9336d77db/" rel="noopener">…1e3881d8f28351a4842cfde9336d77db</a> · <a href="https://consensus.app/papers/details/6702875398275a7f9f98d002ee0e6d81/" rel="noopener">…6702875398275a7f9f98d002ee0e6d81</a> · <a href="https://consensus.app/papers/details/be30877a32dd5d278f99548e6612ecd1/" rel="noopener">…be30877a32dd5d278f99548e6612ecd1</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Piece 5's "real infrastructure the grade doesn't capture" callout: Switzerland as an EPPO member with a genuine 28-country diagnostic network — accredited labs, harmonised protocols, the EPPO-Q-bank database, contingency exercises for pests like <em>Xylella fastidiosa</em> — invisible under a flat Grade C.</span></div>
+    </li>
+    <li data-n="16">
+      <div class="ref-title">Taiwan Animal and Plant Health Inspection Agency (APHIA / <span class="zh">动植物防疫检疫署</span>); Australia DAFF biosecurity system.</div>
+      <div class="ref-meta">Official agency descriptions. <a href="https://www.aphia.gov.tw/en/" rel="noopener">aphia.gov.tw/en</a> · <a href="https://www.agriculture.gov.au/" rel="noopener">agriculture.gov.au</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Piece 5's other two callout snapshots: Taiwan's 2023-restructured unified animal-and-plant agency (the same crop/livestock-unification story as this layer's two Grade-A sources, one rung down), and Australia's real federal-plus-state system (National Priority Plant Pests list, National Forest Pest Surveillance Program) — both flattened under a generic Grade C.</span></div>
+    </li>
+    <li data-n="17">
+      <div class="ref-title">Wang, Y. WOAH Scientific and Technical Review — China's animal-health surveillance infrastructure.</div>
+      <div class="ref-meta">WOAH-published overview. <a href="https://www.woah.org/app/uploads/2022/12/41-2-09-wang-preprint.pdf" rel="noopener">woah.org/app/uploads/2022/12/41-2-09-wang-preprint.pdf</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The data pipeline most likely behind China's "AnimalDiseaseZone" connector: the National Animal Health Surveillance Information Platform (2015, four-level county→city→province→national reporting) and National Animal Sanitary Information Platform (2019), with technical support from CAHEC (<span class="zh">中国动物卫生与流行病学中心</span>). Context for the China Grade-A row (Pieces 2, 4, 9).</span></div>
+    </li>
+    <li data-n="18">
+      <div class="ref-title">CGIAR Platform for Big Data in Agriculture. PlantVillage Nuru — pest and disease monitoring using AI.</div>
+      <div class="ref-meta">Programme write-up. <a href="https://bigdata.cgiar.org/digital-intervention/plantvillage-nuru-pest-and-disease-monitoring-using-ai/" rel="noopener">bigdata.cgiar.org/digital-intervention/plantvillage-nuru-…</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">Establishing PlantVillage Nuru's real deployment geography (Kenya/Tanzania) for Piece 3 — the grassroots-AI counter-model, sited where the tool actually lives and was measured, per the collection's go-where-the-story-is case-study policy.</span></div>
+    </li>
+  </ol>
+
+  <div class="src-group">B · Chinese-language primary sources <small>The 无规定动物疫病区 (Animal Disease-Free Zone) regulatory lineage, traced to primary documents. Cited here as the layer's own primary record for its China Grade-A source, per the bilingual house rule — English and Simplified Chinese together.</small></div>
+  <ol class="refs">
+    <li data-n="19" class="zh-src">
+      <div class="ref-title"><span class="zh">中华人民共和国农业部（2007）。《无规定动物疫病区评估管理办法》。</span><br>Ministry of Agriculture of the PRC (2007). <em>Measures for the Assessment and Management of Animal Disease-Free Zones</em>. Effective 1 March 2007.</div>
+      <div class="ref-meta">Primary regulation, verified via FAOLEX. <a href="https://faolex.fao.org/docs/pdf/chn167538.pdf" rel="noopener">faolex.fao.org/docs/pdf/chn167538.pdf</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The legal origin of China's zone-certification process — the framework that established how a <span class="zh">无规定动物疫病区</span> is assessed and certified. The oldest independently verifiable primary document behind the China Grade-A source (Pieces 2, 4, 9). Later superseded by [20].</span></div>
+    </li>
+    <li data-n="20" class="zh-src">
+      <div class="ref-title"><span class="zh">中华人民共和国农业部令第2号（2017）。《无规定动物疫病区管理技术规范》。</span><br>Ministry of Agriculture of the PRC, Order No. 2 (2017). <em>Technical Standards for the Management of Non-designated-Disease Zones</em>.</div>
+      <div class="ref-meta">Primary regulation, official gazette. <a href="https://www.gov.cn/gongbao/content/2017/content_5234530.htm" rel="noopener">gov.cn/gongbao/content/2017/content_5234530.htm</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The current governing standard: defines a disease-free zone as one where <span class="zh">"规定的一种或者几种动物疫病"</span> (one or more <em>designated</em> animal diseases) has not occurred within a set period — the multi-disease scope that matches the catalogue's five-disease tagging (ASF, HPAI, FMD, classical swine fever, Newcastle). Administered by MARA (<span class="zh">农业农村部</span>) via the National Animal Health Risk Assessment Expert Committee. The document that confirms the China source is multi-disease, not ASF-specific (Pieces 2, 4, 9).</span></div>
+    </li>
+    <li data-n="21" class="zh-src">
+      <div class="ref-title"><span class="zh">中华人民共和国农业农村部（2020）。《关于印发〈无非洲猪瘟区标准〉和〈无规定动物疫病小区管理技术规范〉的通知》。</span><br>Ministry of Agriculture and Rural Affairs (MARA) (2020). <em>Notice on Issuing the "ASF-Free Zone Standard" and the "Technical Specification for Management of Non-epidemic Animal Disease Compartments."</em></div>
+      <div class="ref-meta">Primary notice, MARA gazette. <a href="https://www.moa.gov.cn/nybgb/2020/202002/202004/t20200414_6341545.htm" rel="noopener">moa.gov.cn/nybgb/2020/202002/202004/t20200414_6341545.htm</a></div>
+      <div class="ref-use"><b>Used for</b><span class="pieces">The 2020 extension of the older multi-disease framework to cover African Swine Fever (<span class="zh">非洲猪瘟</span>) explicitly — which is precisely why ASF sits alongside HPAI, FMD, classical swine fever and Newcastle disease in the catalogue's tagging: a later addition to an older, broader system, not the system's original reason for existing (Pieces 2, 4, 9).</span></div>
+    </li>
+  </ol>
+
+  <p style="margin-top:18px;font-size:13px;color:var(--ink-faint)">The five diseases named across this collection's China-facing content, in full: African Swine Fever <span class="zh">非洲猪瘟</span>, Highly Pathogenic Avian Influenza <span class="zh">高致病性禽流感</span>, Foot-and-Mouth Disease <span class="zh">口蹄疫</span>, Classical Swine Fever <span class="zh">古典猪瘟 / 猪瘟</span>, and Newcastle Disease <span class="zh">新城疫</span>. Confidence in the underlying regulatory lineage is high — the 2007 measures, 2017 order and 2020 notice are all independently verifiable primary documents. Confidence in the exact system the catalogue's terse "AnimalDiseaseZone" label compresses is medium-high, since the catalogue gives no citation to check against; where any piece inferred beyond its sources, its own Confidence Statement said so on the page where it happened.</p>
+</section>
+
+<!-- ================= THE LAST ENTRY ================= -->
+<section id="last-entry">
+  <div class="sec-label">The last entry</div>
+  <h2>One item, entered where the auditor will find it</h2>
+  <p class="lede">A watch list closed honestly carries its unresolved items on its face. This collection has one, and it was held for this page on purpose — not because it is small, but because it deserves to land after the evidence, not before it. It is a finding about the layer's own name.</p>
+  <p>Say the word "blight" and most people picture a plant. The association nearly everyone reaches for first is the <strong>Irish Potato Famine</strong> — <em>Phytophthora infestans</em>, the 1840s, a fungal-like disease of a crop that reshaped a nation. Blight is, historically and overwhelmingly, a <strong>plant-disease word</strong>. That is the name Kaswari put on this layer.</p>
+  <p>Now put that name beside what the layer's best data actually is.</p>
+  <div class="domain-pair">
+    <div class="half">
+      <div class="bar" style="background:var(--c-confirmed)"></div>
+      <div class="tag" style="color:var(--c-confirmed)"><span class="dot" style="background:var(--c-confirmed)"></span>What the name promises</div>
+      <h4>A plant disease</h4>
+      <p>"Blight" — potato blight, leaf blight, the famine word. And the layer <em>does</em> have a plant source: the USA's CAPS, watching exotic quarantine plant pests. But CAPS watches lanternflies and beetles, not "blight" in the potato sense. The name is close, and still not a fit.</p>
+    </div>
+    <div class="half">
+      <div class="bar" style="background:var(--c-undetected)"></div>
+      <div class="tag" style="color:var(--c-undetected)"><span class="dot" style="background:var(--c-undetected)"></span>What the best data is</div>
+      <h4>Five animal diseases <span class="zh">五种动物疫病</span></h4>
+      <p>The layer's most detailed, best-sourced native data is China's <span class="zh">无规定动物疫病区</span> (Animal Disease-Free Zone) system — covering <strong>livestock and poultry</strong>: ASF <span class="zh">非洲猪瘟</span>, HPAI <span class="zh">高致病性禽流感</span>, FMD <span class="zh">口蹄疫</span>, classical swine fever <span class="zh">古典猪瘟</span>, Newcastle disease <span class="zh">新城疫</span>. Not a plant among them.</p>
+    </div>
+  </div>
+  <p>So the watch list's last entry reads like this: <strong>the layer is named "Blight" — a plant word — yet its richest, best-documented native source is about five animal diseases, and its actual plant source watches quarantine pests rather than blight proper.</strong> The name does not quite fit <em>either</em> of its own two domains. It is too botanical for the Chinese livestock data that is its deepest well, and too famine-specific for the American quarantine-pest surveys that are its literal plant half. A collection that spent eight pieces on the gap between what a label claims and what stands behind it has to be the first to notice that its own name has one.</p>
+  <div class="audit-note">
+    <h3>Noted for future internal audit</h3>
+    <p>To be precise about what this entry is and is not. Nothing here is wrong: CAPS is exactly the plant-pest survey the envelope says it is, the <span class="zh">无规定动物疫病区</span> framework is exactly the multi-disease animal system the sources in group B document, and no figure in this collection leaned on either source harder than its grade can bear. Nothing is being fixed on this page, and no product decision is being made — renaming a shipped layer is a call with its own costs, and it belongs to a future audit, not a coda.</p>
+    <p>What this entry is, is <strong>disclosure of a mismatch between a name and its own best evidence</strong>, recorded in the layer's own Confidence Report, in advance, where a future auditor — internal or otherwise — will find it filed under its own heading rather than discovering it alone. If this collection has argued one thing, it is that the distance between a label and what stands behind it should be written down by the party keeping the list. This is that, applied to the word on the cover.</p>
+    <p class="fine">Entry raised by the AegisBlight catalogue-fidelity check; grounded in sources [13] (CAPS, the plant source), [19–21] (the Chinese-language primary documents behind the animal source), and the standard history of the Irish potato blight. Status: open, disclosed, unresolved by design.</p>
+  </div>
+  <p style="margin-top:22px">There is a wry symmetry here worth stating once and then leaving alone. This report has spent eight pieces measuring the distance between what a surveillance system claims to see and what it actually catches. It closes by measuring the same kind of distance in its own name — and finding one. The method works. That is precisely why it had to be run on the word on the cover.</p>
+</section>
+
+<!-- ================= COLLECTION CONFIDENCE STATEMENT ================= -->
+<section id="confidence">
+  <div class="sec-label">Confidence Statement · the collection</div>
+  <h2>What the whole layer can and cannot carry</h2>
+  <p class="lede">Every piece in this collection closed with its own Confidence Statement. This is the ninth and last — and it is different in scope: it speaks for the AegisBlight layer as a whole, across all nine pieces, as the collection's closing disclosure.</p>
+  <div class="conf-box">
+    <h3>Confidence Statement · AegisBlight, the complete collection</h3>
+    <div class="cols">
+      <div>
+        <h4>The AegisBlight layer supports</h4>
+        <ul class="can">
+          <li><strong style="color:var(--ink)">Biosecurity watch, territory comparison and detection-risk screening</strong> at the grade each territory's backing source actually earns — cooperative field survey, national zonal certification, or aggregated global floor — with the Operating Envelope above as the authoritative reading key.</li>
+          <li><strong style="color:var(--ink)">Two error figures, quoted at the scale each was measured</strong>: Kim et al.'s institutional heterogeneity as a country-level finding, and PlantVillage Nuru's 21–59% vs 65–93% accuracy as a single-tool figure — never conflated, one being about countries and the other about one app.</li>
+          <li><strong style="color:var(--ink)">Detection-bias-aware reading of outbreak data</strong> — the distinction between confirmed, aggregated, suspected, misdiagnosed and undetected, which the collection has argued is the single most important thing to keep straight in any biosecurity feed.</li>
+          <li>Its own disclosed limitations, including <strong style="color:var(--ink)">the naming mismatch entered above</strong> and the no-Grade-B two-rung ladder, as standing items a user of the layer is entitled to know before relying on it.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>It does not, and should never be used as</h4>
+        <ul class="cannot">
+          <li><strong style="color:var(--ink)">A diagnosis, or proof an outbreak is absent.</strong> No entry at any grade, in any of nine pieces, confirms that a pest or disease is not present — a feed can only ever report what has been detected, and "undetected" is this layer's largest category by design.</li>
+          <li><strong style="color:var(--ink)">A substitute for a vet, an agronomist or a laboratory.</strong> Nothing in this collection makes a clinical or field call, and nothing in it should be relied upon as if it did. A single-leaf reading is 21–59% accurate; that is the whole warning.</li>
+          <li><strong style="color:var(--ink)">A substitute for local biosecurity due diligence.</strong> If a decision turns on whether a specific outbreak is real, confirm it through the relevant official channel and qualified people on the ground. AegisBlight tells you how much weight a given source can bear. It does not run the diagnosis — Piece 1 said so before a single figure was shown, and the collection ends where it began.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">This statement closes the collection and supersedes nothing: each piece's own Confidence Statement still governs the material of that piece. Sources for every claim are listed above on this page, English literature and Chinese-language primary documents alike.</p>
+  </div>
+</section>
+
+<!-- ================= FULL CIRCLE ================= -->
+<section id="full-circle">
+  <div class="coda-end">
+    <div class="rule"></div>
+    <p>Piece 1 opened with a promise that sounded, at the time, like a disclaimer: a biosecurity watch is not a diagnosis, not a substitute for a vet or an agronomist, and — critically — not proof an outbreak isn't happening just because it hasn't shown up yet.</p>
+    <p>Eight pieces later the promise has been walked: through two names and one blight, a six-leaf correction, three ways of watching, a notification gap shaded across a globe, terrain that hides a boar, a compartment that broke in South Africa, and a single figure — 0.78% of a nation's GDP from one outbreak — held at full size. And, finally, through this layer's own name, where the same method found the same kind of gap and wrote it down.</p>
+    <p>The field at the top of this page is still mostly dark. It was never going to end lit; the world's outbreaks are mostly undetected, and no honest ending could pretend otherwise. What changed across nine pieces is not how much of the map is dark. It is that every colour on it now says exactly what it means, cites where it came from — in two languages where the source demanded it — and admits what it cannot carry.</p>
+    <p class="last">That was the promise: a biosecurity layer that is honest about how much of every outbreak's life happens before anyone official sees it. The list is ruled off. The watch continues. And the last entry on it is the layer's own name.</p>
+    <div class="sign">Kaswari AgTech · AegisBlight™ · Confidence Report complete</div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= PREV / NEXT ================= -->
+<nav class="pager">
+  <a href="aegisblight-stakes.html">
+    <div class="dir">← Previous · Piece 8</div>
+    <div class="dest">0.78%</div>
+  </a>
+  <a class="next" href="index.html">
+    <div class="dir">Back to the start · Piece 1 →</div>
+    <div class="dest">AegisBlight — start again</div>
+  </a>
+</nav>
+
+<footer class="page-end">
+  Kaswari AgTech Confidence Report — AegisBlight™ · Piece 9 of 9 · The coda. The Operating Envelope on this page is the collection's authoritative final version; the source list above is complete for all nine pieces, with the Chinese-language primary documents cited as their own group. The naming mismatch is disclosed as an open item for future internal audit — nothing on this page resolves it, by design.
+</footer>
+
+<!-- ================= CLOSING SCENE ENGINE ================= -->
+<script src="https://code.playcanvas.com/playcanvas-stable.min.js" onerror="window.__noPC=true"></script>
+<script>
+(function(){
+  "use strict";
+
+  // ---------- palette (the five-category ontology, AegisBlight meanings) ----------
+  var PAL = {
+    confirmed:    "#46c78a",
+    aggregated:   "#39d0c8",
+    misdiagnosed: "#ef6a5a",
+    suspected:    "#f2b24a",
+    undetected:   "#e368b8"
+  };
+
+  function showFallback(){
+    var f = document.getElementById("fallback");
+    if (f) f.classList.add("show");
+    var c = document.getElementById("gl");
+    if (c) c.style.display = "none";
+  }
+
+  if (window.__noPC || typeof pc === "undefined"){ showFallback(); return; }
+
+  try {
+
+  // ---------- deterministic PRNG — seeded on the 2007 zone measures ----------
+  // The coda's watch grid is deterministic and honest: the same seed every
+  // load, the same field, the same colour balance. Nine pieces did not make
+  // the world more surveilled; they made it more honestly described. The
+  // field is mostly dark because "undetected" is the layer's true namesake
+  // category, not because the render fell short.
+  var seed = 2007;
+  function rnd(){
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  }
+
+  // ---------- surveillance-cell generation: jittered binary partition ----------
+  var WORLD = 46;
+  var cells = [];
+  function split(x, z, w, d, depth){
+    var minSize = 2.3 + rnd() * 2.6;
+    if ((w < minSize * 2 && d < minSize * 2) || depth > 7){
+      cells.push({ x:x, z:z, w:w, d:d });
+      return;
+    }
+    var vertical = (w > d) ? true : (d > w) ? false : (rnd() < 0.5);
+    var t = 0.32 + rnd() * 0.36;
+    if (vertical){
+      var wx = w * t;
+      split(x, z, wx, d, depth+1);
+      split(x + wx, z, w - wx, d, depth+1);
+    } else {
+      var dz = d * t;
+      split(x, z, w, dz, depth+1);
+      split(x, z + dz, w, d - dz, depth+1);
+    }
+  }
+  split(-WORLD/2, -WORLD/2, WORLD, WORLD, 0);
+
+  // Category assignment — deliberately dark. "Undetected" dominates, because
+  // most of an outbreak's life happens before anyone official sees it.
+  function assignCat(){
+    var r = rnd();
+    if (r < 0.52) return "undetected";
+    if (r < 0.70) return "suspected";
+    if (r < 0.86) return "aggregated";
+    if (r < 0.95) return "confirmed";
+    return "misdiagnosed";
+  }
+  for (var i = 0; i < cells.length; i++){
+    cells[i].cat = assignCat();
+  }
+
+  // ---------- canvas-texture helper ----------
+  function ctex(app, w, h, drawFn){
+    var cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    drawFn(cv.getContext("2d"), w, h);
+    var fmt = (pc.PIXELFORMAT_RGBA8 !== undefined) ? pc.PIXELFORMAT_RGBA8
+                                                   : pc.PIXELFORMAT_R8_G8_B8_A8;
+    var tex = new pc.Texture(app.graphicsDevice, {
+      width: w, height: h, format: fmt, mipmaps: true
+    });
+    tex.setSource(cv);
+    tex.minFilter = pc.FILTER_LINEAR_MIPMAP_LINEAR;
+    tex.magFilter = pc.FILTER_LINEAR;
+    tex.addressU = pc.ADDRESS_CLAMP_TO_EDGE;
+    tex.addressV = pc.ADDRESS_CLAMP_TO_EDGE;
+    return tex;
+  }
+
+  function hexRGBA(hex, a){
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + a + ")";
+  }
+  function hexCol(hex, mul){
+    var n = parseInt(hex.slice(1), 16);
+    return new pc.Color(((n>>16)&255)/255 * mul, ((n>>8)&255)/255 * mul, (n&255)/255 * mul);
+  }
+
+  // ---------- boot PlayCanvas ----------
+  var canvas = document.getElementById("gl");
+  var app = new pc.Application(canvas, {
+    graphicsDeviceOptions: { antialias: true, alpha: false }
+  });
+  app.setCanvasFillMode(pc.FILLMODE_NONE);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+
+  function sizeCanvas(){
+    var hero = document.getElementById("hero");
+    app.resizeCanvas(hero.clientWidth, hero.clientHeight);
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+
+  app.start();
+
+  var BG = new pc.Color(0.043, 0.059, 0.078);
+  app.scene.ambientLight = new pc.Color(0.26, 0.28, 0.33);
+  if (app.scene.fog && typeof app.scene.fog === "object"){
+    app.scene.fog.type = pc.FOG_LINEAR;
+    app.scene.fog.color = BG;
+    app.scene.fog.start = 28;
+    app.scene.fog.end = 82;
+  } else {
+    app.scene.fog = pc.FOG_LINEAR;
+    app.scene.fogColor = BG;
+    app.scene.fogStart = 28;
+    app.scene.fogEnd = 82;
+  }
+
+  // ---------- camera ----------
+  var camera = new pc.Entity("camera");
+  camera.addComponent("camera", {
+    clearColor: BG,
+    fov: 38,
+    nearClip: 0.1,
+    farClip: 240
+  });
+  app.root.addChild(camera);
+
+  // ---------- light ----------
+  var sun = new pc.Entity("sun");
+  sun.addComponent("light", {
+    type: "directional",
+    color: new pc.Color(1.0, 0.96, 0.9),
+    intensity: 0.78,
+    castShadows: false
+  });
+  sun.setEulerAngles(52, -30, 0);
+  app.root.addChild(sun);
+
+  // ---------- the watch-grid ground plane ----------
+  var TEX = 2048;
+  var s = TEX / WORLD;
+  var groundTex = ctex(app, TEX, TEX, function(ctx, w, h){
+    ctx.fillStyle = "#0d1219";
+    ctx.fillRect(0, 0, w, h);
+    for (var i = 0; i < cells.length; i++){
+      var p = cells[i];
+      var px = (p.x + WORLD/2) * s, pz = (p.z + WORLD/2) * s;
+      // undetected cells sit almost dark; lit categories glow brighter
+      var alpha = (p.cat === "undetected") ? 0.10 :
+                  (p.cat === "confirmed")  ? 0.52 :
+                  (p.cat === "misdiagnosed")? 0.44 :
+                  (p.cat === "suspected")  ? 0.34 : 0.30;
+      ctx.fillStyle = hexRGBA(PAL[p.cat], alpha);
+      ctx.fillRect(px, pz, p.w * s, p.d * s);
+      ctx.fillStyle = hexRGBA(PAL[p.cat], alpha * 0.4);
+      ctx.fillRect(px + 3, pz + 3, p.w * s - 6, p.d * s - 6);
+    }
+    // cell outlines — the surveillance grid itself
+    ctx.strokeStyle = "rgba(232,238,244,0.24)";
+    ctx.lineWidth = 2;
+    for (var j = 0; j < cells.length; j++){
+      var q = cells[j];
+      ctx.strokeRect((q.x + WORLD/2) * s, (q.z + WORLD/2) * s, q.w * s, q.d * s);
+    }
+    // faint scan lattice
+    ctx.strokeStyle = "rgba(157,176,194,0.06)";
+    ctx.lineWidth = 1;
+    var step = TEX / 24;
+    for (var g = 0; g <= 24; g++){
+      ctx.beginPath(); ctx.moveTo(g * step, 0); ctx.lineTo(g * step, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, g * step); ctx.lineTo(w, g * step); ctx.stroke();
+    }
+    var grad = ctx.createRadialGradient(w/2, h/2, w * 0.28, w/2, h/2, w * 0.62);
+    grad.addColorStop(0, "rgba(11,15,20,0)");
+    grad.addColorStop(1, "rgba(11,15,20,0.97)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  });
+
+  var groundMat = new pc.StandardMaterial();
+  groundMat.diffuse = new pc.Color(0.02, 0.025, 0.03);
+  groundMat.emissiveMap = groundTex;
+  groundMat.emissive = new pc.Color(1, 1, 1);
+  groundMat.useLighting = true;
+  groundMat.update();
+
+  var ground = new pc.Entity("ground");
+  ground.addComponent("render", { type: "plane" });
+  ground.render.material = groundMat;
+  ground.setLocalScale(WORLD, 1, WORLD);
+  app.root.addChild(ground);
+
+  // ---------- markers: a few lit outbreaks rise; the rest stay flat ----------
+  // Only confirmed and misdiagnosed cells get a raised marker — the records
+  // that entered a system. Suspected/aggregated glow on the ground; the vast
+  // undetected field stays dark and empty. That emptiness is the finding.
+  function markerMat(hex, emissiveAmt){
+    var m = new pc.StandardMaterial();
+    m.diffuse = hexCol(hex, 0.32);
+    m.emissive = hexCol(hex, emissiveAmt);
+    m.update();
+    return m;
+  }
+  var matConfirmed = markerMat(PAL.confirmed, 0.6);
+  var matMis = markerMat(PAL.misdiagnosed, 0.5);
+
+  var markerCount = 0;
+  for (var k = 0; k < cells.length && markerCount < 60; k++){
+    var cl = cells[k];
+    if (cl.cat !== "confirmed" && cl.cat !== "misdiagnosed") continue;
+    var cx = cl.x + cl.w/2, cz = cl.z + cl.d/2;
+    if (Math.abs(cx) > WORLD * 0.42 || Math.abs(cz) > WORLD * 0.42) continue;
+    // clear the centre for the watch beacon
+    if (Math.abs(cx) < 4.4 && Math.abs(cz) < 4.4) continue;
+    var hgt = (cl.cat === "confirmed") ? (0.5 + rnd() * 0.7) : (0.3 + rnd() * 0.4);
+    var pin = new pc.Entity("marker-" + k);
+    pin.addComponent("render", { type: "cylinder" });
+    pin.render.material = (cl.cat === "confirmed") ? matConfirmed : matMis;
+    pin.setLocalScale(0.5, hgt, 0.5);
+    pin.setLocalPosition(cx, hgt / 2 + 0.01, cz);
+    app.root.addChild(pin);
+    // a small emissive node atop each pin
+    var node = new pc.Entity("node-" + k);
+    node.addComponent("render", { type: "sphere" });
+    node.render.material = (cl.cat === "confirmed") ? matConfirmed : matMis;
+    node.setLocalScale(0.62, 0.62, 0.62);
+    node.setLocalPosition(cx, hgt + 0.2, cz);
+    app.root.addChild(node);
+    markerCount++;
+  }
+
+  // ---------- the watch beacon at the centre ----------
+  // A single slender tower at the origin — the watch itself. Its light reaches
+  // only so far; beyond its throw, the field is dark. The object does not sweep
+  // or pulse frantically; it simply stands and holds, the way a closed report does.
+
+  // plinth base
+  var baseMat = new pc.StandardMaterial();
+  baseMat.diffuse = new pc.Color(0.10, 0.13, 0.17);
+  baseMat.emissive = new pc.Color(0.04, 0.055, 0.07);
+  baseMat.update();
+  var base = new pc.Entity("beacon-base");
+  base.addComponent("render", { type: "cylinder" });
+  base.render.material = baseMat;
+  base.setLocalScale(3.0, 0.5, 3.0);
+  base.setLocalPosition(0, 0.25, 0);
+  app.root.addChild(base);
+
+  // a thin cap ring on the base, in confirmed green — the one earned colour
+  var capMat = new pc.StandardMaterial();
+  capMat.diffuse = hexCol(PAL.confirmed, 0.2);
+  capMat.emissive = hexCol(PAL.confirmed, 0.4);
+  capMat.update();
+  var cap = new pc.Entity("beacon-cap");
+  cap.addComponent("render", { type: "cylinder" });
+  cap.render.material = capMat;
+  cap.setLocalScale(3.05, 0.06, 3.05);
+  cap.setLocalPosition(0, 0.53, 0);
+  app.root.addChild(cap);
+
+  // the tower shaft
+  var shaftMat = new pc.StandardMaterial();
+  shaftMat.diffuse = new pc.Color(0.16, 0.19, 0.24);
+  shaftMat.emissive = new pc.Color(0.06, 0.075, 0.095);
+  shaftMat.update();
+  var shaft = new pc.Entity("beacon-shaft");
+  shaft.addComponent("render", { type: "cylinder" });
+  shaft.render.material = shaftMat;
+  shaft.setLocalScale(0.7, 3.4, 0.7);
+  shaft.setLocalPosition(0, 3.9, 0);
+  app.root.addChild(shaft);
+
+  // the beacon head — an amber suspected node, because the watch is always
+  // looking at things not yet confirmed
+  var headMat = new pc.StandardMaterial();
+  headMat.diffuse = hexCol(PAL.suspected, 0.3);
+  headMat.emissive = hexCol(PAL.suspected, 0.75);
+  headMat.update();
+  var head = new pc.Entity("beacon-head");
+  head.addComponent("render", { type: "sphere" });
+  head.render.material = headMat;
+  head.setLocalScale(1.5, 1.5, 1.5);
+  head.setLocalPosition(0, 7.2, 0);
+  app.root.addChild(head);
+
+  // the beacon's own light — warm, and limited in range, so the field beyond
+  // it stays honestly dark
+  var lamp = new pc.Entity("beacon-lamp");
+  lamp.addComponent("light", {
+    type: "point",
+    color: new pc.Color(1.0, 0.82, 0.5),
+    intensity: 1.0,
+    range: 20
+  });
+  lamp.setLocalPosition(0, 7.2, 0);
+  app.root.addChild(lamp);
+
+  // ---------- one slow, held orbit ----------
+  var camDist = 54;
+  var camHeight = 30;
+  var t = 0;
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function placeCamera(time){
+    var ang = -0.5 + time * 0.024;                       // ~4.4 min per revolution
+    var lift = camHeight + Math.sin(time * 0.02) * 1.3;  // barely-breathing height
+    var px = Math.sin(ang) * camDist;
+    var pz = Math.cos(ang) * camDist;
+    camera.setPosition(px, lift, pz);
+    camera.lookAt(0, 2.4, 0);                            // held on the beacon
+  }
+  placeCamera(0);
+
+  // a gentle breathing glow on the beacon head — a watch, not a strobe
+  var headBase = 0.75;
+
+  app.on("update", function(dt){
+    if (!reduceMotion) t += dt;
+    placeCamera(t);
+    var pulse = headBase + (reduceMotion ? 0 : Math.sin(t * 1.1) * 0.18);
+    headMat.emissive = hexCol(PAL.suspected, pulse);
+    headMat.update();
+  });
+
+  } catch (e) {
+    showFallback();
+  }
+})();
+</script>
+</body>
+</html>
